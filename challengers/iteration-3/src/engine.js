@@ -636,6 +636,8 @@
         log(st, `Gelbe Karte für ${card(d.id).name}. Foul, ${st.names[attS]} bleibt am Ball.`, 'card');
         setOut(st, 'yellow', `Foul: Gelbe Karte für ${card(d.id).name}`);
       }
+      // Foul = neue Spielsituation: kein Ballführer, der nächste Schuss bekommt keinen Assist
+      st.cur.foul = true;
       return endTurn(st, false);
     }
     // Direktschuss nach Vorlage: wie ein Schuss zu verteidigen (Block, Schuss blocken, Ballgewinn; Gelb s. o.)
@@ -895,7 +897,8 @@
     const turnover = c && c.possOrig ? st.poss !== c.possOrig : changed;
     if (c) {
       st.stats[c.possStart].turns++;
-      if (!changed && c.att && c.att.id) st.holder = { s: c.possStart, id: c.att.id };
+      if (c.foul) st.holder = null;
+      else if (!changed && c.att && c.att.id) st.holder = { s: c.possStart, id: c.att.id };
       st.prev = {
         turn: c.turn, minute: c.minute, possStart: c.possStart, ballStart: c.ballStart, possEnd: st.poss, ballEnd: st.ball,
         def: snapSide(c.def), att: snapSide(c.att), out: c.out || { k: 'keep', t: 'Ball bleibt' },
