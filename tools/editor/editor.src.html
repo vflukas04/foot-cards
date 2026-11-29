@@ -114,6 +114,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .edit .cc:hover{background:color-mix(in srgb,var(--hl) 30%,transparent)}
 .edit .cc.sel{background:color-mix(in srgb,var(--hl) 60%,transparent);outline:2px solid var(--fg);outline-offset:-2px;z-index:1}
 
+/* Direkt auf der Karte tippen */
+.cc.inl{background:color-mix(in srgb,var(--hl) 35%,var(--surface));outline:2px solid var(--fg);outline-offset:-2px;z-index:2;gap:4px;padding:4px 3px}
+.irow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px}
+.irow .isep{font-weight:800;color:var(--muted)}
+.islot{display:inline-flex;align-items:center;min-width:0;max-width:100%}
+.iin{width:100%;min-width:52px;max-width:118px;font:inherit;font-size:12px;font-weight:600;text-align:center;padding:2px 3px;border:1.5px solid var(--line);border-radius:5px;background:var(--surface)}
+.iin.a{color:var(--att)}.iin.d{color:var(--def)}.iin.g{color:var(--grn)}.iin.bad{color:var(--red)}
+.iin:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 2px var(--hl)}
+.sugg{position:fixed;z-index:60;background:var(--surface);border:1.5px solid var(--fg);border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:3px;min-width:150px;max-height:260px;overflow-y:auto;font-size:14px}
+.sugg div{padding:4px 8px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.sugg div.on{background:var(--hl);color:#1d2a1f}
+.sugg div b{text-decoration:underline}
+.keys{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.keys kbd{font:inherit;font-weight:700;color:var(--fg);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--surface)}
 /* Bearbeiten-Panel */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(980px,100%);background:var(--bg);z-index:31;overflow-y:auto;
@@ -121,7 +135,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   box-shadow:-8px 0 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:14px}
 .phead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .phead h2{font-size:26px;flex:1 1 auto;min-width:0}
-.cols{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+.cols{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:18px;align-items:start}
+.cols .pcard.edit .cgrid{font-size:12.5px}
 @media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .box h3{font-size:18px}
@@ -288,6 +303,7 @@ function cardHtml(p, o){
   const b = o.base;
   const cells = ZONES.map(zn => {
     const z = p.z[zn], chg = b && zoneKey(b.z[zn]) !== zoneKey(z);
+    if (o.edit && o.inline === zn) return `<div class="cc ${zn} inl${chg ? ' chg' : ''}">${inlineHtml(z, zn)}</div>`;
     return `<div class="cc ${zn}${chg ? ' chg' : ''}${o.zone === zn ? ' sel' : ''}"${o.edit ? ` data-zone="${zn}" tabindex="0" role="button" aria-label="Zone ${ZONE_NAME[zn]} bearbeiten"` : ''}><div>${rowHtml(z,'att')}</div><div>${rowHtml(z,'def')}</div></div>`;
   }).join('');
   const st = STATS.map(([k, n]) => `<span class="${k === 'schuss' ? 'sw' : ''}${b && b[k] !== p[k] ? ' chg' : ''}" title="${n}">${n} <b>${esc(p[k])}</b></span>`).join('');
@@ -295,6 +311,15 @@ function cardHtml(p, o){
     <div class="head"><div><div class="pname">${posChip(p)}${esc(p.name || 'Ohne Namen')}</div>${p.typ ? `<div class="typ">${esc(p.typ)}</div>` : ''}</div>${shirt(p)}</div>
     <div class="attrs">${st}</div>
     <div class="cgrid">${cells}</div></div>`;
+}
+// Ein Feld direkt auf der Karte: je Option ein Eingabefeld (mit Ball oben, ohne Ball unten)
+function inlineHtml(z, zn){
+  const slot = (role, i) => {
+    const list = role === 'a' ? z.a : z.d, v = role === 'a' ? z.a[i][0] : z.d[i], g = role === 'a' && z.a[i][1];
+    const bad = v === 'Ballverlust' || v === 'Fehlpass';
+    return `<span class="islot"><input class="iin ${role}${g ? ' g' : ''}${bad ? ' bad' : ''}" data-slot="${role}|${i}" value="${esc(v)}" autocomplete="off" spellcheck="false" aria-label="${zn} ${role === 'a' ? 'mit Ball' : 'ohne Ball'}, Option ${i ? 'hinter' : 'vor'} dem Schrägstrich">${dots(optTok(list, role === 'a' ? z.ato : z.dto, role === 'a' ? z.at : z.dt, i))}</span>`;
+  };
+  return `<div class="irow">${z.a.map((_, i) => slot('a', i)).join('<span class="isep">/</span>')}</div><div class="irow">${z.d.map((_, i) => slot('d', i)).join('<span class="isep">/</span>')}</div>`;
 }
 function gkHtml(p, o){
   const b = o.base;
@@ -432,6 +457,7 @@ const exportPill = p => p.exportState === 'exportiert' ? (p.exportJson === p.jso
 const statusPill = p => `<span class="pill ${p.status}">${STATUS_TXT[p.status] || p.status}</span>`;
 
 function render(){
+  closeSugg();
   const root = $('#app'), keepScroll = document.querySelector('.panel') ? document.querySelector('.panel').scrollTop : 0;
   if (!app.me) { root.innerHTML = pickHtml(); bindPick(); return; }
   const n = inbox().length, exp = Object.values(app.props).filter(p => p.exportState === 'angefordert').length;
@@ -518,8 +544,8 @@ function panelHtml(){
     ${gk && m == null ? `<p class="muted" style="margin:0;font-size:13.5px">Den Marktwert geänderter oder neuer Torhüter berechnet das Bewertungssystem noch nicht.</p>` : ''}
     <div class="cols">
       <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
-        ${cardHtml(c, { base, edit: editable && !gk, zone: o.zone })}
-        ${!gk && editable ? `<p class="muted" style="margin:0;font-size:13.5px">Tippe auf ein Feld der Karte, um dessen Aktionen zu ändern. Orange umrandet: geändert.</p>` : ''}
+        ${cardHtml(c, { base, edit: editable && !gk, zone: o.zone, inline: o.inline ? o.zone : null })}
+        ${!gk && editable ? (o.inline ? `<p class="keys">Aktion eintippen, z. B. <kbd>ste</kbd> → Steilpass · <kbd>Enter</kbd> übernehmen · <kbd>/</kbd> zweite Option · <kbd>Tab</kbd> nächstes Feld (mit/ohne Ball) · <kbd>-</kbd> „--“ · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> roter/grüner/blauer Token · <kbd>+</kbd> grün · <kbd>Entf</kbd> Option hinter „/“ löschen · Pfeiltasten: Nachbarfeld · <kbd>Esc</kbd> fertig</p>` : `<p class="muted" style="margin:0;font-size:13.5px">Klicke in ein Feld der Karte und tippe die Aktion direkt ein. Orange umrandet: geändert.</p>`) : ''}
         ${base ? `<button type="button" class="btn sm" id="compare">${o.compare ? 'Vergleich ausblenden' : 'Mit Original vergleichen'}</button>` : ''}
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
@@ -658,7 +684,7 @@ function bind(){
   const ul = $('#unlock'); if (ul) ul.onclick = () => { app.unlocked.add(c.id); render(); };
   const cmpB = $('#compare'); if (cmpB) cmpB.onclick = () => { o.compare = !o.compare; render(); };
   const rs = $('#reset'); if (rs) rs.onclick = () => { const p = app.props[pid(c.id)]; o.draft = p ? JSON.parse(p.json) : clone(BASE[c.id]); render(); };
-  document.querySelectorAll('.panel [data-zone]').forEach(el => { const go = () => { o.zone = el.dataset.zone; render(); }; el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  document.querySelectorAll('.panel [data-zone]').forEach(el => { const go = () => { o.zone = el.dataset.zone; o.inline = true; o.focus = 'a|0'; o.wantFocus = true; render(); }; el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   const bindText = (sel, key, f) => { const el = $(sel); if (el) el.onchange = () => { c[key] = f ? f(el.value) : el.value; if (key === 'typ' && !c.typ) delete c.typ; render(); }; };
   bindText('#fPos', 'pos'); const po = $('#posOk'); if (po) po.onclick = () => { c.pos = posOf(c).p; render(); };
   bindText('#fName', 'name', v => v.trim()); bindText('#fNr', 'nr', v => parseInt(v, 10) || 0); bindText('#fCol', 'col'); bindText('#fTyp', 'typ', v => v.trim());
@@ -674,10 +700,80 @@ function bind(){
       (role === 'a' ? r.a : r.d).splice(+i, 1); if (per.some(Boolean)) { r[key] = per; r[role === 'a' ? 'at' : 'dt'] = per.join(''); } else { delete r[key]; r[role === 'a' ? 'at' : 'dt'] = ''; } render(); });
     const zr = $('#zoneReset'); if (zr) zr.onclick = () => { c.z[o.zone] = clone(BASE[c.id].z[o.zone]); render(); };
   }
+  bindInline(o, c);
   const sd = $('#send'); if (sd) sd.onclick = sendCard;
   document.querySelectorAll('.panel [data-act]').forEach(b => b.onclick = () => act(pid(c.id), b.dataset.act, o.note));
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && app.open) { app.open = null; render(); } });
+// ---------- Direkt auf der Karte tippen ----------
+// Reihenfolge der Vorschläge: häufige Aktionen zuerst
+const RANK_A = ['Querpass','Dribbling','Flanke','Schuss','Steilpass','Vorlage','Ball sichern','Sprint','Diagonalball','Rückpass','Kerze','Slapstick','Befreiungsschlag','Ballverlust','Fehlpass','--','-- und erschöpft'];
+const RANK_D = ['Tackling','Passabfangen','Ballgewinn','Schuss blocken','Block','Gelb','--','-- und Regeneriert'];
+function matches(role, text){
+  const t = text.trim().toLowerCase(); if (!t) return [];
+  const list = role === 'a' ? RANK_A : RANK_D;
+  const pre = list.filter(x => x.toLowerCase().startsWith(t));
+  const word = list.filter(x => !pre.includes(x) && x.toLowerCase().split(/[\s-]+/).some(w => w && w.startsWith(t)));
+  const inner = list.filter(x => !pre.includes(x) && !word.includes(x) && x.toLowerCase().includes(t));
+  return [...pre, ...word, ...inner];
+}
+const NEIGH = { LO:{ArrowRight:'ZO',ArrowDown:'LD'}, ZO:{ArrowLeft:'LO',ArrowRight:'RO',ArrowDown:'ZM'}, RO:{ArrowLeft:'ZO',ArrowDown:'RD'},
+  ZM:{ArrowUp:'ZO',ArrowDown:'ZD',ArrowLeft:'LO',ArrowRight:'RO'}, LD:{ArrowUp:'LO',ArrowRight:'ZD'}, ZD:{ArrowUp:'ZM',ArrowLeft:'LD',ArrowRight:'RD'}, RD:{ArrowUp:'RO',ArrowLeft:'ZD'} };
+let sugg = null;   // { el, items, idx, input }
+function closeSugg(){ if (sugg && sugg.el) sugg.el.remove(); sugg = null; }
+function showSugg(input, role){
+  const items = matches(role, input.value);
+  if (!items.length || (items.length === 1 && items[0] === input.value)) { closeSugg(); return; }
+  if (!sugg || sugg.input !== input) { closeSugg(); const el = document.createElement('div'); el.className = 'sugg'; el.setAttribute('role', 'listbox'); document.body.appendChild(el); sugg = { el, input, idx: 0, items }; }
+  sugg.items = items; sugg.idx = Math.min(sugg.idx, items.length - 1);
+  const t = input.value.trim();
+  sugg.el.innerHTML = items.map((x, i) => { const k = x.toLowerCase().indexOf(t.toLowerCase()); const h = k >= 0 ? esc(x.slice(0, k)) + '<b>' + esc(x.slice(k, k + t.length)) + '</b>' + esc(x.slice(k + t.length)) : esc(x);
+    return `<div role="option" class="${i === sugg.idx ? 'on' : ''}" data-i="${i}">${h}</div>`; }).join('');
+  const r = input.getBoundingClientRect(); sugg.el.style.left = Math.max(8, Math.min(r.left, innerWidth - 170)) + 'px'; sugg.el.style.top = (r.bottom + 4) + 'px';
+  sugg.el.querySelectorAll('[data-i]').forEach(d => d.onmousedown = ev => { ev.preventDefault(); sugg.idx = +d.dataset.i; input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); });
+}
+function bindInline(o, c){
+  if (!o.inline || !o.zone || !c.z) { closeSugg(); return; }
+  const r = c.z[o.zone];
+  const slots = () => [...r.a.map((_, i) => 'a|' + i), ...r.d.map((_, i) => 'd|' + i)];
+  const refocus = (slot) => { o.focus = slot; o.wantFocus = true; render(); };
+  const setVal = (role, i, v) => { if (role === 'a') r.a[i][0] = v; else r.d[i] = v; };
+  const valOf = (role, i) => role === 'a' ? r.a[i][0] : r.d[i];
+  document.querySelectorAll('.panel .iin').forEach(input => {
+    const [role, si] = input.dataset.slot.split('|'), i = +si;
+    const fresh = () => input.value === valOf(role, i) || input.value === '' || (input.selectionStart === 0 && input.selectionEnd === input.value.length);
+    // Getippten Text übernehmen: Vorschlag oder exakter Treffer; sonst alten Wert behalten
+    const commit = () => {
+      const typed = input.value.trim();
+      if (typed === valOf(role, i)) return true;
+      const m = sugg && sugg.input === input ? sugg.items[sugg.idx] : matches(role, typed)[0];
+      if (!m) { input.value = valOf(role, i); return false; }
+      setVal(role, i, m); return true;
+    };
+    input.onfocus = () => { input.select(); o.focus = input.dataset.slot; };
+    input.oninput = () => { if (sugg) sugg.idx = 0; showSugg(input, role); };
+    input.onblur = () => { setTimeout(() => { if (document.activeElement && document.activeElement.classList.contains('iin')) return; if (!app.open || app.open !== o) return; const before = valOf(role, i); commit(); closeSugg(); if (valOf(role, i) !== before) render(); }, 0); };
+    input.onkeydown = e => {
+      const k = e.key;
+      if (sugg && sugg.input === input && (k === 'ArrowDown' || k === 'ArrowUp')) { e.preventDefault(); sugg.idx = (sugg.idx + (k === 'ArrowDown' ? 1 : sugg.items.length - 1)) % sugg.items.length; showSugg(input, role); return; }
+      if (k === 'Enter') { e.preventDefault(); commit(); closeSugg(); refocus(input.dataset.slot); return; }
+      if (k === 'Tab') { e.preventDefault(); commit(); closeSugg(); const l = slots(), j = l.indexOf(input.dataset.slot); refocus(l[(j + (e.shiftKey ? l.length - 1 : 1)) % l.length]); return; }
+      if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); if (sugg) { input.value = valOf(role, i); closeSugg(); input.select(); return; } closeSugg(); o.inline = false; render(); return; }
+      if (k === '/') { e.preventDefault(); commit(); closeSugg(); const list = role === 'a' ? r.a : r.d; if (list.length < 2) { if (role === 'a') r.a.push(['--', 0]); else r.d.push('--'); fixToks(r, role); } refocus(role + '|1'); return; }
+      if (k === '-' && fresh()) { e.preventDefault(); setVal(role, i, '--'); closeSugg(); refocus(input.dataset.slot); return; }
+      if ((k === '1' || k === '2' || k === '3') && !e.ctrlKey && !e.metaKey) { e.preventDefault(); commit(); closeSugg(); setTok(r, role, i, ({ '1':'R', '2':'G', '3':'B' })[k]); refocus(input.dataset.slot); return; }
+      if (k === '+') { e.preventDefault(); if (role === 'a') { commit(); r.a[i][1] = r.a[i][1] ? 0 : 1; closeSugg(); refocus(input.dataset.slot); } return; }
+      if (k === 'Delete' && i === 1 && fresh()) { e.preventDefault(); closeSugg(); const key = role === 'a' ? 'ato' : 'dto', rowKey = role === 'a' ? 'at' : 'dt', list = role === 'a' ? r.a : r.d;
+        const per = list.map((_, j) => optTok(list, r[key], r[rowKey], j)); per.splice(1, 1); list.splice(1, 1);
+        if (per.some(Boolean)) { r[key] = per; r[rowKey] = per.join(''); } else { delete r[key]; r[rowKey] = ''; } refocus(role + '|0'); return; }
+      if (NEIGH[o.zone] && NEIGH[o.zone][k] && !sugg && fresh()) { e.preventDefault(); commit(); o.zone = NEIGH[o.zone][k]; refocus('a|0'); return; }
+    };
+  });
+  if (!o.wantFocus) return;   // nur nach einer Aktion im Kartenfeld dorthin springen, nicht nach Klicks woanders
+  o.wantFocus = false;
+  const f = document.querySelector(`.panel .iin[data-slot="${o.focus || 'a|0'}"]`) || document.querySelector('.panel .iin');
+  if (f) { f.focus(); f.select(); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && app.open) { closeSugg(); app.open = null; render(); } });
 
 render();
 connect();
