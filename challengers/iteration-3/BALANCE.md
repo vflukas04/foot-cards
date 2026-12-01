@@ -245,3 +245,17 @@ Wer im Beutezug eine Karte abgeben muss, bekommt zusätzlich zur zufälligen Ers
 Entscheidung Simon auf Lukas' Frage: Nach einer Vorlage deckt die Abwehr wie gewohnt eine Karte auf. Der Direktschuss wird wie ein Schuss verteidigt: Block und Schuss blocken blocken ihn, Ballgewinn erobert den Ball, Gelb ist ein Foul (Angriff bleibt am Ball). Bisher (seit Iteration 2) deckte die Abwehr keine Karte auf.
 
 Simulation Draft, 300 Spiele: etwa 3,7 Direktschüsse pro Spiel, davon werden rund 16 % gestoppt. Tore pro Spiel bleiben bei etwa 5,6.
+
+## 01.12.2026: Fünftligisten schwächer (Issue #46, Vorschlag Lukas, angenommen von Simon)
+
+Ziel von Lukas: kein Fünftligist über etwa 5–5,5 Mio. Marktwert (Marktwert-Turnier). Übernommen über den Karten-Editor.
+
+| Karte | Änderung | Marktwert vorher → geschätzt |
+|---|---|---|
+| Lothar Lattenknaller (Ascheplatz) | LO mit Ball: Schuss → --; RO mit Ball: Schuss → -- / Schuss; Schusswert 5 → 4 | 8,3 → ca. 5,3 |
+| Willi Wimpel (Flutlicht) | RO mit Ball: Flanke → --; ZD mit Ball: Querpass → --; ZD ohne Ball: Passabfangen → -- | 7,2 → ca. 3,8 |
+| Kalle Kämpfer (Ascheplatz) | ZD mit Ball: Querpass → --; ZD ohne Ball: Tackling → -- | 7,0 → ca. 5,5 |
+| Pfosten-Paul (Flutlicht) | LO mit Ball: Schuss → -- / Schuss; RO mit Ball: Schuss → -- | 6,3 → ca. 4,4 |
+| Spielertrainer Schorsch (Flutlicht) | ZM ohne Ball: Tackling → -- | 5,6 → ca. 4,4 |
+
+Vereinsduell VfL gegen 5. Liga (200 Spiele, Bot): VfL gewinnt 98,5 % (vorher 93,5 %). Die Marktwerte in `tools/bewertung/ergebnisse` und `src/marktwerte.json` sind für diese fünf Karten noch nicht neu gerechnet.
