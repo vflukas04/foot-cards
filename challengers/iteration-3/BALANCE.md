@@ -259,3 +259,9 @@ Ziel von Lukas: kein Fünftligist über etwa 5–5,5 Mio. Marktwert (Marktwert-T
 | Spielertrainer Schorsch (Flutlicht) | ZM ohne Ball: Tackling → -- | 5,6 → ca. 4,4 |
 
 Vereinsduell VfL gegen 5. Liga (200 Spiele, Bot): VfL gewinnt 98,5 % (vorher 93,5 %). Die Marktwerte in `tools/bewertung/ergebnisse` und `src/marktwerte.json` sind für diese fünf Karten noch nicht neu gerechnet.
+
+## 04.12.2026: Neue Angriffsaktion Seitenwechsel (Wunsch Simon)
+
+Seitenwechsel gibt es nur auf den Außenbahnen und bringt den Ball auf gleicher Höhe auf die andere Seite: LO ↔ RO, LD ↔ RD. Er zählt als Pass: Passabfangen und Ballgewinn stoppen ihn, außer er ist grün; Gelb ist wie immer ein Foul. Bisher hat noch keine Karte die Aktion; sie ist für neue Karten im Editor gedacht (Editor warnt, wenn sie in ZO, ZM oder ZD eingetragen wird).
+Test: 150 Bot-Spiele mit Seitenwechsel bei allen Flutlicht-Spielern auf den Flügeln, über 6.000 Seitenwechsel, Ball landet immer auf der anderen Außenbahn oder wird abgefangen; keine Fehler, keine hängenden Spiele.
+Offen: Das Bewertungssystem (tools/bewertung) kennt die Aktion noch nicht, im Editor zählt sie für den Marktwert deshalb 0.

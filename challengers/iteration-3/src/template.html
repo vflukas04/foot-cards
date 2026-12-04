@@ -655,12 +655,12 @@ button.gv-ar:hover{background:var(--att);color:#fff}
     <ul>
       <li>Jede Mannschaft hat 13 der 26 Feldspieler (zufällig oder per Draft, Reihenfolge A-B-B-A …, es werden alle Karten verteilt) und einen der beiden Keeper (zufällig). <b>Neu in Version 3:</b> Nach dem Draft gibt sich jede Mannschaft einen Namen und setzt 3 Spieler auf die Ersatzbank, die anderen 10 bilden das Deck.</li>
       <li>Ein Spielzug: Beide ziehen ihre Karte. Der Verteidiger sieht seine Karte sofort und kann schon überlegen. Der Angreifer deckt auf und wählt seine Aktion (orange). Danach deckt der Verteidiger auf, sieht die Angriffsaktion und wählt in der gespiegelten Zone (blau). Die Option hinter „/“ kostet: Spieler erschöpfen oder Token (Angreifer rot, Verteidiger blau).</li>
-      <li>Abwehr: Passabfangen schlägt Querpass, Rückpass, Steilpass, Flanke, Vorlage, Diagonalball und <b>neu in Version 3 auch „--“, aber keine grünen Pässe</b>. Tackling schlägt Dribbling und „--“. Block schlägt Schuss und Kopfball, Schuss blocken den Schuss und <b>neu in Version 3 auch „--“</b>. Ballgewinn schlägt alles außer grüne Aktionen. Ball sichern ist nicht zu erobern.</li>
+      <li>Abwehr: Passabfangen schlägt Querpass, Rückpass, Steilpass, Flanke, Vorlage, Diagonalball, Seitenwechsel und <b>neu in Version 3 auch „--“, aber keine grünen Pässe</b>. Tackling schlägt Dribbling und „--“. Block schlägt Schuss und Kopfball, Schuss blocken den Schuss und <b>neu in Version 3 auch „--“</b>. Ballgewinn schlägt alles außer grüne Aktionen. Ball sichern ist nicht zu erobern.</li>
       <li>Steilpass: Spielt die Abwehr Passabfangen oder Ballgewinn (nicht gegen grüne Pässe), ist der Ball weg. Sonst folgt im nächsten Zug sofort ein Tempo-Duell: Beide decken ihre nächste Karte auf, es zählt das Tempo (bei Gleichstand die Präsenz). Gewinnt die Abwehr, erobert sie den Ball in der Zielzone. Gleichstand: Ball bleibt, ohne Bewegung. <b>Neu in Version 3:</b> Gewinnt der Angreifer, kommt der Ball in der Zone davor an, und <b>dieselbe Karte macht sofort ihre Aktion</b> (keine neue Karte). <b>Testregel „Abwehr überlaufen“</b> (im Spielmodus umschaltbar): Die Abwehr kann nur eingreifen, wenn sie bezahlt, Option vor „/“ Erschöpfen oder blauer Token, Option hinter „/“ beides; sonst gelingt die Aktion (eigene Fehler wie Fehlpass ausgenommen). Weitere Testregeln: „Abwehr normal“ (Abwehr wählt ganz normal) und „Abwehr unmöglich“ (Abwehr kann gar nicht eingreifen, die Aktion gelingt immer, eigene Fehler ausgenommen). Sprint: Tempo-Duell der Karten, die gerade gespielt werden, danach wie Dribbling.</li>
       <li>„--“ gegen „--“: Der Ball ist frei. Im nächsten Zug decken beide sofort eine neue Karte auf, es zählt deren Präsenz (bei Gleichstand das Tempo, ist auch das gleich, bleibt der Ballführende am Ball). <b>Neu in Version 3:</b> Der Gewinner spielt mit seiner Karte ganz normal den Angriff, auch wenn es vorher die Abwehr war, und sieht dabei schon die Karte des Verlierers. Der Verlierer reagiert mit seiner Abwehraktion. Erst danach ist der Zug vorbei. Für Halbzeit und Abpfiff zählt ein Ballbesitzwechsel, wenn der Ball am Ende des Zuges bei der anderen Mannschaft ist als vor dem Duell.</li>
       <li>Vorlage: Kommt sie an, schießt im nächsten Zug die nächste Karte des Angreifers direkt (Schusswert plus Assist des Vorlagengebers). <b>Seit 19.11.:</b> Die Abwehr deckt dabei wie gewohnt eine Karte auf und kann den Direktschuss wie jeden Schuss stoppen (Block, Schuss blocken, Ballgewinn; Gelb ist ein Foul).</li>
       <li>Gelbe Karte: Foul, der Angreifer bleibt am Ball, seine Aktion wird nicht ausgeführt. Zweite Gelbe: Der Spieler ist raus. „Gelb OOO“ bringt alle drei Token. Fehlpass: Ball sofort weg.</li>
-      <li>Querpass seitlich, aber nicht ins ZO. Dribbling vorwärts, seitlich oder auf der Stelle, Steilpass direkt vorwärts, Rückpass direkt rückwärts, Diagonalball auf den anderen Flügel nach vorn, Flanke und Vorlage nach ZO.</li>
+      <li>Querpass seitlich, aber nicht ins ZO. Dribbling vorwärts, seitlich oder auf der Stelle, Steilpass direkt vorwärts, Rückpass direkt rückwärts, Diagonalball auf den anderen Flügel nach vorn, Seitenwechsel (nur auf den Außenbahnen) auf gleicher Höhe auf die andere Seite (LO↔RO, LD↔RD), Flanke und Vorlage nach ZO.</li>
       <li>Nach einer gelungenen Flanke folgt sofort ein Kopfballduell: Beide decken auf, verglichen werden nur die Kopfballwerte (bei Gleichstand die Präsenz). Die Aktionen auf den Karten werden nicht ausgeführt. <b>Kopfbälle gibt es nur so</b>: Eine eigene Aktion „Kopfball“ oder „Kopfball blocken“ auf der Karte gibt es nicht (Stand 03.11.). Gewinnt der Angreifer, folgt der Kopfball aufs Tor mit seinem Kopfballwert plus Assist, sonst klärt die Abwehr und bekommt den Ball.</li>
       <li>Torschuss: Punkte = Schusswert (Mitte) bzw. Kopfballwert, plus Assist des Spielers, der vorher am Ball war, plus 1 mit rotem Token, minus den passenden Torhüterwert (seit 05.11.: Distanz bei Fernschuss, 1 gegen 1 bei Schuss und Direktschuss aus der Mitte vorne, Strafraumbeherrschung bei Kopfball). Der Schütze verteilt die Punkte offen auf die drei Keeperfelder. Dann wählen beide gleichzeitig eine Ecke. Gleiche Ecke: gehalten. Sonst würfelt der Schütze und muss echt unter den Feldwert kommen. Fehlschuss oder Parade: Abstoß (ZD).</li>
       <li>Token: Ein farbiges O bei der gewählten Aktion bringt diesen Token (max. je einer). <b>Version 3:</b> Die Token gehören zu einer einzelnen Aktion, vor oder hinter dem „/“, und nur diese Aktion bringt sie (z. B. Köhler ZO: nur „Gelb“ bringt die drei Token). Blau: zweiten Verteidiger ziehen. Grün: erschöpften Spieler beim Aufdecken entschöpfen. Rot: Option hinter „/“ bezahlen oder +1 beim Schuss. „Regeneriert“ entschöpft die Karte, „und erschöpft“ erschöpft sie.</li>
@@ -844,7 +844,7 @@ const ICON = {
   ok:'<path d="M3 8l3 3 7-7"/>',
 };
 const ATT_VERB = {
-  'Querpass':['spielt quer','pass'], 'Rückpass':['spielt zurück','pass'], 'Steilpass':['spielt steil','pass'], 'Diagonalball':['spielt diagonal','pass'],
+  'Querpass':['spielt quer','pass'], 'Rückpass':['spielt zurück','pass'], 'Steilpass':['spielt steil','pass'], 'Diagonalball':['spielt diagonal','pass'], 'Seitenwechsel':['wechselt die Seite','pass'],
   'Flanke':['flankt','pass'], 'Vorlage':['legt vor','pass'], 'Dribbling':['dribbelt','dribble'], 'Sprint':['sprintet','sprint'],
   'Schuss':['schießt','shot'], 'Kopfball':['köpft','head'], 'Direktschuss':['schießt direkt','shot'], 'Ball sichern':['sichert den Ball','lock'],
   'Fehlpass':['spielt einen Fehlpass','lost'], 'Ballverlust':['verliert den Ball','lost'], 'Steilpass-Lauf':['läuft dem Ball hinterher','sprint'],
@@ -912,7 +912,7 @@ function bubblesHtml(st, az){
 // Heim (A) spielt nach oben (v = 0 ist das Tor von Gast), Gast (B) nach unten.
 const SCN = (() => {
   const RECT = { LO:[0,28.6,0,50], RO:[71.4,100,0,50], LD:[0,28.6,50,100], RD:[71.4,100,50,100], ZO:[28.6,71.4,0,33.3], ZM:[28.6,71.4,33.3,66.7], ZD:[28.6,71.4,66.7,100] };
-  const PASSY = ['Querpass','Rückpass','Diagonalball','Vorlage','Flanke','Befreiungsschlag'];
+  const PASSY = ['Querpass','Rückpass','Diagonalball','Seitenwechsel','Vorlage','Flanke','Befreiungsschlag'];
   const MOVES = ['Dribbling','Sprint','Steilpass-Lauf','Slapstick'];
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   function rng(seed){ let s = (seed * 7919 + 104729) % 2147483647; return () => (s = s * 48271 % 2147483647) / 2147483647; }
@@ -1053,7 +1053,7 @@ const SCN = (() => {
     }
 
     if (PASSY.includes(a) || a === 'Steilpass') {
-      const bend = a === 'Diagonalball' ? .3 : a === 'Vorlage' ? .12 : .06;
+      const bend = a === 'Diagonalball' ? .3 : a === 'Seitenwechsel' ? .18 : a === 'Vorlage' ? .12 : .06;
       kf(.15, { ball: add(S, F, 1) });
       kf(.75, { ball: R, rec: R, def: lerp(D0, R, .35), bendBall: bend });
       kf(1, { ball: R, rec: R });
@@ -2349,7 +2349,7 @@ function musicNote(){
 }
 // ---------- Nach dem Draft: Flug über den Kader, Name und Ersatzbank ----------
 // Lieblingsposition aus den Karten: Wo hat der Spieler seine guten Aktionen? (x: hinten → vorn, y: links → rechts aus Heimsicht)
-const ATT_V = { 'Slapstick': .6, 'Kerze': .4, 'Befreiungsschlag': .4, 'Schuss': 1.2, 'Kopfball': 1, 'Vorlage': 1, 'Flanke': 1, 'Dribbling': 1, 'Sprint': 1, 'Steilpass': .9, 'Diagonalball': .8, 'Querpass': .5, 'Rückpass': .3, 'Ball sichern': .7 };
+const ATT_V = { 'Slapstick': .6, 'Kerze': .4, 'Befreiungsschlag': .4, 'Schuss': 1.2, 'Kopfball': 1, 'Vorlage': 1, 'Flanke': 1, 'Dribbling': 1, 'Sprint': 1, 'Steilpass': .9, 'Diagonalball': .8, 'Seitenwechsel': .7, 'Querpass': .5, 'Rückpass': .3, 'Ball sichern': .7 };
 const DEF_V = { 'Tackling': 1, 'Passabfangen': 1, 'Ballgewinn': 1.2, 'Block': 1, 'Schuss blocken': 1, 'Gelb': .6 };
 const ZDEPTH = { LD: 0, ZD: 0, RD: 0, ZM: 1, LO: 2, ZO: 2, RO: 2 }, ZSIDE = { LO: -1, LD: -1, ZO: 0, ZM: 0, ZD: 0, RO: 1, RD: 1 };
 const POS_CACHE = {};
