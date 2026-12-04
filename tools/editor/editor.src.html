@@ -211,7 +211,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const clone = o => JSON.parse(JSON.stringify(o));
 const ZONES = ['LO','ZO','RO','ZM','LD','ZD','RD'];
 const ZONE_NAME = { LO:'links vorne', ZO:'Mitte vorne', RO:'rechts vorne', ZM:'Mittelfeld', LD:'links hinten', ZD:'Mitte hinten', RD:'rechts hinten' };
-const ATT_ACTIONS = ['--','Querpass','Rückpass','Steilpass','Flanke','Vorlage','Diagonalball','Dribbling','Sprint','Schuss','Ball sichern','Kerze','Slapstick','Befreiungsschlag','Ballverlust','Fehlpass','-- und erschöpft'];
+const ATT_ACTIONS = ['--','Querpass','Rückpass','Steilpass','Flanke','Vorlage','Diagonalball','Seitenwechsel','Dribbling','Sprint','Schuss','Ball sichern','Kerze','Slapstick','Befreiungsschlag','Ballverlust','Fehlpass','-- und erschöpft'];
 const DEF_ACTIONS = ['--','Tackling','Passabfangen','Ballgewinn','Block','Schuss blocken','Gelb','-- und Regeneriert'];
 const STATS = [['tempo','Tempo'],['praesenz','Präsenz'],['assist','Assist'],['kopf','Kopfball'],['schuss','Schuss']];
 const GK_TRAITS = [['dist','Distanz',1],['ovo','1 gegen 1',0],['box','Strafraum',0],['aura','Ausstrahlung',0]];
@@ -382,6 +382,7 @@ function checks(c, isNew){
     const r = c.z[z];
     r.a.forEach(([a, g]) => {
       if (a === 'Befreiungsschlag' && !['LD','ZD','RD'].includes(z)) w.push({ t: `${z}: Befreiungsschlag gibt es nur in den hinteren Zonen.` });
+      if (a === 'Seitenwechsel' && !['LO','RO','LD','RD'].includes(z)) w.push({ t: `${z}: Seitenwechsel gibt es nur auf den Außenbahnen (LO, RO, LD, RD).` });
       if (a === 'Slapstick' && c.praesenz > 1) w.push({ t: `${z}: Slapstick ist für Spieler mit Präsenz 1 gedacht.` });
       if (g && a.startsWith('--')) w.push({ t: `${z}: „--“ in Grün hat keine Wirkung.` });
     });
@@ -752,7 +753,7 @@ function bind(){
 }
 // ---------- Direkt auf der Karte tippen ----------
 // Reihenfolge der Vorschläge: häufige Aktionen zuerst
-const RANK_A = ['Querpass','Dribbling','Flanke','Schuss','Steilpass','Vorlage','Ball sichern','Sprint','Diagonalball','Rückpass','Kerze','Slapstick','Befreiungsschlag','Ballverlust','Fehlpass','--','-- und erschöpft'];
+const RANK_A = ['Querpass','Dribbling','Flanke','Schuss','Steilpass','Vorlage','Ball sichern','Sprint','Diagonalball','Seitenwechsel','Rückpass','Kerze','Slapstick','Befreiungsschlag','Ballverlust','Fehlpass','--','-- und erschöpft'];
 const RANK_D = ['Tackling','Passabfangen','Ballgewinn','Schuss blocken','Block','Gelb','--','-- und Regeneriert'];
 function matches(role, text){
   const t = text.trim().toLowerCase(); if (!t) return [];
