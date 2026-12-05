@@ -114,6 +114,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .edit .cc:hover{background:color-mix(in srgb,var(--hl) 30%,transparent)}
 .edit .cc.sel{background:color-mix(in srgb,var(--hl) 60%,transparent);outline:2px solid var(--fg);outline-offset:-2px;z-index:1}
 
+/* Direkt auf der Karte tippen */
+.cc.inl{background:color-mix(in srgb,var(--hl) 35%,var(--surface));outline:2px solid var(--fg);outline-offset:-2px;z-index:2;gap:4px;padding:4px 3px}
+.irow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px}
+.irow .isep{font-weight:800;color:var(--muted)}
+.islot{display:inline-flex;align-items:center;min-width:0;max-width:100%}
+.iin{width:100%;min-width:52px;max-width:118px;font:inherit;font-size:12px;font-weight:600;text-align:center;padding:2px 3px;border:1.5px solid var(--line);border-radius:5px;background:var(--surface)}
+.iin.a{color:var(--att)}.iin.d{color:var(--def)}.iin.g{color:var(--grn)}.iin.bad{color:var(--red)}
+.iin:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 2px var(--hl)}
+.sugg{position:fixed;z-index:60;background:var(--surface);border:1.5px solid var(--fg);border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:3px;min-width:150px;max-height:260px;overflow-y:auto;font-size:14px}
+.sugg div{padding:4px 8px;border-radius:5px;cursor:pointer;white-space:nowrap}
+.sugg div.on{background:var(--hl);color:#1d2a1f}
+.sugg div b{text-decoration:underline}
+.keys{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.keys kbd{font:inherit;font-weight:700;color:var(--fg);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--surface)}
+/* Entwürfe und Nachfrage beim Schließen */
+.pill.entwurf{color:var(--lila);background:color-mix(in srgb,var(--lila) 12%,transparent)}
+.draftnote{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:color-mix(in srgb,var(--lila) 10%,var(--surface));border:1px solid var(--lila);border-radius:8px;padding:8px 10px;font-size:14px}
+.confirm{position:sticky;top:0;z-index:6;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--hl) 45%,var(--surface));border:2px solid var(--fg);border-radius:10px;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 /* Bearbeiten-Panel */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(980px,100%);background:var(--bg);z-index:31;overflow-y:auto;
@@ -121,7 +139,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   box-shadow:-8px 0 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:14px}
 .phead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .phead h2{font-size:26px;flex:1 1 auto;min-width:0}
-.cols{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+.cols{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:18px;align-items:start}
+.cols .pcard.edit .cgrid{font-size:12.5px}
 @media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .box h3{font-size:18px}
@@ -192,7 +211,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const clone = o => JSON.parse(JSON.stringify(o));
 const ZONES = ['LO','ZO','RO','ZM','LD','ZD','RD'];
 const ZONE_NAME = { LO:'links vorne', ZO:'Mitte vorne', RO:'rechts vorne', ZM:'Mittelfeld', LD:'links hinten', ZD:'Mitte hinten', RD:'rechts hinten' };
-const ATT_ACTIONS = ['--','Querpass','Rückpass','Steilpass','Flanke','Vorlage','Diagonalball','Dribbling','Sprint','Schuss','Ball sichern','Kerze','Slapstick','Befreiungsschlag','Ballverlust','Fehlpass','-- und erschöpft'];
+const ATT_ACTIONS = ['--','Querpass','Rückpass','Steilpass','Flanke','Vorlage','Diagonalball','Seitenwechsel','Dribbling','Sprint','Schuss','Ball sichern','Kerze','Slapstick','Befreiungsschlag','Ballverlust','Fehlpass','-- und erschöpft'];
 const DEF_ACTIONS = ['--','Tackling','Passabfangen','Ballgewinn','Block','Schuss blocken','Gelb','-- und Regeneriert'];
 const STATS = [['tempo','Tempo'],['praesenz','Präsenz'],['assist','Assist'],['kopf','Kopfball'],['schuss','Schuss']];
 const GK_TRAITS = [['dist','Distanz',1],['ovo','1 gegen 1',0],['box','Strafraum',0],['aura','Ausstrahlung',0]];
@@ -247,6 +266,22 @@ function sameCard(a, b){ return JSON.stringify(norm(a)) === JSON.stringify(norm(
 function norm(c){ const o = clone(c); if (o.z) for (const z of ZONES) { const r = o.z[z]; if (!r.ato || !r.ato.some(Boolean)) { delete r.ato; r.at = ''; } if (!r.dto || !r.dto.some(Boolean)) { delete r.dto; r.dt = ''; } }
   return Object.keys(o).sort().reduce((x, k) => (x[k] = o[k], x), {}); }
 
+// ---------- Entwürfe (nur in diesem Browser) ----------
+const DRAFT_PREFIX = 'fce-draft-';
+const getDraft = id => { const v = LS.get(DRAFT_PREFIX + id); return v && v.d ? v : null; };
+function setDraft(c){ LS.set(DRAFT_PREFIX + c.id, { d: c, at: Date.now(), club: clubOf(c) }); }
+function dropDraft(id){ try { localStorage.removeItem(DRAFT_PREFIX + id); } catch (e) {} }
+function allDrafts(){ const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(DRAFT_PREFIX)) { const v = LS.get(k); if (v && v.d) out.push(v); } } } catch (e) {} return out; }
+// Hat die offene Karte Änderungen, die noch nicht als Vorschlag gesendet sind?
+function cardDirty(o){
+  if (!o || o.kind !== 'card') return false;
+  const c = o.draft, pr = app.props[pid(c.id)], base = BASE[c.id];
+  if (pr) return !sameCard(JSON.parse(pr.json), c);
+  if (base) return !sameCard(base, c);
+  return !o.template || !sameCard(o.template, c);
+}
+const lockedOf = o => clubOf(o.draft) === 'vfl' && BASE[o.draft.id] && !app.unlocked.has(o.draft.id);
+
 // ---------- Zustand ----------
 const LS = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
 const app = {
@@ -288,6 +323,7 @@ function cardHtml(p, o){
   const b = o.base;
   const cells = ZONES.map(zn => {
     const z = p.z[zn], chg = b && zoneKey(b.z[zn]) !== zoneKey(z);
+    if (o.edit && o.inline === zn) return `<div class="cc ${zn} inl${chg ? ' chg' : ''}">${inlineHtml(z, zn)}</div>`;
     return `<div class="cc ${zn}${chg ? ' chg' : ''}${o.zone === zn ? ' sel' : ''}"${o.edit ? ` data-zone="${zn}" tabindex="0" role="button" aria-label="Zone ${ZONE_NAME[zn]} bearbeiten"` : ''}><div>${rowHtml(z,'att')}</div><div>${rowHtml(z,'def')}</div></div>`;
   }).join('');
   const st = STATS.map(([k, n]) => `<span class="${k === 'schuss' ? 'sw' : ''}${b && b[k] !== p[k] ? ' chg' : ''}" title="${n}">${n} <b>${esc(p[k])}</b></span>`).join('');
@@ -295,6 +331,15 @@ function cardHtml(p, o){
     <div class="head"><div><div class="pname">${posChip(p)}${esc(p.name || 'Ohne Namen')}</div>${p.typ ? `<div class="typ">${esc(p.typ)}</div>` : ''}</div>${shirt(p)}</div>
     <div class="attrs">${st}</div>
     <div class="cgrid">${cells}</div></div>`;
+}
+// Ein Feld direkt auf der Karte: je Option ein Eingabefeld (mit Ball oben, ohne Ball unten)
+function inlineHtml(z, zn){
+  const slot = (role, i) => {
+    const list = role === 'a' ? z.a : z.d, v = role === 'a' ? z.a[i][0] : z.d[i], g = role === 'a' && z.a[i][1];
+    const bad = v === 'Ballverlust' || v === 'Fehlpass';
+    return `<span class="islot"><input class="iin ${role}${g ? ' g' : ''}${bad ? ' bad' : ''}" data-slot="${role}|${i}" value="${esc(v)}" autocomplete="off" spellcheck="false" aria-label="${zn} ${role === 'a' ? 'mit Ball' : 'ohne Ball'}, Option ${i ? 'hinter' : 'vor'} dem Schrägstrich">${dots(optTok(list, role === 'a' ? z.ato : z.dto, role === 'a' ? z.at : z.dt, i))}</span>`;
+  };
+  return `<div class="irow">${z.a.map((_, i) => slot('a', i)).join('<span class="isep">/</span>')}</div><div class="irow">${z.d.map((_, i) => slot('d', i)).join('<span class="isep">/</span>')}</div>`;
 }
 function gkHtml(p, o){
   const b = o.base;
@@ -337,6 +382,7 @@ function checks(c, isNew){
     const r = c.z[z];
     r.a.forEach(([a, g]) => {
       if (a === 'Befreiungsschlag' && !['LD','ZD','RD'].includes(z)) w.push({ t: `${z}: Befreiungsschlag gibt es nur in den hinteren Zonen.` });
+      if (a === 'Seitenwechsel' && !['LO','RO','LD','RD'].includes(z)) w.push({ t: `${z}: Seitenwechsel gibt es nur auf den Außenbahnen (LO, RO, LD, RD).` });
       if (a === 'Slapstick' && c.praesenz > 1) w.push({ t: `${z}: Slapstick ist für Spieler mit Präsenz 1 gedacht.` });
       if (g && a.startsWith('--')) w.push({ t: `${z}: „--“ in Grün hat keine Wirkung.` });
     });
@@ -384,14 +430,15 @@ const hist = (action, note, extra) => ({ by: app.me, at: now(), action, note: no
 async function sendCard(){
   const o = app.open, c = norm(o.draft), docId = pid(c.id), prev = app.props[docId];
   const base = BASE[c.id] || null;
-  const errs = checks(c).filter(x => x.err); if (errs.length) { toast(errs[0].t); return; }
-  if (base && sameCard(base, c) && !prev) { toast('Es gibt noch keine Änderung.'); return; }
+  const errs = checks(c).filter(x => x.err); if (errs.length) { toast(errs[0].t); return false; }
+  if (base && sameCard(base, c) && !prev) { toast('Es gibt noch keine Änderung.'); return false; }
   const h = (prev && prev.history) ? prev.history.slice() : [];
   h.push(hist(prev && liveProp(docId) ? 'geaendert' : 'vorschlag', o.note, { json: JSON.stringify(c) }));
   const data = { kind: isGkCard(c) ? 'gk' : 'player', target: c.id, club: clubOf(c), isNew: !base, json: JSON.stringify(c), baseJson: base ? JSON.stringify(base) : '',
     status: 'offen', lastBy: app.me, waitingFor: otherOf(app.me), exportState: prev ? prev.exportState || '' : '', exportJson: prev ? prev.exportJson || '' : '', exportStand: prev ? prev.exportStand || '' : '',
     history: h, createdAt: prev ? prev.createdAt : now(), updatedAt: now() };
-  if (await save(docId, data)) { o.note = ''; o.isNew = false; toast(`Vorschlag an ${PEOPLE[otherOf(app.me)]} gesendet.`); render(); }
+  if (await save(docId, data)) { o.note = ''; o.isNew = false; o.fromDraft = null; o.draft = clone(c); dropDraft(c.id); toast(`Vorschlag an ${PEOPLE[otherOf(app.me)]} gesendet.`); render(); return true; }
+  return false;
 }
 async function act(docId, action, note){
   const p = app.props[docId]; if (!p) return;
@@ -432,6 +479,7 @@ const exportPill = p => p.exportState === 'exportiert' ? (p.exportJson === p.jso
 const statusPill = p => `<span class="pill ${p.status}">${STATUS_TXT[p.status] || p.status}</span>`;
 
 function render(){
+  closeSugg();
   const root = $('#app'), keepScroll = document.querySelector('.panel') ? document.querySelector('.panel').scrollTop : 0;
   if (!app.me) { root.innerHTML = pickHtml(); bindPick(); return; }
   const n = inbox().length, exp = Object.values(app.props).filter(p => p.exportState === 'angefordert').length;
@@ -444,6 +492,10 @@ function render(){
     ${app.toast ? `<div class="notice" role="status" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:min(560px,calc(100% - 32px))">${esc(app.toast)}</div>` : ''}`;
   bind();
   const pn = document.querySelector('.panel'); if (pn) pn.scrollTop = keepScroll;
+  // Ungesendete Änderungen automatisch als Entwurf in diesem Browser sichern
+  const o = app.open;
+  if (o && o.kind === 'card' && app.canWrite && !lockedOf(o)) { if (cardDirty(o)) setDraft(o.draft); else dropDraft(o.draft.id); }
+  if (o && o.confirmClose && pn) { pn.scrollTop = 0; const b = $('#cSend') || $('#cKeep'); if (b) b.focus(); }
 }
 function dbNotice(){
   if (app.dbState === 'off') return `<div class="notice err">Die gemeinsame Datenbank ist in dieser Ansicht nicht verfügbar. Du kannst Karten ansehen und ausprobieren, aber keine Vorschläge senden. Öffne den Editor angemeldet in Claude.</div>`;
@@ -463,12 +515,13 @@ function teamsHtml(){
   const clubs = allClubs();
   const c = clubs.find(x => x.k === app.club) || clubs[0];
   if (c.k !== app.club && app.dbState === 'ok') app.club = c.k;
-  const cs = cardsOfClub(c.k).filter(x => !app.q || x.name.toLowerCase().includes(app.q.toLowerCase()));
+  const newDrafts = allDrafts().filter(v => v.club === c.k && !BASE[v.d.id] && !app.props[pid(v.d.id)]).map(v => v.d);
+  const cs = cardsOfClub(c.k).concat(newDrafts).map(x => { const dr = getDraft(x.id); return dr && !sameCard(dr.d, x) ? dr.d : x; }).filter(x => !app.q || x.name.toLowerCase().includes(app.q.toLowerCase()));
   const gks = cs.filter(isGkCard).sort((a, b) => a.nr - b.nr), fs = cs.filter(x => !isGkCard(x)).sort((a, b) => ((POS_IDX[posOf(a).p] ?? 99) - (POS_IDX[posOf(b).p] ?? 99)) || a.nr - b.nr);
   const chips = clubs.map(k => { const all = cardsOfClub(k.k), open = all.filter(x => { const p = liveProp(pid(x.id)); return p && p.status === 'offen'; }).length;
     return `<button type="button" class="club${k.k === app.club ? ' on' : ''}" data-club="${esc(k.k)}"><span class="shirt ${esc(k.col)}">${all.filter(x => !isGkCard(x)).length}</span><span><b>${esc(k.short || k.name)}</b><small>${esc((TIERS.find(t => t[0] === k.tier) || ['', ''])[1])}${k.base ? '' : ' · neu'}${open ? ` · ${open} offen` : ''}</small></span></button>`; }).join('');
-  const slot = p => { const pr = app.props[pid(p.id)], m = mio(p), bm = BASE[p.id] ? mio(BASE[p.id]) : null;
-    return `<div class="slot"><div class="meta"><span>${pr ? statusPill(pr) + ' ' + exportPill(pr) : ''}</span><span class="mio" title="Marktwert (Bewertungssystem)">${fmtMio(m)}${bm != null && m != null && Math.abs(m - bm) >= 0.05 ? ` <span class="muted" style="font-weight:500">(vorher ${fmtMio(bm)})</span>` : ''}</span></div>
+  const slot = p => { const pr = app.props[pid(p.id)], m = mio(p), bm = BASE[p.id] ? mio(BASE[p.id]) : null, dr = getDraft(p.id);
+    return `<div class="slot"><div class="meta"><span>${dr ? '<span class="pill entwurf" title="Ungesendete Änderungen, nur in diesem Browser gespeichert">Entwurf</span> ' : ''}${pr ? statusPill(pr) + ' ' + exportPill(pr) : ''}</span><span class="mio" title="Marktwert (Bewertungssystem)">${fmtMio(m)}${bm != null && m != null && Math.abs(m - bm) >= 0.05 ? ` <span class="muted" style="font-weight:500">(vorher ${fmtMio(bm)})</span>` : ''}</span></div>
       ${cardHtml(p, { base: BASE[p.id], attrs: ` data-card="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.name)} bearbeiten"` })}</div>`; };
   const rd = c.base ? null : teamReady(c.k), cp = app.props[pidClub(c.k)];
   return `<div class="clubs" role="tablist" aria-label="Mannschaften">${chips}<button type="button" class="club" id="newClub"><span class="shirt lila">+</span><span><b>Neue Mannschaft</b><small>frei anlegen</small></span></button></div>
@@ -494,7 +547,7 @@ function panelHtml(){
   const o = app.open, c = o.draft, base = BASE[c.id] || null, docId = pid(c.id), pr = app.props[docId];
   const locked = clubOf(c) === 'vfl' && base && !app.unlocked.has(c.id);
   const editable = !locked && app.canWrite;
-  const dirty = !pr ? !base || !sameCard(base, c) : !sameCard(JSON.parse(pr.json), c);
+  const dirty = cardDirty(o);
   const m = mio(c), bm = base ? mio(base) : null;
   const dl = diffList(base, c), warns = checks(c);
   const mine = pr && pr.lastBy === app.me;
@@ -514,12 +567,16 @@ function panelHtml(){
   return `<div class="phead"><h2>${esc(c.name || (gk ? 'Neuer Torhüter' : 'Neuer Spieler'))}</h2><span class="muted">${esc(clubName(clubOf(c)))}</span>
       <span class="mio" title="Marktwert aus dem Bewertungssystem">${base && bm != null && m != null && Math.abs(m - bm) >= 0.05 ? `${fmtMio(bm)} → ${fmtMio(m)}` : fmtMio(m)}</span>${pr ? statusPill(pr) + exportPill(pr) : ''}
       ${base || app.props[pid(c.id)] ? `<button type="button" class="btn" id="copyCard" ${app.canWrite ? '' : 'disabled'} title="Neue Karte mit denselben Werten für ${esc(clubName(app.club))}">Als Kopie neu anlegen</button>` : ''}<button type="button" class="btn" data-close="1">Schließen</button></div>
+    ${o.confirmClose ? `<div class="confirm" role="alertdialog" aria-label="Ungesendete Änderungen"><b>Du hast Änderungen an dieser Karte, die noch nicht an ${PEOPLE[otherOf(app.me)]} gesendet sind.</b>
+      <div class="acts">${editable ? `<button type="button" class="btn pri" id="cSend">Als Vorschlag senden</button>` : ''}<button type="button" class="btn" id="cKeep">Als Entwurf behalten</button><button type="button" class="btn warn" id="cDrop">Verwerfen</button><button type="button" class="btn" id="cBack">Weiter bearbeiten</button></div>
+      <span class="muted" style="font-size:13px">Ein Entwurf bleibt nur in diesem Browser auf diesem Gerät gespeichert.</span></div>` : ''}
+    ${o.fromDraft ? `<div class="draftnote"><span>Ungesendeter Entwurf von ${ago(o.fromDraft)} geladen.</span><button type="button" class="btn sm warn" id="dropDraft">Entwurf verwerfen</button></div>` : ''}
     ${locked ? `<div class="lock"><span>VfL-Karten sind handgemacht und deshalb gesperrt.</span><button type="button" class="btn sm" id="unlock">Diese Karte entsperren</button></div>` : ''}
     ${gk && m == null ? `<p class="muted" style="margin:0;font-size:13.5px">Den Marktwert geänderter oder neuer Torhüter berechnet das Bewertungssystem noch nicht.</p>` : ''}
     <div class="cols">
       <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
-        ${cardHtml(c, { base, edit: editable && !gk, zone: o.zone })}
-        ${!gk && editable ? `<p class="muted" style="margin:0;font-size:13.5px">Tippe auf ein Feld der Karte, um dessen Aktionen zu ändern. Orange umrandet: geändert.</p>` : ''}
+        ${cardHtml(c, { base, edit: editable && !gk, zone: o.zone, inline: o.inline ? o.zone : null })}
+        ${!gk && editable ? (o.inline ? `<p class="keys">Aktion eintippen, z. B. <kbd>ste</kbd> → Steilpass · <kbd>Enter</kbd> übernehmen · <kbd>/</kbd> zweite Option · <kbd>Tab</kbd> nächstes Feld (mit/ohne Ball) · <kbd>-</kbd> „--“ · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> roter/grüner/blauer Token · <kbd>+</kbd> grün · <kbd>Entf</kbd> Option hinter „/“ löschen · Pfeiltasten: Nachbarfeld · <kbd>Esc</kbd> fertig</p>` : `<p class="muted" style="margin:0;font-size:13.5px">Klicke in ein Feld der Karte und tippe die Aktion direkt ein. Orange umrandet: geändert.</p>`) : ''}
         ${base ? `<button type="button" class="btn sm" id="compare">${o.compare ? 'Vergleich ausblenden' : 'Mit Original vergleichen'}</button>` : ''}
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
@@ -601,7 +658,18 @@ function exportHtml(){
 }
 
 // ---------- Bedienung ----------
-function openCard(id){ const c = eff(id); if (!c) return; app.open = { kind: 'card', draft: clone(c), zone: null, note: '', compare: false }; render(); }
+function openCard(id){
+  const c = eff(id), dr = getDraft(id);
+  if (!c && !dr) return;
+  if (dr && (!c || !sameCard(c, dr.d))) app.open = { kind: 'card', draft: clone(dr.d), zone: null, note: '', compare: false, fromDraft: dr.at, isNew: !c };
+  else app.open = { kind: 'card', draft: clone(c), zone: null, note: '', compare: false };
+  render();
+}
+function requestClose(){
+  const o = app.open;
+  if (o && o.kind === 'card' && !o.confirmClose && app.canWrite && !lockedOf(o) && cardDirty(o)) { o.confirmClose = true; render(); return; }
+  closeSugg(); app.open = null; render();
+}
 function newId(prefix){ return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
 function nextNr(k){ const used = new Set(cardsOfClub(k).map(c => c.nr)); for (let n = 2; n < 100; n++) if (!used.has(n)) return n; return 99; }
 function clubCol(k){ return (allClubs().find(c => c.k === k) || {}).col || 'lila'; }
@@ -611,13 +679,13 @@ function newPlayer(copyOf, srcCard){
   if (src && isGkCard(src)) { const g = { ...clone(src), id: newId('k'), name: src.name + ' (Kopie)', nr: nextNr(k), col: clubCol(k), club: k }; if (k === 'vfl') delete g.club; app.open = { kind: 'card', draft: g, note: '', isNew: true }; render(); return; }
   const c = src ? { ...clone(src), id: newId('e'), name: src.name + ' (Kopie)', nr: nextNr(k), col: clubCol(k), club: k } : { id: newId('e'), name: '', nr: nextNr(k), col: clubCol(k), tempo: 2, praesenz: 2, assist: 1, kopf: 2, schuss: 1, z, club: k };
   if (k === 'vfl') delete c.club;
-  app.open = { kind: 'card', draft: c, zone: 'ZM', note: '', isNew: true }; render();
+  app.open = { kind: 'card', draft: c, zone: 'ZM', note: '', isNew: true, template: src ? null : clone(c) }; render();
 }
 function newGk(){
   const k = app.club, c = { id: newId('k'), name: '', pos: 'TW', nr: k === 'vfl' ? 30 : 1, col: clubCol(k), fields: [4, 3, 4], dist: 1, ovo: 0, box: 0, aura: 0, club: k };
   if (k === 'vfl') delete c.club;
   if (cardsOfClub(k).some(x => x.nr === c.nr)) c.nr = nextNr(k);
-  app.open = { kind: 'card', draft: c, note: '', isNew: true }; render();
+  app.open = { kind: 'card', draft: c, note: '', isNew: true, template: clone(c) }; render();
 }
 function slug(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '').slice(0, 10) || 'team'; }
 function setTok(r, role, i, k){
@@ -642,9 +710,9 @@ function bind(){
   const ec = $('#editClub'); if (ec) ec.onclick = () => { const c = allClubs().find(x => x.k === app.club); app.open = { kind: 'club', isNew: false, draft: { k: c.k, name: c.name, short: c.short, tier: c.tier, col: c.col }, note: '' }; render(); };
   const et = $('#exportTeam'); if (et) et.onclick = () => exportTeam(app.club);
   document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { app.filter = b.dataset.filter; render(); });
-  document.querySelectorAll('[data-openprop]').forEach(b => b.onclick = () => { const p = app.props[b.dataset.openprop]; if (!p) return; if (p.kind === 'club') { app.tab = 'teams'; app.club = p.target; render(); return; } app.open = { kind: 'card', draft: JSON.parse(p.json), zone: null, note: '', compare: !!p.baseJson }; render(); });
+  document.querySelectorAll('[data-openprop]').forEach(b => b.onclick = () => { const p = app.props[b.dataset.openprop]; if (!p) return; if (p.kind === 'club') { app.tab = 'teams'; app.club = p.target; render(); return; } const dr = getDraft(p.target); app.open = { kind: 'card', draft: dr ? clone(dr.d) : JSON.parse(p.json), zone: null, note: '', compare: !!p.baseJson, fromDraft: dr ? dr.at : null }; render(); });
   document.querySelectorAll('[data-seen]').forEach(b => b.onclick = () => act(b.dataset.seen, 'gesehen'));
-  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { app.open = null; render(); });
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = requestClose);
   if (!app.open) return;
   const o = app.open, c = o.draft;
   const note = $('#note'); if (note) note.oninput = () => { o.note = note.value; };
@@ -655,10 +723,15 @@ function bind(){
     return;
   }
   const cp = $('#copyCard'); if (cp) cp.onclick = () => { const src = clone(c); app.open = null; newPlayer(null, src); };
+  const cs1 = $('#cSend'); if (cs1) cs1.onclick = async () => { o.confirmClose = false; if (await sendCard()) { app.open = null; render(); } else render(); };
+  const ck = $('#cKeep'); if (ck) ck.onclick = () => { setDraft(o.draft); app.open = null; toast('Als Entwurf gespeichert (nur in diesem Browser).'); };
+  const cdp = $('#cDrop'); if (cdp) cdp.onclick = () => { dropDraft(c.id); app.open = null; toast('Änderungen verworfen.'); };
+  const cb = $('#cBack'); if (cb) cb.onclick = () => { o.confirmClose = false; render(); };
+  const dd = $('#dropDraft'); if (dd) dd.onclick = () => { dropDraft(c.id); const e = eff(c.id); if (!e) { app.open = null; render(); return; } o.draft = clone(e); o.fromDraft = null; render(); };
   const ul = $('#unlock'); if (ul) ul.onclick = () => { app.unlocked.add(c.id); render(); };
   const cmpB = $('#compare'); if (cmpB) cmpB.onclick = () => { o.compare = !o.compare; render(); };
-  const rs = $('#reset'); if (rs) rs.onclick = () => { const p = app.props[pid(c.id)]; o.draft = p ? JSON.parse(p.json) : clone(BASE[c.id]); render(); };
-  document.querySelectorAll('.panel [data-zone]').forEach(el => { const go = () => { o.zone = el.dataset.zone; render(); }; el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  const rs = $('#reset'); if (rs) rs.onclick = () => { const p = app.props[pid(c.id)]; dropDraft(c.id); o.fromDraft = null; o.draft = p ? JSON.parse(p.json) : clone(BASE[c.id]); render(); };
+  document.querySelectorAll('.panel [data-zone]').forEach(el => { const go = () => { o.zone = el.dataset.zone; o.inline = true; o.focus = 'a|0'; o.wantFocus = true; render(); }; el.onclick = go; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   const bindText = (sel, key, f) => { const el = $(sel); if (el) el.onchange = () => { c[key] = f ? f(el.value) : el.value; if (key === 'typ' && !c.typ) delete c.typ; render(); }; };
   bindText('#fPos', 'pos'); const po = $('#posOk'); if (po) po.onclick = () => { c.pos = posOf(c).p; render(); };
   bindText('#fName', 'name', v => v.trim()); bindText('#fNr', 'nr', v => parseInt(v, 10) || 0); bindText('#fCol', 'col'); bindText('#fTyp', 'typ', v => v.trim());
@@ -674,10 +747,80 @@ function bind(){
       (role === 'a' ? r.a : r.d).splice(+i, 1); if (per.some(Boolean)) { r[key] = per; r[role === 'a' ? 'at' : 'dt'] = per.join(''); } else { delete r[key]; r[role === 'a' ? 'at' : 'dt'] = ''; } render(); });
     const zr = $('#zoneReset'); if (zr) zr.onclick = () => { c.z[o.zone] = clone(BASE[c.id].z[o.zone]); render(); };
   }
+  bindInline(o, c);
   const sd = $('#send'); if (sd) sd.onclick = sendCard;
   document.querySelectorAll('.panel [data-act]').forEach(b => b.onclick = () => act(pid(c.id), b.dataset.act, o.note));
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && app.open) { app.open = null; render(); } });
+// ---------- Direkt auf der Karte tippen ----------
+// Reihenfolge der Vorschläge: häufige Aktionen zuerst
+const RANK_A = ['Querpass','Dribbling','Flanke','Schuss','Steilpass','Vorlage','Ball sichern','Sprint','Diagonalball','Seitenwechsel','Rückpass','Kerze','Slapstick','Befreiungsschlag','Ballverlust','Fehlpass','--','-- und erschöpft'];
+const RANK_D = ['Tackling','Passabfangen','Ballgewinn','Schuss blocken','Block','Gelb','--','-- und Regeneriert'];
+function matches(role, text){
+  const t = text.trim().toLowerCase(); if (!t) return [];
+  const list = role === 'a' ? RANK_A : RANK_D;
+  const pre = list.filter(x => x.toLowerCase().startsWith(t));
+  const word = list.filter(x => !pre.includes(x) && x.toLowerCase().split(/[\s-]+/).some(w => w && w.startsWith(t)));
+  const inner = list.filter(x => !pre.includes(x) && !word.includes(x) && x.toLowerCase().includes(t));
+  return [...pre, ...word, ...inner];
+}
+const NEIGH = { LO:{ArrowRight:'ZO',ArrowDown:'LD'}, ZO:{ArrowLeft:'LO',ArrowRight:'RO',ArrowDown:'ZM'}, RO:{ArrowLeft:'ZO',ArrowDown:'RD'},
+  ZM:{ArrowUp:'ZO',ArrowDown:'ZD',ArrowLeft:'LO',ArrowRight:'RO'}, LD:{ArrowUp:'LO',ArrowRight:'ZD'}, ZD:{ArrowUp:'ZM',ArrowLeft:'LD',ArrowRight:'RD'}, RD:{ArrowUp:'RO',ArrowLeft:'ZD'} };
+let sugg = null;   // { el, items, idx, input }
+function closeSugg(){ if (sugg && sugg.el) sugg.el.remove(); sugg = null; }
+function showSugg(input, role){
+  const items = matches(role, input.value);
+  if (!items.length || (items.length === 1 && items[0] === input.value)) { closeSugg(); return; }
+  if (!sugg || sugg.input !== input) { closeSugg(); const el = document.createElement('div'); el.className = 'sugg'; el.setAttribute('role', 'listbox'); document.body.appendChild(el); sugg = { el, input, idx: 0, items }; }
+  sugg.items = items; sugg.idx = Math.min(sugg.idx, items.length - 1);
+  const t = input.value.trim();
+  sugg.el.innerHTML = items.map((x, i) => { const k = x.toLowerCase().indexOf(t.toLowerCase()); const h = k >= 0 ? esc(x.slice(0, k)) + '<b>' + esc(x.slice(k, k + t.length)) + '</b>' + esc(x.slice(k + t.length)) : esc(x);
+    return `<div role="option" class="${i === sugg.idx ? 'on' : ''}" data-i="${i}">${h}</div>`; }).join('');
+  const r = input.getBoundingClientRect(); sugg.el.style.left = Math.max(8, Math.min(r.left, innerWidth - 170)) + 'px'; sugg.el.style.top = (r.bottom + 4) + 'px';
+  sugg.el.querySelectorAll('[data-i]').forEach(d => d.onmousedown = ev => { ev.preventDefault(); sugg.idx = +d.dataset.i; input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); });
+}
+function bindInline(o, c){
+  if (!o.inline || !o.zone || !c.z) { closeSugg(); return; }
+  const r = c.z[o.zone];
+  const slots = () => [...r.a.map((_, i) => 'a|' + i), ...r.d.map((_, i) => 'd|' + i)];
+  const refocus = (slot) => { o.focus = slot; o.wantFocus = true; render(); };
+  const setVal = (role, i, v) => { if (role === 'a') r.a[i][0] = v; else r.d[i] = v; };
+  const valOf = (role, i) => role === 'a' ? r.a[i][0] : r.d[i];
+  document.querySelectorAll('.panel .iin').forEach(input => {
+    const [role, si] = input.dataset.slot.split('|'), i = +si;
+    const fresh = () => input.value === valOf(role, i) || input.value === '' || (input.selectionStart === 0 && input.selectionEnd === input.value.length);
+    // Getippten Text übernehmen: Vorschlag oder exakter Treffer; sonst alten Wert behalten
+    const commit = () => {
+      const typed = input.value.trim();
+      if (typed === valOf(role, i)) return true;
+      const m = sugg && sugg.input === input ? sugg.items[sugg.idx] : matches(role, typed)[0];
+      if (!m) { input.value = valOf(role, i); return false; }
+      setVal(role, i, m); return true;
+    };
+    input.onfocus = () => { input.select(); o.focus = input.dataset.slot; };
+    input.oninput = () => { if (sugg) sugg.idx = 0; showSugg(input, role); };
+    input.onblur = () => { setTimeout(() => { if (document.activeElement && document.activeElement.classList.contains('iin')) return; if (!app.open || app.open !== o) return; const before = valOf(role, i); commit(); closeSugg(); if (valOf(role, i) !== before) render(); }, 0); };
+    input.onkeydown = e => {
+      const k = e.key;
+      if (sugg && sugg.input === input && (k === 'ArrowDown' || k === 'ArrowUp')) { e.preventDefault(); sugg.idx = (sugg.idx + (k === 'ArrowDown' ? 1 : sugg.items.length - 1)) % sugg.items.length; showSugg(input, role); return; }
+      if (k === 'Enter') { e.preventDefault(); commit(); closeSugg(); refocus(input.dataset.slot); return; }
+      if (k === 'Tab') { e.preventDefault(); commit(); closeSugg(); const l = slots(), j = l.indexOf(input.dataset.slot); refocus(l[(j + (e.shiftKey ? l.length - 1 : 1)) % l.length]); return; }
+      if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); if (sugg) { input.value = valOf(role, i); closeSugg(); input.select(); return; } closeSugg(); o.inline = false; render(); return; }
+      if (k === '/') { e.preventDefault(); commit(); closeSugg(); const list = role === 'a' ? r.a : r.d; if (list.length < 2) { if (role === 'a') r.a.push(['--', 0]); else r.d.push('--'); fixToks(r, role); } refocus(role + '|1'); return; }
+      if (k === '-' && fresh()) { e.preventDefault(); setVal(role, i, '--'); closeSugg(); refocus(input.dataset.slot); return; }
+      if ((k === '1' || k === '2' || k === '3') && !e.ctrlKey && !e.metaKey) { e.preventDefault(); commit(); closeSugg(); setTok(r, role, i, ({ '1':'R', '2':'G', '3':'B' })[k]); refocus(input.dataset.slot); return; }
+      if (k === '+') { e.preventDefault(); if (role === 'a') { commit(); r.a[i][1] = r.a[i][1] ? 0 : 1; closeSugg(); refocus(input.dataset.slot); } return; }
+      if (k === 'Delete' && i === 1 && fresh()) { e.preventDefault(); closeSugg(); const key = role === 'a' ? 'ato' : 'dto', rowKey = role === 'a' ? 'at' : 'dt', list = role === 'a' ? r.a : r.d;
+        const per = list.map((_, j) => optTok(list, r[key], r[rowKey], j)); per.splice(1, 1); list.splice(1, 1);
+        if (per.some(Boolean)) { r[key] = per; r[rowKey] = per.join(''); } else { delete r[key]; r[rowKey] = ''; } refocus(role + '|0'); return; }
+      if (NEIGH[o.zone] && NEIGH[o.zone][k] && !sugg && fresh()) { e.preventDefault(); commit(); o.zone = NEIGH[o.zone][k]; refocus('a|0'); return; }
+    };
+  });
+  if (!o.wantFocus) return;   // nur nach einer Aktion im Kartenfeld dorthin springen, nicht nach Klicks woanders
+  o.wantFocus = false;
+  const f = document.querySelector(`.panel .iin[data-slot="${o.focus || 'a|0'}"]`) || document.querySelector('.panel .iin');
+  if (f) { f.focus(); f.select(); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && app.open) { if (app.open.confirmClose) { app.open.confirmClose = false; render(); } else requestClose(); } });
 
 render();
 connect();
