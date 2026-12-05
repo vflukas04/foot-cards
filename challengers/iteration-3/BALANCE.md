@@ -265,3 +265,9 @@ Vereinsduell VfL gegen 5. Liga (200 Spiele, Bot): VfL gewinnt 98,5 % (vorher 93,
 Seitenwechsel gibt es nur auf den Außenbahnen und bringt den Ball auf gleicher Höhe auf die andere Seite: LO ↔ RO, LD ↔ RD. Er zählt als Pass: Passabfangen und Ballgewinn stoppen ihn, außer er ist grün; Gelb ist wie immer ein Foul. Bisher hat noch keine Karte die Aktion; sie ist für neue Karten im Editor gedacht (Editor warnt, wenn sie in ZO, ZM oder ZD eingetragen wird).
 Test: 150 Bot-Spiele mit Seitenwechsel bei allen Flutlicht-Spielern auf den Flügeln, über 6.000 Seitenwechsel, Ball landet immer auf der anderen Außenbahn oder wird abgefangen; keine Fehler, keine hängenden Spiele.
 Offen: Das Bewertungssystem (tools/bewertung) kennt die Aktion noch nicht, im Editor zählt sie für den Marktwert deshalb 0.
+
+## 05.12.2026: Nach Gelb kein Assist (Lukas, PR #55, von Simon bestätigt)
+
+Gelb ist ein Foul und damit eine neue Spielsituation. Der gefoulte Angreifer bleibt am Ball, wird aber nicht mehr Ballführer: Der nächste Schuss bekommt keinen Assist-Wert. Das gilt auch für Gelb-Rot.
+Test (Lukas): 2.000 Bot-Spiele ohne Fehler; Tore pro Spiel 2,83 statt 2,94, im Rauschen. Gelb gegen „Ball sichern“ ist damit nicht mehr wirkungslos, weil es den Assist nimmt.
+Offen: Marktwerte der 11 Karten mit Gelb nicht neu gerechnet.
