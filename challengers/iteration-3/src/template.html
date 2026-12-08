@@ -347,6 +347,7 @@ table.stats td:first-child{text-align:left;color:var(--muted)}
 .nd .tb{position:absolute;right:calc(5*var(--u));display:flex;gap:calc(1*var(--u));z-index:3}.nd .tb svg{width:calc(8*var(--u));height:calc(8*var(--u))}
 .nd .tbt{top:#-4.5#}.nd .tbb{bottom:#-4.5#}
 .ndpanel .row{flex-wrap:wrap}
+.nd .c.nil{background:#EAE6DD;color:#57534E;font-weight:600}.nd .c.nil.nla{border-radius:calc(2*var(--u))}.nd .c.nil.nld{border-radius:calc(9*var(--u))}
 .nd .hf.ndd .ra,.nd .hf.ndd .rd{display:flex;flex-direction:column;align-items:center;gap:calc(2.5*var(--u));font-size:0;line-height:0}
 .nd .ndd .opt{font-family:var(--font-d);font-weight:700;font-size:calc(10.5*var(--u));line-height:calc(14*var(--u));height:calc(15*var(--u));min-width:calc(60*var(--u));padding:0 calc(3*var(--u));margin:0;border:0;white-space:nowrap}
 .nd .ndd .ra .opt.free{background:#C2410C;color:#fff;border-radius:calc(2*var(--u))}
@@ -3170,6 +3171,8 @@ function ndCrest(club, short){
 function ndChip(a, att, opt, green, tok){
   const badge = tok ? `<span class="tb ${opt ? 'tbb' : 'tbt'}">${tok.split('').map(k => ND_TOK[k] || '').join('')}</span>` : '';
   if (a === 'Gelb') return `<span class="c ${opt ? 'ylo' : 'yl'}">Gelb${badge}</span>`;
+  // „--“ mit Token (z. B. Tesche ZO Abwehr): nichts tun, aber den Token bekommen
+  if (a === '--') return `<span class="c nil ${att ? "nla" : "nld"}">nichts${badge}</span>`;
   const w = ND_WORD[a] || a, cls = (att ? 'a' : 'd') + (opt ? 'o' : '') + (green ? ' g' : '') + (a === 'Fehlpass' || a === 'Ballverlust' ? ' bad' : '') + (w.length > 11 ? ' long' : '');
   return `<span class="c ${cls}">${esc(w)}${badge}</span>`;
 }
@@ -3181,9 +3184,9 @@ function ndCardHtml(id, o){
   const cells = FC.ZONES.map(zn => {
     const z = p.z[zn], [col, row] = ND_GRID[zn], dc = o.decide && o.zone === zn;
     const att = dc && o.decide.role === 'att' ? `<div class="hf ndd">${o.decide.html}</div>`
-      : `<div class="hf">${z.a.map(([a, g], i) => a === '--' ? '' : ndChip(a, true, i > 0, !!g, tk(z.a, z.ato, z.at, i))).join('')}</div>`;
+      : `<div class="hf">${z.a.map(([a, g], i) => a === '--' && !tk(z.a, z.ato, z.at, i) ? '' : ndChip(a, true, i > 0, !!g, tk(z.a, z.ato, z.at, i))).join('')}</div>`;
     const def = dc && o.decide.role === 'def' ? `<div class="hf ndd">${o.decide.html}</div>`
-      : `<div class="hf">${z.d.map((a, i) => a === '--' ? '' : ndChip(a, false, i > 0, false, tk(z.d, z.dto, z.dt, i))).join('')}</div>`;
+      : `<div class="hf">${z.d.map((a, i) => a === '--' && !tk(z.d, z.dto, z.dt, i) ? '' : ndChip(a, false, i > 0, false, tk(z.d, z.dto, z.dt, i))).join('')}</div>`;
     return `<div class="cell${o.zone === zn ? ' hl' : ''}" style="grid-column:${col};grid-row:${row}"><span class="zl">${zn}</span>${att}${def}</div>`;
   }).join('');
   const st = (n, v, w) => `<div class="st2${w ? ' w' : ''}"><small>${n}</small><b>${v}</b></div>`;
