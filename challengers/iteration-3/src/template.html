@@ -347,6 +347,21 @@ table.stats td:first-child{text-align:left;color:var(--muted)}
 .nd .tb{position:absolute;right:calc(5*var(--u));display:flex;gap:calc(1*var(--u));z-index:3}.nd .tb svg{width:calc(8*var(--u));height:calc(8*var(--u))}
 .nd .tbt{top:#-4.5#}.nd .tbb{bottom:#-4.5#}
 .ndpanel .row{flex-wrap:wrap}
+.nd .hf.ndd .ra,.nd .hf.ndd .rd{display:flex;flex-direction:column;align-items:center;gap:calc(2.5*var(--u));font-size:0;line-height:0}
+.nd .ndd .opt{font-family:var(--font-d);font-weight:700;font-size:calc(10.5*var(--u));line-height:calc(14*var(--u));height:calc(15*var(--u));min-width:calc(60*var(--u));padding:0 calc(3*var(--u));margin:0;border:0;white-space:nowrap}
+.nd .ndd .ra .opt.free{background:#C2410C;color:#fff;border-radius:calc(2*var(--u))}
+.nd .ndd .ra .opt.paid{background:#fff;color:#9A3412;border-radius:calc(2*var(--u));box-shadow:inset 0 0 0 calc(1.4*var(--u)) #C2410C}
+.nd .ndd .rd .opt.free{background:#3D5F96;color:#fff;border-radius:calc(9*var(--u))}
+.nd .ndd .rd .opt.paid{background:#fff;color:#2E4A78;border-radius:calc(9*var(--u));box-shadow:inset 0 0 0 calc(1.4*var(--u)) #3D5F96}
+.nd .ndd .ra .opt.free.g{background:#A97C0F;color:#fff}
+.nd .ndd .ra .opt.paid.g{color:#1C1917;background:repeating-linear-gradient(135deg,#EBD7A0 0 calc(1.6*var(--u)),#FFFFFF calc(1.6*var(--u)) calc(3.6*var(--u)));box-shadow:inset 0 0 0 calc(1.4*var(--u)) #A97C0F}
+.nd .ndd .opt.yel.free{background:#FACC15;color:#1C1917}.nd .ndd .opt.yel.paid{background:#fff;color:#1C1917;box-shadow:inset 0 0 0 calc(1.4*var(--u)) #CA8A04}
+.nd .ndd .opt:hover:not(:disabled),.nd .ndd .opt:focus-visible{outline:calc(2*var(--u)) solid #1C1917;outline-offset:calc(1*var(--u))}
+.nd .ndd .opt:hover:not(:disabled)>*{color:inherit!important}
+.nd .ndd .ra .opt.free:hover:not(:disabled){background:#C2410C;color:#fff!important}.nd .ndd .rd .opt.free:hover:not(:disabled){background:#3D5F96;color:#fff!important}
+.nd .ndd .ra .opt.paid:hover:not(:disabled),.nd .ndd .rd .opt.paid:hover:not(:disabled){background:#fff;color:#1C1917!important}
+.nd .ndd .opt.sel{outline:calc(2.5*var(--u)) solid #FACC15;outline-offset:calc(1*var(--u))}
+.nd .ndd .dot{width:calc(7*var(--u));height:calc(7*var(--u));margin:#-2# 0 0}
 /* Marktwert-Turnier */
 .cpool{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .ccard{border:2px solid var(--fg);border-radius:12px;background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
@@ -2085,7 +2100,7 @@ function buildDecide(st, role, side, seat, D){
     return { o, i, ex, tk, bo, free, can, hint };
   });
   const cls = role === 'def' ? 'rd' : 'ra';
-  const html = `<span class="${cls}">${opts.map(x => `<button type="button" class="opt ${x.free?'free':'paid'}${sel===x.i?' sel':''}${x.o.g?' g':''}${(x.o.a==='Fehlpass'||x.o.a==='Ballverlust')?' bad':''}" data-opt="${x.i}"${x.free ? ' data-free="1"' : ''} data-seat="${seat}" data-key="${x.i+1}" data-hint="${esc(x.hint)}"${x.can?'':' disabled'}>${esc(x.o.a)}</button>${dots(x.o.tok)}`).join(' / ')}</span>`;
+  const html = `<span class="${cls}">${opts.map(x => `<button type="button" class="opt ${x.free?'free':'paid'}${sel===x.i?' sel':''}${x.o.g?' g':''}${(x.o.a==='Fehlpass'||x.o.a==='Ballverlust')?' bad':''}${x.o.a==='Gelb'?' yel':''}" data-opt="${x.i}"${x.free ? ' data-free="1"' : ''} data-seat="${seat}" data-key="${x.i+1}" data-hint="${esc(x.hint)}"${x.can?'':' disabled'}>${esc(x.o.a)}</button>${dots(x.o.tok)}`).join(' / ')}</span>`;
   const sx = sel != null ? opts[sel] : null;
   let def;
   if (sx && sx.bo) def = `<b>${esc(sx.o.a)}</b> gewählt. Jetzt bezahlen: aufs <b>Trikot</b> oder den <b>blauen Token</b> klicken, bezahlt wird beides (Spieler erschöpft und blauer Token). Nochmal auf die Option klicken bricht ab.`;
