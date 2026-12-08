@@ -313,7 +313,10 @@ table.stats td:first-child{text-align:left;color:var(--muted)}
 .nd .photo{flex:1;position:relative;border-radius:calc(4*var(--u));overflow:hidden;background:#D8D2C6;display:flex;align-items:center;justify-content:center;min-width:0}
 .nd .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nd .photo .shirt{transform:scale(1.5)}
-.nd .crest{position:absolute;left:calc(4*var(--u));top:calc(4*var(--u));padding:calc(1*var(--u)) calc(4*var(--u));border-radius:calc(3*var(--u));background:rgba(0,0,0,.45);color:#fff;font-size:calc(8*var(--u));font-weight:700;line-height:calc(10*var(--u))}
+.nd .crest{position:absolute;left:calc(4*var(--u));top:calc(4*var(--u));width:calc(24*var(--u));height:calc(24*var(--u));display:flex;align-items:flex-start;justify-content:flex-start}
+.nd .crest img,.nd .crest svg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 calc(1*var(--u)) rgba(0,0,0,.55))}
+.nd .crest.flag{height:calc(15*var(--u))}.nd .crest.flag svg{filter:none;box-shadow:0 0 0 calc(0.8*var(--u)) rgba(255,255,255,.9)}
+.nd .crest.txt{width:auto;height:auto;padding:calc(1*var(--u)) calc(4*var(--u));border-radius:calc(3*var(--u));background:rgba(0,0,0,.45);color:#fff;font-size:calc(8*var(--u));font-weight:700;line-height:calc(10*var(--u))}
 .nd .pstate{position:absolute;left:calc(4*var(--u));bottom:calc(4*var(--u));padding:calc(1*var(--u)) calc(4*var(--u));border-radius:calc(3*var(--u));background:#fff;font-size:calc(9*var(--u));font-weight:700;line-height:calc(11*var(--u))}
 .nd .shirtpay{position:absolute;right:calc(3*var(--u));top:calc(3*var(--u))}
 .nd .sgrid{width:calc(94*var(--u));flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:calc(3*var(--u))}
@@ -3132,6 +3135,23 @@ const ND_TOK = { R:'<svg viewBox="0 0 12 12"><polygon points="6,0.8 10.6,3.4 10.
   B:'<svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" fill="#2563EB" stroke="#fff" stroke-width="1.2"/></svg>' };
 // Bildausschnitte (relativ zum Originalfoto: links, oben, Breite, Höhe), automatisch erkannt; nur Zahlen, keine Bilder
 const ND_CROPS = {"c00":[0.192,0.0,0.808,0.871],"c01":[0.145,0.0,0.757,0.974],"c02":[0.111,0.0,0.752,0.815],"c04":[0.156,0.0,0.844,0.809],"c06":[0.094,0.0,0.779,0.856],"c07":[0.234,0.0,0.732,0.789],"c08":[0.35,0.169,0.566,0.613],"c11":[0.099,0.0,0.676,0.864],"c12":[0.0,0.026,1.0,0.48],"c13":[0.238,0.0,0.6,0.771],"c16":[0.304,0.0,0.696,0.892],"c17":[0.228,0.0,0.726,0.783],"c18":[0.031,0.0,0.907,0.869],"c20":[0.18,0.0,0.67,0.74],"c21":[0.19,0.047,0.573,0.733],"c26":[0.043,0.0,0.781,1.0],"f00":[0.165,0.0,0.683,0.873],"f01":[0.089,0.0,0.637,0.813],"f02":[0.18,0.0,0.608,0.743],"f03":[0.212,0.04,0.621,0.671],"f04":[0.057,0.0,0.577,0.738],"f05":[0.255,0.0,0.558,0.713],"f06":[0.184,0.074,0.649,0.631],"f07":[0.124,0.0,0.651,0.832],"f08":[0.055,0.0,0.694,0.887],"f09":[0.205,0.0,0.617,0.788],"f10":[0.076,0.067,0.609,0.656],"f11":[0.122,0.0,0.694,0.886],"f12":[0.164,0.0,0.704,0.759],"f13":[0.148,0.0,0.717,0.774],"f14":[0.004,0.0,0.885,0.853],"f15":[0.121,0.0,0.657,0.84],"f16":[0.175,0.0,0.604,0.772],"f17":[0.149,0.0,0.662,0.713],"f18":[0.121,0.026,0.647,0.662],"f19":[0.056,0.0,0.608,0.656],"f20":[0.0,0.0,0.803,0.85],"f21":[0.181,0.046,0.703,0.897],"f22":[0.117,0.0,0.752,0.961],"f23":[0.277,0.0,0.723,0.779],"k4":[0.173,0.01,0.657,0.84],"k6":[0.068,0.0,0.813,0.876],"k7":[0.168,0.0,0.696,0.889]};
+// Wappen: VfL und Schalke nur aus dem Fotopaket (nicht im Repository); Fünftligisten mit eigenen Wappen, Nationalteams mit Flagge
+const ND_FLAG = '<svg viewBox="0 0 5 3" preserveAspectRatio="none"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>';
+const ND_CREST_SVG = {
+  // Union Flutlicht 05: gelbes Schild, Flutlichtmast
+  flu: '<svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 17-17 21C11 40 3 34 3 23z" fill="#F2C230" stroke="#1F2A44" stroke-width="3"/><path d="M20 15v22" stroke="#1F2A44" stroke-width="2.6"/><rect x="11.5" y="8" width="17" height="8" rx="1.5" fill="#1F2A44"/><g fill="#FFF6C8"><circle cx="15" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="25" cy="12" r="1.6"/></g><path d="M9 21l-4 4M31 21l4 4M8 15H4M32 15h4" stroke="#1F2A44" stroke-width="1.6" stroke-linecap="round"/><text x="20" y="35.5" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="8.5" fill="#1F2A44" stroke="#F2C230" stroke-width="2.4" paint-order="stroke">05</text></svg>',
+  // SV Ascheplatz: runder Aschenplatz-Stempel mit Kreidelinie
+  asche: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#F3E6D0" stroke="#5A2A17" stroke-width="2.4"/><circle cx="20" cy="20" r="13.5" fill="#B4502E"/><path d="M7 20h26" stroke="#F3E6D0" stroke-width="1.4"/><circle cx="20" cy="20" r="5" fill="none" stroke="#F3E6D0" stroke-width="1.4"/><text x="20" y="13.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="7" fill="#F3E6D0">SV</text><text x="20" y="31.8" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="6.2" fill="#F3E6D0">ASCHE</text></svg>',
+  // Lokomotive Leibniz: ziegelrotes Schild, Treibrad auf Schiene
+  lokl: '<svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 17-17 21C11 40 3 34 3 23z" fill="#A63A2B" stroke="#2B2523" stroke-width="3"/><circle cx="20" cy="20" r="9.5" fill="none" stroke="#F1E3C8" stroke-width="2.6"/><g stroke="#F1E3C8" stroke-width="1.6"><path d="M20 11v18M11 20h18M13.3 13.3l13.4 13.4M26.7 13.3L13.3 26.7"/></g><circle cx="20" cy="20" r="2.6" fill="#2B2523" stroke="#F1E3C8" stroke-width="1.4"/><path d="M8 33h24" stroke="#F1E3C8" stroke-width="2.2"/><path d="M11 33v3M17 33v3M23 33v3M29 33v3" stroke="#F1E3C8" stroke-width="1.4"/><text x="20" y="8.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="5.6" fill="#F1E3C8">LOK</text></svg>',
+};
+function ndCrest(club, short){
+  const img = ND.photos['w-' + club];
+  if (img) return `<span class="crest"><img src="${img}" alt="${esc(short)}"></span>`;
+  if (club === 'dfb' || club === 'dfbf') return `<span class="crest flag" title="${esc(short)}">${ND_FLAG}</span>`;
+  if (ND_CREST_SVG[club]) return `<span class="crest" title="${esc(short)}">${ND_CREST_SVG[club]}</span>`;
+  return `<span class="crest txt">${esc(short)}</span>`;
+}
 function ndChip(a, att, opt, green, tok){
   const badge = tok ? `<span class="tb ${opt ? 'tbb' : 'tbt'}">${tok.split('').map(k => ND_TOK[k] || '').join('')}</span>` : '';
   if (a === 'Gelb') return `<span class="c ${opt ? 'ylo' : 'yl'}">Gelb${badge}</span>`;
@@ -3158,7 +3178,7 @@ function ndCardHtml(id, o){
   const ph = ND.photos[id] ? `<img src="${ND.photos[id]}" alt="">` : (o.shirtPay ? '' : shirt(p, exh));
   return `<div class="pcard nd${exh ? ' exh' : ''}${o.cls ? ' ' + o.cls : ''}" ${o.attrs || ''}><div class="ndc">
     <div class="band" style="background:${team}"><b>${esc(p.name)}</b><small>${esc(p.typ || club)}</small></div>
-    <div class="toprow"><div class="photo">${ph}<span class="crest">${esc(club)}</span>${state ? `<span class="pstate">${esc(state)}</span>` : ''}${pay}</div>
+    <div class="toprow"><div class="photo">${ph}${ndCrest(clubOf(p), club)}${state ? `<span class="pstate">${esc(state)}</span>` : ''}${pay}</div>
       <div class="sgrid">${st('TEMPO', p.tempo)}<div class="st2 mw" style="background:${mwc}"><small>MIO. €</small><b>${mw}</b></div>${st('PRÄSENZ', p.praesenz)}${st('KOPF', p.kopf)}${st('ASSIST', p.assist, 1)}${st('SCHUSS', p.schuss, 1)}</div></div>
     <div class="pitch"><div class="goal" style="top:0;border-bottom:none"></div><div class="goal" style="bottom:0;border-top:none"></div>
       <div class="pgrid">${cells}</div>
@@ -3193,7 +3213,8 @@ function ndCrop(file, box){
   });
 }
 // Ein Foto speichern (aus Paket oder vom Gegner); nur echte JPEG/PNG-Daten-URLs bekannter Karten, höchstens 400 KB
-const ndOk = (id, data) => ALL_IDS.includes(id) && typeof data === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(data) && data.length < 400000;
+const ndKeyOk = id => ALL_IDS.includes(id) || (/^w-[a-z0-9]+$/.test(id) && CLUBS.some(c => 'w-' + c.k === id));
+const ndOk = (id, data) => ndKeyOk(id) && typeof data === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(data) && data.length < 400000;
 async function ndStore(map){
   const db = await ndDb(); let n = 0;
   for (const [id, data] of Object.entries(map || {})) {
@@ -3209,13 +3230,26 @@ function ndExport(){
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'footcards-fotopaket.json'; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
+// Wappen-Datei: höchstens 128 px, als PNG (Transparenz bleibt)
+function ndCrestFile(file){
+  return new Promise(res => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, 128 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+      cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url); res(cv.toDataURL('image/png')); };
+    im.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    im.src = url;
+  });
+}
 async function ndImport(files){
-  const ids = new Set(ALL_IDS), pick = {}; let other = 0, pack = 0;
+  const ids = new Set(ALL_IDS), pick = {}; let other = 0, pack = 0, used = 0;
   for (const f of files) {
     if (/\.json$/i.test(f.name)) {
-      try { const d = JSON.parse(await f.text()); if (d && d.format === 'footcards-fotos') { pack += await ndStore(d.photos); continue; } } catch (e) {}
+      try { const d = JSON.parse(await f.text()); if (d && d.format === 'footcards-fotos') { pack += await ndStore(d.photos); used++; continue; } } catch (e) {}
       other++; continue;
     }
+    const w = /^wappen-([a-z0-9]+)\.(png|webp|jpe?g)$/i.exec(f.name);
+    if (w && ndKeyOk('w-' + w[1].toLowerCase())) { const data = await ndCrestFile(f); if (data) { pack += await ndStore({ ['w-' + w[1].toLowerCase()]: data }); used++; continue; } }
     const m = /^([a-z]\d{2,3})-[^_.]*(_v\d+)?\.(jpe?g|png|webp)$/i.exec(f.name);
     if (!m || !ids.has(m[1].toLowerCase())) { other++; continue; }
     const id = m[1].toLowerCase(), variant = !!m[2];
@@ -3228,23 +3262,24 @@ async function ndImport(files){
     await new Promise(r => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').put(data, id); tx.oncomplete = r; tx.onerror = r; });
     ND.photos[id] = data; n++;
   }
-  return { n: n + pack, pack, other, variants: files.length - n - other - (pack ? 1 : 0) };
+  return { n: n + pack, pack, other, variants: files.length - n - other - used };
 }
 async function ndClear(){ try { const db = await ndDb(); await new Promise(r => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').clear(); tx.oncomplete = r; tx.onerror = r; }); } catch (e) {} ND.photos = {}; }
 function ndToggle(){ ND.on = !ND.on; LS.set('fc3-design-a9', ND.on); render(); }
+const ndCount = () => { const k = Object.keys(ND.photos), w = k.filter(x => x.startsWith('w-')).length; return { f: k.length - w, w }; };
 function ndPanel(){
-  const n = Object.keys(ND.photos).length;
+  const c0 = ndCount(), n = c0.f + c0.w;
   return `<div class="panel mode ndpanel"><h2>Kartendesign</h2>
     <div class="muted">Neues Design (Runde 9) zum Ausprobieren. „Fotos laden“ nimmt das <b>Fotopaket</b> (eine Datei) oder einzelne Fotos wie <b>c17-mickael-cuisance.jpg</b>. Die Fotos bleiben in diesem Browser. Bei einem Online-Spiel bekommt der Gegner deine Fotos automatisch.</div>
     <div class="row"><button class="btn${ND.on ? ' primary' : ''}" id="ndToggle" aria-pressed="${ND.on}">${ND.on ? 'Karten: neu' : 'Karten: alt'}</button>
       <label class="btn" style="cursor:pointer">Fotos laden<input type="file" id="ndFiles" accept="image/*,.json" multiple hidden></label>
       ${n ? `<button class="btn" id="ndExport">Fotopaket speichern</button><button class="btn" id="ndClear">Fotos entfernen</button>` : ''}</div>
-    <div class="muted" style="font-size:13px" id="ndMsg">${n ? n + ' Fotos geladen.' : 'Noch keine Fotos geladen.'}</div>
+    <div class="muted" style="font-size:13px" id="ndMsg">${n ? `${c0.f} Fotos${c0.w ? ` und ${c0.w} Wappen` : ''} geladen.` : 'Noch keine Fotos geladen.'}</div>
   </div>`;
 }
 function bindNd(){
   const t = $('#ndToggle'); if (t) t.onclick = ndToggle;
-  const f = $('#ndFiles'); if (f) f.onchange = async () => { const m = $('#ndMsg'); if (m) m.textContent = 'Fotos werden zugeschnitten …'; const r = await ndImport([...f.files]); render(); const m2 = $('#ndMsg'); if (m2) m2.textContent = `${r.n} Fotos übernommen${r.variants ? `, ${r.variants} weitere Varianten nicht gebraucht` : ''}${r.other ? `, ${r.other} Dateien ohne Kartennummer übersprungen` : ''}. Insgesamt ${Object.keys(ND.photos).length}.`; };
+  const f = $('#ndFiles'); if (f) f.onchange = async () => { const m = $('#ndMsg'); if (m) m.textContent = 'Fotos werden zugeschnitten …'; const r = await ndImport([...f.files]); render(); const m2 = $('#ndMsg'); if (m2) m2.textContent = `${r.n} Bilder übernommen${r.variants ? `, ${r.variants} weitere Varianten nicht gebraucht` : ''}${r.other ? `, ${r.other} Dateien ohne Kartennummer übersprungen` : ''}. Insgesamt ${ndCount().f} Fotos und ${ndCount().w} Wappen.`; };
   const c = $('#ndClear'); if (c) c.onclick = async () => { await ndClear(); render(); };
   const x = $('#ndExport'); if (x) x.onclick = ndExport;
 }
