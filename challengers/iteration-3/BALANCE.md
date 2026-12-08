@@ -290,3 +290,9 @@ Torhüter:
 
 Marktwerte: Feldspieler mit der Editor-Formel (Gewichte aus `tools/bewertung`), im Schnitt 1,8 Mio. (Flutlicht/Ascheplatz 2,9 Mio.); Torhüter über die xG-Rechnung (`schuesse.js`, `torhueter.js`) und dieselbe Umrechnung wie die übrigen Torhüter. Kein Tauschtest; Ausreißer der Formel möglich (z. B. Rolf Fuß 0,5 Mio. trotz Schuss 6).
 Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle gegen Lok, 60 gegen Flutlicht, 30 Zufallsspiele mit allen Karten: keine Fehler, keine hängenden Spiele, alle 19 Lok-Karten kommen vor.
+
+## 08.12.2026: Marktwert-Turnier – Variante 7 · 7 · 7 · 11 und Trainer (Lukas)
+
+- **Variante 7 · 7 · 7 · 11:** drei Vorrunden 7 gegen 7 mit 25 / 48 / 62 Mio., Finale 81 Mio. Herleitung in `TURNIER-MW.md`. Die Standardvariante 5 · 7 · 9 · 11 bleibt unverändert und ist voreingestellt.
+- **Trainer als Schalter:** Trainer-Draft vor der ersten Runde, fünf Trainer mit Start-Token und Fähigkeit (Tabelle in `TURNIER-MW.md`). Nur im Marktwert-Turnier; in allen anderen Modi ändert sich nichts.
+- **Kartendesign:** Schalter „Karten: alt/neu“ (Übersicht und oben im Spiel) zeigt Feldspieler im neuen Design (Runde 9). Torhüter bleiben im alten Design. Fotos lädt man lokal; sie bleiben im Browser (IndexedDB) und kommen nicht ins Repository.

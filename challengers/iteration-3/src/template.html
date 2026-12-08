@@ -302,7 +302,61 @@ table.stats td:first-child{text-align:left;color:var(--muted)}
 .pe-row.on{opacity:1;border-color:var(--fg)}
 .pe-row b{font-family:var(--font-d);font-size:16px;flex:1}
 .pe-row span{font-size:12.5px}
+/* Neues Kartendesign (A9, Schalter „Karten: neu“) */
+.pcard.nd{padding:0;border:0;background:none;border-radius:0;display:block;gap:0;container-type:inline-size;min-width:0}
+.pcard.nd .ndc{--u:calc(100cqw / 238);aspect-ratio:238/333;box-sizing:border-box;background:#F7F5EF;border-radius:calc(7*var(--u));box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:calc(6*var(--u)) calc(7*var(--u));font-family:var(--font-d);color:#1C1917;display:flex;flex-direction:column;gap:calc(4*var(--u));overflow:hidden;text-align:left}
+.pcard.nd.exh .ndc{filter:saturate(.35)}
+.nd .band{height:calc(27*var(--u));flex:none;border-radius:calc(4*var(--u));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 calc(7*var(--u));gap:calc(1*var(--u));min-width:0}
+.nd .band b{font-size:calc(14*var(--u));font-weight:700;line-height:calc(14*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd .band small{font-size:calc(9.5*var(--u));font-weight:500;line-height:calc(10*var(--u));opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd .toprow{height:calc(92*var(--u));flex:none;display:flex;gap:calc(4*var(--u))}
+.nd .photo{flex:1;position:relative;border-radius:calc(4*var(--u));overflow:hidden;background:#D8D2C6;display:flex;align-items:center;justify-content:center;min-width:0}
+.nd .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nd .photo .shirt{transform:scale(1.5)}
+.nd .crest{position:absolute;left:calc(4*var(--u));top:calc(4*var(--u));width:calc(24*var(--u));height:calc(24*var(--u));display:flex;align-items:flex-start;justify-content:flex-start}
+.nd .crest img,.nd .crest svg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 calc(1*var(--u)) rgba(0,0,0,.55))}
+.nd .crest.flag{height:calc(15*var(--u))}.nd .crest.flag svg{filter:none;box-shadow:0 0 0 calc(0.8*var(--u)) rgba(255,255,255,.9)}
+.nd .crest.txt{width:auto;height:auto;padding:calc(1*var(--u)) calc(4*var(--u));border-radius:calc(3*var(--u));background:rgba(0,0,0,.45);color:#fff;font-size:calc(8*var(--u));font-weight:700;line-height:calc(10*var(--u))}
+.nd .pstate{position:absolute;left:calc(4*var(--u));bottom:calc(4*var(--u));padding:calc(1*var(--u)) calc(4*var(--u));border-radius:calc(3*var(--u));background:#fff;font-size:calc(9*var(--u));font-weight:700;line-height:calc(11*var(--u))}
+.nd .shirtpay{position:absolute;right:calc(3*var(--u));top:calc(3*var(--u))}
+.nd .sgrid{width:calc(94*var(--u));flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:calc(3*var(--u))}
+.nd .st2{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:calc(3*var(--u));background:#fff;box-shadow:inset 0 0 0 1px #D6D3D1;min-width:0}
+.nd .st2.w{background:#F3EEE4}.nd .st2.mw{box-shadow:none;color:#fff}.nd .st2.mw small{color:#fff;opacity:.85}
+.nd .st2 small{font-size:calc(7.5*var(--u));font-weight:600;color:#57534E;letter-spacing:.04em;line-height:calc(8*var(--u))}
+.nd .st2 b{font-size:calc(16*var(--u));font-weight:700;line-height:calc(16*var(--u))}
+.nd .pitch{flex:1;position:relative;padding:calc(5*var(--u)) 0;display:flex;min-height:0}
+.nd .pgrid{flex:1;border-radius:calc(4*var(--u));overflow:hidden;background:#4F8446;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:calc(2*var(--u));box-shadow:0 0 0 calc(2*var(--u)) #4F8446}
+.nd .goal{position:absolute;left:50%;width:calc(52*var(--u));height:calc(6*var(--u));margin-left:calc(-26*var(--u));box-sizing:border-box;border:calc(1.5*var(--u)) solid #3F6B3A}
+.nd .pm{position:absolute;left:0;right:0;top:calc(5*var(--u));bottom:calc(5*var(--u));pointer-events:none;z-index:1}
+.nd .pm div{position:absolute;box-sizing:border-box;border:calc(1.2*var(--u)) solid rgba(255,255,255,.95)}
+.nd .cell{position:relative;background:#D5E9CC;display:flex;flex-direction:column;min-width:0}
+.nd .cell.hl{background:#F6E7A6;box-shadow:inset 0 0 0 calc(2*var(--u)) #1C1917;z-index:3}
+.nd .hf{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2*var(--u));padding:calc(1*var(--u)) calc(2*var(--u));position:relative;z-index:2}
+.nd .hf+.hf{border-top:calc(0.8*var(--u)) dotted #86B47C}
+.nd .hf.ndd{font-size:11px;line-height:1.15;text-align:center;font-family:var(--font-b);z-index:4}
+.nd .zl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:calc(22*var(--u));font-weight:700;line-height:calc(22*var(--u));color:#C6DFBB;z-index:0;letter-spacing:.04em}
+.nd .c{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;height:calc(12.5*var(--u));width:calc(60*var(--u));padding:0 calc(2*var(--u));font-weight:600;font-size:calc(10.5*var(--u));line-height:calc(12.5*var(--u));white-space:nowrap;box-sizing:border-box}
+.nd .c.long{font-size:calc(9*var(--u));letter-spacing:-.01em}
+.nd .a{border-radius:calc(2*var(--u));background:#C2410C;color:#fff}
+.nd .ao{border-radius:calc(2*var(--u));background:#fff;color:#9A3412;box-shadow:inset 0 0 0 calc(1.4*var(--u)) #C2410C}
+.nd .d{border-radius:calc(9*var(--u));background:#3D5F96;color:#fff}
+.nd .do{border-radius:calc(9*var(--u));background:#fff;color:#2E4A78;box-shadow:inset 0 0 0 calc(1.4*var(--u)) #3D5F96}
+.nd .a.g{background:#A97C0F}.nd .ao.g{color:#1C1917;background:repeating-linear-gradient(135deg,#EBD7A0 0 calc(1.6*var(--u)),#FFFFFF calc(1.6*var(--u)) calc(3.6*var(--u)));box-shadow:inset 0 0 0 calc(1.4*var(--u)) #A97C0F}
+.nd .yl{border-radius:calc(9*var(--u));background:#FACC15;color:#1C1917}.nd .ylo{border-radius:calc(9*var(--u));background:#fff;color:#1C1917;box-shadow:inset 0 0 0 calc(1.4*var(--u)) #CA8A04}
+.nd .bad.a,.nd .bad.ao{font-style:normal}
+.nd .tb{position:absolute;right:calc(5*var(--u));display:flex;gap:calc(1*var(--u));z-index:3}.nd .tb svg{width:calc(8*var(--u));height:calc(8*var(--u))}
+.nd .tbt{top:#-4.5#}.nd .tbb{bottom:#-4.5#}
+.ndpanel .row{flex-wrap:wrap}
 /* Marktwert-Turnier */
+.cpool{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ccard{border:2px solid var(--fg);border-radius:12px;background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ccard.tpk{cursor:pointer}.ccard.tpk:hover,.ccard.tpk:focus{outline:3px solid var(--hl)}.ccard.taken{opacity:.55}
+.ccard-h small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.ccard-h b{font-family:var(--font-d);font-size:21px}
+.ccard-tok{display:flex;align-items:center;gap:8px;font-size:13.5px}.ccard-tok .tok{width:18px;height:18px;flex:none}
+.ccard-ab{display:flex;flex-direction:column;gap:2px;font-size:13.5px}.ccard-ab b{font-size:14.5px}
+.ccard-by{font-size:12px;font-weight:700}
+.cline{display:flex;align-items:center;gap:7px;font-size:13px;margin:6px 0 2px}.cline .tok{width:14px;height:14px;flex:none}
+.mwopt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:8px 0}.mwopt label{display:flex;align-items:center;gap:6px}
 .mprice{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}.mprice b{font-family:var(--font-d);font-size:20px}.mprice small{font-size:11.5px;color:var(--muted)}
 .dcard.msel .pcard{outline:3px solid var(--hl);outline-offset:-1px}.mpr{font-weight:700;font-size:13px;white-space:nowrap}
 .ttag.mw-t5{background:#e7d9c9}.ttag.mw-ver{background:#e8d3f0}.ttag.mw-nat{background:#ffe9a8}
@@ -745,6 +799,7 @@ function cardHtml(id, o){
   o = o || {};
   const p = card(id);
   if (p.fields) return gkHtml(id, o);
+  if (ND.on) return ndCardHtml(id, o);
   const t = o.team;
   const exh = t && t.exhausted.includes(id);
   const yel = t && t.yellow[id];
@@ -1743,7 +1798,7 @@ function boardHtml(st){
   const g = { A: st.goals.A, B: st.goals.B };
   if (rp && rp.prev.out.k === 'goal' && rp.step < 2) g[rp.prev.possStart]--;
   const pulse = rp && rp.prev.out.k === 'goal' && rp.step >= 2;
-  const clock = st.phase==='mmarket' ? 'Marktwert-Turnier · Markt' : st.phase==='mfinal' ? 'Marktwert-Turnier · Final-Elf' : st.phase==='mover' ? 'Turnierende' : st.phase==='tdraft' ? 'Turnier · Draft' : st.phase==='tsteal' ? 'Turnier · Beutezug' : st.phase==='tover' ? 'Turnierende' : st.phase==='over' && !rp ? 'Abpfiff' : st.phase==='draft' ? 'Draft' : st.phase==='scout' ? 'Scouting' : st.phase==='setup' ? 'Aufstellung' : (st.phase==='half' && !rp) || app.swap ? 'Halbzeitpause' : `${rp?rp.prev.minute+1:st.minute}. Minute · ${st.stoppage && !rp ? 'Nachspielzeit' : st.finalPhase && !rp ? 'Schlussphase' : (rp&&rp.prev.half?rp.prev.half:st.half) + '. Halbzeit'}`;
+  const clock = st.phase==='mcoach' ? 'Marktwert-Turnier · Trainerwahl' : st.phase==='mmarket' ? 'Marktwert-Turnier · Markt' : st.phase==='mfinal' ? 'Marktwert-Turnier · Final-Elf' : st.phase==='mover' ? 'Turnierende' : st.phase==='tdraft' ? 'Turnier · Draft' : st.phase==='tsteal' ? 'Turnier · Beutezug' : st.phase==='tover' ? 'Turnierende' : st.phase==='over' && !rp ? 'Abpfiff' : st.phase==='draft' ? 'Draft' : st.phase==='scout' ? 'Scouting' : st.phase==='setup' ? 'Aufstellung' : (st.phase==='half' && !rp) || app.swap ? 'Halbzeitpause' : `${rp?rp.prev.minute+1:st.minute}. Minute · ${st.stoppage && !rp ? 'Nachspielzeit' : st.finalPhase && !rp ? 'Schlussphase' : (rp&&rp.prev.half?rp.prev.half:st.half) + '. Halbzeit'}`;
   const possNow = rp ? (rp.step>=2?rp.prev.possEnd:rp.prev.possStart) : st.poss;
   const pd = s => possNow===s && !['draft','setup','scout','tdraft','tsteal','tover','mmarket','mfinal','mover'].includes(st.phase) && !((st.phase==='over'||st.phase==='half')&&!rp) && !app.swap ? '<span class="possdot" title="Ballbesitz"></span>' : '';
   const vwarn = app.mode === 'p2p' && app.versionMismatch ? `<div class="notice vwarn" style="margin-top:12px"><b>Ihr spielt unterschiedliche Versionen</b> (du: ${esc(BUILD || '?')}, ${app.isHost ? 'dein Gegner' : 'Gastgeber'}: ${esc(app.versionMismatch)}). Das führt zu Fehlern. Bitte ${app.isHost ? 'deinen Gegner die Seite neu laden lassen' : 'die Seite neu laden'} (Strg+F5 bzw. Cmd+Shift+R) und neu beitreten. Die Version steht oben neben dem Titel.</div>` : '';
@@ -1811,8 +1866,8 @@ function render(){
   $('#volCtl').hidden = !app.mode;
   if (!app.mode) { top.innerHTML=''; v.innerHTML = lobbyHtml(); bindLobby(); return; }
   const sp = speed();
-  top.innerHTML = `<button class="btn" id="sound" aria-pressed="${SFX.on()}">${SFX.on()?'Ton an':'Ton aus'}</button><label class="row" style="gap:6px"><span class="label">Tempo</span><select id="speed" aria-label="Tempo">${Object.keys(SPEEDS).map(k=>`<option value="${k}"${k===sp?' selected':''}>${k}</option>`).join('')}</select></label><button class="btn" id="leave">Zur Übersicht</button>`;
-  $('#leave').onclick = leave;
+  top.innerHTML = `<button class="btn" id="sound" aria-pressed="${SFX.on()}">${SFX.on()?'Ton an':'Ton aus'}</button><label class="row" style="gap:6px"><span class="label">Tempo</span><select id="speed" aria-label="Tempo">${Object.keys(SPEEDS).map(k=>`<option value="${k}"${k===sp?' selected':''}>${k}</option>`).join('')}</select></label><button class="btn" id="ndTop" aria-pressed="${ND.on}" title="Kartendesign umschalten">${ND.on ? 'Karten: neu' : 'Karten: alt'}</button><button class="btn" id="leave">Zur Übersicht</button>`;
+  $('#leave').onclick = leave; $('#ndTop').onclick = ndToggle;
   $('#speed').onchange = e => { LS.set('fc-speed', e.target.value); };
   $('#sound').onclick = () => { SFX.toggle(); render(); };
   const st = app.st;
@@ -2304,7 +2359,7 @@ function deckPanel(st, s, own){
   const group = (title, ids, where, note) => ids.length ? `<div class="dgroup"><div class="label">${title} <span class="muted">(${ids.length})</span>${note?` <span class="muted" style="text-transform:none;letter-spacing:0">${note}</span>`:''}</div><div class="minis">${ids.map(id=>mini(id, where)).join('')}</div></div>` : '';
   const zoneNote = own && zoneFor ? `· Aktion in ${zoneFor} beim nächsten ${nextRole==='att'?'Angriff':'Abwehrzug'}` : '';
   return `<div class="panel deck"><div class="row" style="justify-content:space-between"><h3 style="font-size:20px">${own&&app.mode!=='local'?'Dein Deck':'Deck '+esc(teamLabel(s))}</h3>
-      <div class="toks" title="Token"><span class="tok R${t.tok.R?' on':''}" title="roter Token${t.tok.R?' vorhanden':''}"></span><span class="tok G${t.tok.G?' on':''}" title="grüner Token${t.tok.G?' vorhanden':''}"></span><span class="tok B${t.tok.B?' on':''}" title="blauer Token${t.tok.B?' vorhanden':''}"></span></div></div>
+      <div class="toks" title="Token"><span class="tok R${t.tok.R?' on':''}" title="roter Token${t.tok.R?' vorhanden':''}"></span><span class="tok G${t.tok.G?' on':''}" title="grüner Token${t.tok.G?' vorhanden':''}"></span><span class="tok B${t.tok.B?' on':''}" title="blauer Token${t.tok.B?' vorhanden':''}"></span></div></div>${coachLine(t.coach)}
     <div class="pilevis"><div class="stack" aria-label="Nachziehstapel">${'<i></i>'.repeat(Math.min(4,t.pile.length))}<b>${t.pile.length}</b></div>
       <div class="muted" style="font-size:13px">${t.pile.length} im Stapel · ${t.discard.length} gespielt · ${t.exhausted.length} erschöpft${t.out.length?' · '+t.out.length+' vom Platz':''}<br>Nach ${t.pile.length} weiteren ${t.pile.length===1?'Karte':'Karten'} wird neu gemischt.</div></div>
     ${group('Auf dem Tisch', onTable, 'table')}${hidden.length?`<div class="muted" style="font-size:13px">1 Karte liegt verdeckt auf dem Tisch.</div>`:''}
@@ -2516,7 +2571,7 @@ function tourOverHtml(st){
 function tourSave(st){ if (st && st.tour && app.mode === 'local') LS.set('fc3-tour', { st, t: Date.now() }); }
 
 // ---------- Marktwert-Turnier (Lukas): Markt mit Marktwerten, Zwangsverkauf, Finalauswahl ----------
-const MWT_PHASES = ['mmarket', 'mfinal', 'mover'];
+const MWT_PHASES = ['mcoach', 'mmarket', 'mfinal', 'mover'];
 const mwtMio = v => FC.mwtFmt(v);
 function mwtSeat(st){ return app.mode === 'local' ? FC.actor(st) : app.me; }
 function mwtTag(id){
@@ -2529,7 +2584,7 @@ function mwtCard(id, o){
   return `<div class="dcard${o.ok ? ' tpk' : ' off'}${o.sel ? ' msel' : ''}" data-cid="${id}"${attr}><div class="mprice"><b>${mwtMio(FC.mwOf(id))}</b>${o.note ? `<small>${esc(o.note)}</small>` : ''}</div>${mwtTag(id)}${cardHtml(id, { cls: o.ok ? 'pickable' : '' })}</div>`;
 }
 function mwtTable(st){
-  const M = st.mwt, R = FC.MWT_ROUNDS;
+  const M = st.mwt, R = FC.mwtCfg(st).rounds;
   const row = (i, label) => {
     const r = M.results.find(x => x.round === i), cur = (i < 3 ? !M.final && M.round === i : M.final) && !r;
     return `<tr class="${cur ? 'cur' : ''}"><td>${label}</td><td>${r ? `${r.goals[0]}:${r.goals[1]}` : cur ? '<span class="muted">läuft</span>' : ''}</td></tr>`;
@@ -2538,15 +2593,15 @@ function mwtTable(st){
     ${R.map((x, i) => row(i, `${i + 1}. ${x.field + 1} gegen ${x.field + 1}<small class="muted"> · ${esc(FC.MWT_GROUP_NAME[x.group])}</small>`)).join('')}${row(3, 'Finale 11 gegen 11')}</table>`;
 }
 function mwtSquad(st, s, r){
-  const M = st.mwt, t = M.teams[r][s], R = FC.MWT_ROUNDS[r];
+  const M = st.mwt, t = M.teams[r][s], R = FC.mwtCfg(st).rounds[r];
   const li = id => { const p = card(id); return `<li data-tprev="${id}">${shirt(p)}<span><b>${esc(p.name)}</b><small>${p.fields ? 'Torhüter ' + p.fields.join('-') : `T${p.tempo} · P${p.praesenz} · A${p.assist} · K${p.kopf} · S${p.schuss}`}</small></span><span class="mpr">${mwtMio(FC.mwOf(id))}</span></li>`; };
   const open = R.field - t.f.length;
-  return `<div class="tcol"><div class="khead t${s === 'A' ? 'a' : 'b'}"><b>${esc(teamLabel(s))}</b><span>Budget <b>${mwtMio(M.budget[s])}</b></span></div>
+  return `<div class="tcol"><div class="khead t${s === 'A' ? 'a' : 'b'}"><b>${esc(teamLabel(s))}</b><span>Budget <b>${mwtMio(M.budget[s])}</b></span></div>${coachLine(M.coach && M.coach[s])}
     <ul class="tlist">${[t.g, ...t.f].filter(Boolean).map(li).join('')}${open > 0 ? `<li class="muted">noch ${open} Feldspieler</li>` : ''}${t.g ? '' : '<li class="muted">noch kein Torhüter</li>'}</ul></div>`;
 }
 function mwtHead(st){
-  const M = st.mwt, R = FC.MWT_ROUNDS[M.round];
-  const title = st.phase === 'mover' ? 'Turnierende' : M.final ? 'Finale · 11 gegen 11' : `Runde ${M.round + 1} von 3 · ${R.field + 1} gegen ${R.field + 1}`;
+  const M = st.mwt, R = FC.mwtCfg(st).rounds[M.round];
+  const title = st.phase === 'mcoach' ? 'Trainerwahl' : st.phase === 'mover' ? 'Turnierende' : M.final ? 'Finale · 11 gegen 11' : `Runde ${M.round + 1} von 3 · ${R.field + 1} gegen ${R.field + 1}`;
   return `<div class="tour-head"><div><div class="sc-tag">Marktwert-Turnier</div><h2>${esc(title)}</h2></div>${mwtTable(st)}</div>`;
 }
 function mwtHtml(st){
@@ -2558,8 +2613,9 @@ function mwtHtml(st){
       <div class="tcols">${fin('A')}${fin('B')}</div><div class="row" style="justify-content:center"><button class="btn primary" id="mwtLeave">Zur Übersicht</button></div></div>`;
   }
   if (st.phase === 'mfinal') return `<div class="tour">${head}${mwtFinalHtml(st)}</div>`;
+  if (st.phase === 'mcoach') return `<div class="tour">${head}${mwtCoachHtml(st)}</div>`;
   const me = mwtSeat(st), a = FC.actor(st), mine = canAct(st) && a === me, legal = mine ? FC.legal(st, a) : [];
-  const can = new Set(legal.map(x => x.id)), R = FC.MWT_ROUNDS[M.round];
+  const can = new Set(legal.map(x => x.id)), R = FC.mwtCfg(st).rounds[M.round];
   const youA = app.mode === 'local' ? esc(teamLabel(a)) + ' ist dran' : 'Du bist dran';
   let notice, extra = '';
   if (M.step === 'name') {
@@ -2587,6 +2643,30 @@ function mwtHtml(st){
     <div class="tmarket"><div class="khead"><b>Torhüter</b><span>${esc(FC.MWT_GROUP_NAME[R.group])} · jeder kauft genau einen, statt eines Feldspielers</span></div><div class="pool">${gks}</div></div>
     <div class="tcols">${mwtSquad(st, 'A', M.round)}${mwtSquad(st, 'B', M.round)}</div></div>`;
 }
+// Trainer: Karte mit Token zum Anpfiff und Fähigkeit
+const TOK_LABEL = { R: 'rot', G: 'grün', B: 'blau' };
+function coachCard(id, o){
+  o = o || {};
+  const c = FC.COACHES.find(x => x.id === id); if (!c) return '';
+  const attr = o.data ? ` role="button" tabindex="0" ${o.data}` : '';
+  return `<div class="ccard${o.ok ? ' tpk' : ''}${o.taken ? ' taken' : ''}"${attr}><div class="ccard-h"><small>Trainer</small><b>${esc(c.name)}</b></div>
+    <div class="ccard-tok"><span class="tok ${c.tok} on"></span><span>Zum Anpfiff jedes Spiels: <b>${TOK_LABEL[c.tok]}er Token</b></span></div>
+    <div class="ccard-ab"><b>${esc(c.ability)}</b><span>${esc(c.text)}</span></div>${o.taken ? `<div class="ccard-by">${esc(o.taken)}</div>` : ''}</div>`;
+}
+function coachLine(id){
+  const c = id && FC.COACHES.find(x => x.id === id);
+  return c ? `<div class="cline" title="${esc(c.text)}"><span class="tok ${c.tok} on"></span><span>Trainer <b>${esc(c.name)}</b> · ${esc(c.ability)}</span></div>` : '';
+}
+function mwtCoachHtml(st){
+  const M = st.mwt, a = FC.actor(st), me = mwtSeat(st), mine = canAct(st) && a === me;
+  const youA = app.mode === 'local' ? esc(teamLabel(a)) + ' ist dran' : 'Du bist dran';
+  const notice = mine ? `<b>${youA}:</b> Wähle einen Trainer. Er bringt zum Anpfiff jedes Spiels einen Token und hat eine Fähigkeit, die das ganze Turnier gilt.`
+    : `<span class="thinking"></span>${esc(teamLabel(a))} wählt einen Trainer …`;
+  const by = id => ['A', 'B'].find(s => M.coach[s] === id);
+  const cards = FC.COACHES.map(c => { const t = by(c.id), ok = mine && M.coachPool.includes(c.id);
+    return coachCard(c.id, { ok, taken: t ? teamLabel(t) : '', data: ok ? `data-mcoach="${c.id}"` : '' }); }).join('');
+  return `<div class="notice${mine ? '' : ' wait'}">${notice}</div><div class="cpool">${cards}</div>`;
+}
 // Finale: 10 Feldspieler (mindestens einer aus jeder Runde) und ein Torhüter, zusammen höchstens das Finalbudget
 function mwtFinalHtml(st){
   const M = st.mwt, s = mwtSeat(st), o = s && FC.other(s);
@@ -2595,9 +2675,9 @@ function mwtFinalHtml(st){
   const P = app.mwtFin && app.mwtFin.seat === s ? app.mwtFin : (app.mwtFin = { seat: s, ids: [], gk: null });
   const cost = P.ids.reduce((x, id) => x + FC.mwOf(id), 0) + (P.gk ? FC.mwOf(P.gk) : 0), B = M.budget[s];
   const miss = M.teams.map((t, i) => t[s].f.some(id => P.ids.includes(id)) ? null : i + 1).filter(Boolean);
-  const ok = P.ids.length === FC.MWT_FINAL.field && P.gk && !miss.length && cost <= B;
+  const ok = P.ids.length === FC.mwtCfg(st).final.field && P.gk && !miss.length && cost <= B;
   const who = app.mode === 'local' ? `<span class="label">${esc(teamLabel(s))} ist dran · ${esc(teamLabel(o))} schaut bitte weg</span>` : '';
-  const block = (t, i) => `<div class="tmarket"><div class="khead"><b>Runde ${i + 1}</b><span>${esc(FC.MWT_GROUP_NAME[FC.MWT_ROUNDS[i].group])}</span></div><div class="pool">${[t[s].g, ...t[s].f].map(id => mwtCard(id, { ok: true, sel: P.ids.includes(id) || P.gk === id, data: `data-mfin="${id}"` })).join('')}</div></div>`;
+  const block = (t, i) => `<div class="tmarket"><div class="khead"><b>Runde ${i + 1}</b><span>${esc(FC.MWT_GROUP_NAME[FC.mwtCfg(st).rounds[i].group])}</span></div><div class="pool">${[t[s].g, ...t[s].f].map(id => mwtCard(id, { ok: true, sel: P.ids.includes(id) || P.gk === id, data: `data-mfin="${id}"` })).join('')}</div></div>`;
   return `<div class="panel setup">${who}<h2 class="setup-h">Final-Elf wählen</h2>
     <div class="muted">10 Feldspieler, mindestens einer aus jeder Runde, und ein Torhüter. Jede Karte kostet wieder ihren Marktwert. Antippen wählt aus oder ab.</div>
     <div class="mfinbar"><span><b>${P.ids.length}</b>/10 Feldspieler</span><span>Torhüter: <b>${P.gk ? esc(card(P.gk).name) : '–'}</b></span><span class="${cost > B ? 'bad' : ''}">Kosten <b>${mwtMio(cost)}</b> von ${mwtMio(B)}</span>${miss.length ? `<span class="bad">fehlt: Runde ${miss.join(', ')}</span>` : ''}<button class="btn primary" id="mfinOk" ${ok ? '' : 'disabled'}>Final-Elf bestätigen</button></div>
@@ -2605,12 +2685,13 @@ function mwtFinalHtml(st){
 }
 function mwtOverHtml(st){
   const M = st.mwt, r = M.results[M.results.length - 1];
-  const bonus = !M.final && r && r.winner ? `<div class="notice">${esc(teamLabel(r.winner))} bekommt ${mwtMio(FC.MWT_ROUNDS[M.round].bonus * 10 / 10)} Siegerbonus für ${M.round < 2 ? 'die nächste Runde' : 'das Finale'}.</div>` : '';
+  const bonus = !M.final && r && r.winner ? `<div class="notice">${esc(teamLabel(r.winner))} bekommt ${mwtMio(FC.mwtCfg(st).rounds[M.round].bonus)} Siegerbonus für ${M.round < 2 ? 'die nächste Runde' : 'das Finale'}.</div>` : '';
   const nxt = M.final ? 'Zum Turnier-Ergebnis' : M.round < 2 ? `Weiter zu Runde ${M.round + 2}` : 'Weiter zum Finale';
   return `<div class="tour-mini">${mwtTable(st)}</div>${bonus}<div class="row"><button class="btn primary" id="mwtNext" data-enter>${nxt}</button></div>`;
 }
 function bindMwt(){
   const go = (el, f) => { el.onclick = f; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; };
+  document.querySelectorAll('[data-mcoach]').forEach(el => go(el, () => { SFX.play('flip'); act({ type: 'mcoach', id: el.dataset.mcoach }); }));
   document.querySelectorAll('[data-mstack]').forEach(el => go(el, () => { SFX.play('flip'); act({ type: 'mstack', id: el.dataset.mstack }); }));
   document.querySelectorAll('[data-mbuy]').forEach(el => go(el, () => { SFX.play('flip'); act({ type: 'mbuy', id: el.dataset.mbuy }); }));
   document.querySelectorAll('[data-msell]').forEach(el => go(el, () => {
@@ -2624,7 +2705,7 @@ function bindMwt(){
   document.querySelectorAll('[data-mfin]').forEach(el => go(el, () => {
     const P = app.mwtFin, id = el.dataset.mfin;
     if (card(id).fields) P.gk = P.gk === id ? null : id;
-    else { const i = P.ids.indexOf(id); if (i >= 0) P.ids.splice(i, 1); else if (P.ids.length < FC.MWT_FINAL.field) P.ids.push(id); }
+    else { const i = P.ids.indexOf(id); if (i >= 0) P.ids.splice(i, 1); else if (P.ids.length < FC.mwtCfg(app.st).final.field) P.ids.push(id); }
     render();
   }));
   const fo = $('#mfinOk'); if (fo) fo.onclick = () => { const P = app.mwtFin; app.mwtFin = null; act({ type: 'mfinal', ids: P.ids.slice(), gk: P.gk }); };
@@ -2634,13 +2715,19 @@ function mwtSave(st){ if (st && st.mwt && app.mode === 'local') LS.set('fc3-mwt'
 function mwtPanel(){
   const sv = LS.get('fc3-mwt');
   return `<div class="panel mode"><h2>Marktwert-Turnier</h2>
-      <div class="muted">Drei Vorrunden mit jeweils neuem Kader (5 gegen 5, 7 gegen 7, 9 gegen 9): Stapel nennen, Karten zum Marktwert kaufen, wer pleite ist, muss verkaufen. Im Finale 11 gegen 11 aus allen drei Kadern.</div>
+      <div class="muted">Drei Vorrunden mit jeweils neuem Kader: Stapel nennen, Karten zum Marktwert kaufen, wer pleite ist, muss verkaufen. Im Finale 11 gegen 11 aus allen drei Kadern.</div>
+      <div class="mwopt"><span>Vorrunden:</span>${Object.entries(FC.MWT_VARIANTS).map(([k, v]) => `<label><input type="radio" name="mwtVar" value="${k}"${mwtPref().v === k ? ' checked' : ''}> ${esc(v.name)}</label>`).join('')}
+        <label><input type="checkbox" id="mwtCoach"${mwtPref().coaches ? ' checked' : ''}> mit Trainern (Draft zu Beginn)</label></div>
+      <div class="muted" style="font-size:13px">${Object.values(FC.MWT_VARIANTS).map(v => `${esc(v.name)}: Budget ${v.rounds.map(r => mwtMio(r.budget)).join(' / ')}, Finale ${mwtMio(v.final.budget)}`).join(' · ')}</div>
       <div class="row"><button class="btn primary" id="mwtLocal">An einem Gerät</button>${P2P_BUILD ? '<button class="btn" id="mwtP2P">Online (Spielcode)</button>' : ''}</div>
       ${sv && sv.st && sv.st.mwt && sv.st.phase !== 'mover' ? `<div class="row"><button class="btn" id="mwtResume">Turnier fortsetzen <small>(${sv.st.mwt.final ? 'Finale' : 'Runde ' + (sv.st.mwt.round + 1)})</small></button></div>` : ''}
     </div>`;
 }
+function mwtPref(){ const p = LS.get('fc3-mwt-pref') || {}; return { v: FC.MWT_VARIANTS[p.v] ? p.v : 'std', coaches: !!p.coaches }; }
 function bindMwtLobby(){
-  const o = () => ({ mode: 'mwt', chaseRule: gameOpts().chaseRule, names: { A: 'Heim', B: 'Gast' } });
+  const save = () => { const r = document.querySelector('input[name="mwtVar"]:checked'), c = $('#mwtCoach'); LS.set('fc3-mwt-pref', { v: r ? r.value : 'std', coaches: !!(c && c.checked) }); };
+  document.querySelectorAll('input[name="mwtVar"]').forEach(el => el.onchange = save); const cc = $('#mwtCoach'); if (cc) cc.onchange = save;
+  const o = () => { save(); const p = mwtPref(); return { mode: 'mwt', mwtVar: p.v, coaches: p.coaches, chaseRule: gameOpts().chaseRule, names: { A: 'Heim', B: 'Gast' } }; };
   const ml = $('#mwtLocal'); if (ml) ml.onclick = () => startLocal('local', o());
   const mp = $('#mwtP2P'); if (mp) mp.onclick = () => { app.lobbyMsg=''; p2pHost(false, o()); };
   const mr = $('#mwtResume'); if (mr) mr.onclick = () => { const sv = LS.get('fc3-mwt'); if (!sv) return; clearReplayTimers(); app.replay = null; app.mode = 'local'; app.me = null; app.st = sv.st; render(); };
@@ -3036,6 +3123,166 @@ async function deleteOnline(code){
 // ---------- Online ohne Claude (direkte Verbindung über PeerJS) ----------
 const P2P_PREFIX = 'footcards-v3-';
 const LS = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
+
+// ---------- Neues Kartendesign (A9) – Schalter „Karten: neu“, Fotos nur lokal im Browser ----------
+// Fotos bleiben auf dem eigenen Gerät (IndexedDB), sie werden nicht hochgeladen und liegen nicht im Repository.
+const ND = { on: !!LS.get('fc3-design-a9'), photos: {} };
+const ND_COL = { weiss:'#1C1917', lila:'#5B2A86', blau:'#1E4FA0', s04:'#1E4FA0', dfb:'#1C1917', dfbf:'#1C1917', gelb:'#B08900', asche:'#B4502E' };
+const ND_WORD = { 'Passabfangen':'Abfangen', 'Ball sichern':'Sichern', 'Befreiungsschlag':'Befreiung', 'Diagonalball':'Diagonal', 'Schuss blocken':'Schussblock', '-- und erschöpft':'erschöpft', '-- und Regeneriert':'frisch' };
+const ND_GRID = { LO:[1,'1 / span 3'], ZO:[2,'1 / span 2'], RO:[3,'1 / span 3'], ZM:[2,'3 / span 2'], LD:[1,'4 / span 3'], ZD:[2,'5 / span 2'], RD:[3,'4 / span 3'] };
+const ND_TOK = { R:'<svg viewBox="0 0 12 12"><polygon points="6,0.8 10.6,3.4 10.6,8.6 6,11.2 1.4,8.6 1.4,3.4" fill="#DC2626" stroke="#fff" stroke-width="1.2"/></svg>',
+  G:'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#15803D" stroke="#fff" stroke-width="1.2"/></svg>',
+  B:'<svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" fill="#2563EB" stroke="#fff" stroke-width="1.2"/></svg>' };
+// Bildausschnitte (relativ zum Originalfoto: links, oben, Breite, Höhe), automatisch erkannt; nur Zahlen, keine Bilder
+const ND_CROPS = {"c00":[0.192,0.0,0.808,0.871],"c01":[0.145,0.0,0.757,0.974],"c02":[0.111,0.0,0.752,0.815],"c04":[0.156,0.0,0.844,0.809],"c06":[0.094,0.0,0.779,0.856],"c07":[0.234,0.0,0.732,0.789],"c08":[0.35,0.169,0.566,0.613],"c11":[0.099,0.0,0.676,0.864],"c12":[0.0,0.026,1.0,0.48],"c13":[0.238,0.0,0.6,0.771],"c16":[0.304,0.0,0.696,0.892],"c17":[0.228,0.0,0.726,0.783],"c18":[0.031,0.0,0.907,0.869],"c20":[0.18,0.0,0.67,0.74],"c21":[0.19,0.047,0.573,0.733],"c26":[0.043,0.0,0.781,1.0],"f00":[0.165,0.0,0.683,0.873],"f01":[0.089,0.0,0.637,0.813],"f02":[0.18,0.0,0.608,0.743],"f03":[0.212,0.04,0.621,0.671],"f04":[0.057,0.0,0.577,0.738],"f05":[0.255,0.0,0.558,0.713],"f06":[0.184,0.074,0.649,0.631],"f07":[0.124,0.0,0.651,0.832],"f08":[0.055,0.0,0.694,0.887],"f09":[0.205,0.0,0.617,0.788],"f10":[0.076,0.067,0.609,0.656],"f11":[0.122,0.0,0.694,0.886],"f12":[0.164,0.0,0.704,0.759],"f13":[0.148,0.0,0.717,0.774],"f14":[0.004,0.0,0.885,0.853],"f15":[0.121,0.0,0.657,0.84],"f16":[0.175,0.0,0.604,0.772],"f17":[0.149,0.0,0.662,0.713],"f18":[0.121,0.026,0.647,0.662],"f19":[0.056,0.0,0.608,0.656],"f20":[0.0,0.0,0.803,0.85],"f21":[0.181,0.046,0.703,0.897],"f22":[0.117,0.0,0.752,0.961],"f23":[0.277,0.0,0.723,0.779],"k4":[0.173,0.01,0.657,0.84],"k6":[0.068,0.0,0.813,0.876],"k7":[0.168,0.0,0.696,0.889]};
+// Wappen: VfL und Schalke nur aus dem Fotopaket (nicht im Repository); Fünftligisten mit eigenen Wappen, Nationalteams mit Flagge
+const ND_FLAG = '<svg viewBox="0 0 5 3" preserveAspectRatio="none"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>';
+const ND_CREST_SVG = {
+  // Union Flutlicht 05: gelbes Schild, Flutlichtmast
+  flu: '<svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 17-17 21C11 40 3 34 3 23z" fill="#F2C230" stroke="#1F2A44" stroke-width="3"/><path d="M20 15v22" stroke="#1F2A44" stroke-width="2.6"/><rect x="11.5" y="8" width="17" height="8" rx="1.5" fill="#1F2A44"/><g fill="#FFF6C8"><circle cx="15" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="25" cy="12" r="1.6"/></g><path d="M9 21l-4 4M31 21l4 4M8 15H4M32 15h4" stroke="#1F2A44" stroke-width="1.6" stroke-linecap="round"/><text x="20" y="35.5" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="8.5" fill="#1F2A44" stroke="#F2C230" stroke-width="2.4" paint-order="stroke">05</text></svg>',
+  // SV Ascheplatz: runder Aschenplatz-Stempel mit Kreidelinie
+  asche: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#F3E6D0" stroke="#5A2A17" stroke-width="2.4"/><circle cx="20" cy="20" r="13.5" fill="#B4502E"/><path d="M7 20h26" stroke="#F3E6D0" stroke-width="1.4"/><circle cx="20" cy="20" r="5" fill="none" stroke="#F3E6D0" stroke-width="1.4"/><text x="20" y="13.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="7" fill="#F3E6D0">SV</text><text x="20" y="31.8" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="6.2" fill="#F3E6D0">ASCHE</text></svg>',
+  // Lokomotive Leibniz: ziegelrotes Schild, Treibrad auf Schiene
+  lokl: '<svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 17-17 21C11 40 3 34 3 23z" fill="#A63A2B" stroke="#2B2523" stroke-width="3"/><circle cx="20" cy="20" r="9.5" fill="none" stroke="#F1E3C8" stroke-width="2.6"/><g stroke="#F1E3C8" stroke-width="1.6"><path d="M20 11v18M11 20h18M13.3 13.3l13.4 13.4M26.7 13.3L13.3 26.7"/></g><circle cx="20" cy="20" r="2.6" fill="#2B2523" stroke="#F1E3C8" stroke-width="1.4"/><path d="M8 33h24" stroke="#F1E3C8" stroke-width="2.2"/><path d="M11 33v3M17 33v3M23 33v3M29 33v3" stroke="#F1E3C8" stroke-width="1.4"/><text x="20" y="8.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="5.6" fill="#F1E3C8">LOK</text></svg>',
+};
+function ndCrest(club, short){
+  const img = ND.photos['w-' + club];
+  if (img) return `<span class="crest"><img src="${img}" alt="${esc(short)}"></span>`;
+  if (club === 'dfb' || club === 'dfbf') return `<span class="crest flag" title="${esc(short)}">${ND_FLAG}</span>`;
+  if (ND_CREST_SVG[club]) return `<span class="crest" title="${esc(short)}">${ND_CREST_SVG[club]}</span>`;
+  return `<span class="crest txt">${esc(short)}</span>`;
+}
+function ndChip(a, att, opt, green, tok){
+  const badge = tok ? `<span class="tb ${opt ? 'tbb' : 'tbt'}">${tok.split('').map(k => ND_TOK[k] || '').join('')}</span>` : '';
+  if (a === 'Gelb') return `<span class="c ${opt ? 'ylo' : 'yl'}">Gelb${badge}</span>`;
+  const w = ND_WORD[a] || a, cls = (att ? 'a' : 'd') + (opt ? 'o' : '') + (green ? ' g' : '') + (a === 'Fehlpass' || a === 'Ballverlust' ? ' bad' : '') + (w.length > 11 ? ' long' : '');
+  return `<span class="c ${cls}">${esc(w)}${badge}</span>`;
+}
+function ndCardHtml(id, o){
+  const p = card(id), t = o.team, exh = t && t.exhausted.includes(id), yel = t && t.yellow[id];
+  const team = ND_COL[p.col] || '#1C1917', mwc = team === '#1C1917' ? '#57534E' : team;
+  const club = (CLUBS.find(c => c.k === clubOf(p)) || {}).short || '';
+  const tk = (list, per, row, i) => Array.isArray(per) ? (per[i] || '') : (row && i === list.length - 1 ? row : '');
+  const cells = FC.ZONES.map(zn => {
+    const z = p.z[zn], [col, row] = ND_GRID[zn], dc = o.decide && o.zone === zn;
+    const att = dc && o.decide.role === 'att' ? `<div class="hf ndd">${o.decide.html}</div>`
+      : `<div class="hf">${z.a.map(([a, g], i) => a === '--' ? '' : ndChip(a, true, i > 0, !!g, tk(z.a, z.ato, z.at, i))).join('')}</div>`;
+    const def = dc && o.decide.role === 'def' ? `<div class="hf ndd">${o.decide.html}</div>`
+      : `<div class="hf">${z.d.map((a, i) => a === '--' ? '' : ndChip(a, false, i > 0, false, tk(z.d, z.dto, z.dt, i))).join('')}</div>`;
+    return `<div class="cell${o.zone === zn ? ' hl' : ''}" style="grid-column:${col};grid-row:${row}"><span class="zl">${zn}</span>${att}${def}</div>`;
+  }).join('');
+  const st = (n, v, w) => `<div class="st2${w ? ' w' : ''}"><small>${n}</small><b>${v}</b></div>`;
+  const mw = FC.mwtFmt(FC.mwOf(id)).replace(' Mio.', '');
+  const state = [yel ? yel + '× Gelb' : '', exh ? 'erschöpft' : ''].filter(Boolean).join(' · ');
+  const pay = o.shirtPay ? `<button type="button" class="shirtpay" data-pay="${o.shirtPay === 'both' ? 'both' : 'exhaust'}" title="Bezahlen: Spieler erschöpfen (Trikot drehen)" aria-label="Bezahlen: Spieler erschöpfen">${shirt(p, exh)}</button>` : '';
+  const ph = ND.photos[id] ? `<img src="${ND.photos[id]}" alt="">` : (o.shirtPay ? '' : shirt(p, exh));
+  return `<div class="pcard nd${exh ? ' exh' : ''}${o.cls ? ' ' + o.cls : ''}" ${o.attrs || ''}><div class="ndc">
+    <div class="band" style="background:${team}"><b>${esc(p.name)}</b><small>${esc(p.typ || club)}</small></div>
+    <div class="toprow"><div class="photo">${ph}${ndCrest(clubOf(p), club)}${state ? `<span class="pstate">${esc(state)}</span>` : ''}${pay}</div>
+      <div class="sgrid">${st('TEMPO', p.tempo)}<div class="st2 mw" style="background:${mwc}"><small>MIO. €</small><b>${mw}</b></div>${st('PRÄSENZ', p.praesenz)}${st('KOPF', p.kopf)}${st('ASSIST', p.assist, 1)}${st('SCHUSS', p.schuss, 1)}</div></div>
+    <div class="pitch"><div class="goal" style="top:0;border-bottom:none"></div><div class="goal" style="bottom:0;border-top:none"></div>
+      <div class="pgrid">${cells}</div>
+      <div class="pm" aria-hidden="true"><div style="left:0;right:0;top:50%;height:0;border-width:1px 0 0"></div><div style="left:50%;top:50%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%"></div>
+        <div style="left:21%;right:21%;top:0;height:19%;border-top:none"></div><div style="left:36%;right:36%;top:0;height:7%;border-top:none"></div>
+        <div style="left:21%;right:21%;bottom:0;height:19%;border-bottom:none"></div><div style="left:36%;right:36%;bottom:0;height:7%;border-bottom:none"></div></div></div>
+  </div></div>`;
+}
+// Fotos: IndexedDB „fc3-fotos“, je Karte ein verkleinertes JPEG (384 × 276)
+const ndDb = () => new Promise((ok, no) => { try { const r = indexedDB.open('fc3-fotos', 1); r.onupgradeneeded = () => r.result.createObjectStore('p'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } });
+async function ndLoadPhotos(){
+  try {
+    const db = await ndDb(), tx = db.transaction('p'), s = tx.objectStore('p'), out = {};
+    await new Promise(res => { const c = s.openCursor(); c.onsuccess = () => { const x = c.result; if (x) { out[x.key] = x.value; x.continue(); } else res(); }; c.onerror = res; });
+    ND.photos = out; render();
+  } catch (e) { /* ohne Fotos weiter */ }
+}
+function ndCrop(file, box){
+  return new Promise(res => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const W = im.naturalWidth, H = im.naturalHeight, A = 128 / 92;
+      let l, t, w, h;
+      if (box) { [l, t, w, h] = [box[0] * W, box[1] * H, box[2] * W, box[3] * H]; }
+      else { w = Math.min(W, H * A); h = w / A; l = (W - w) / 2; t = Math.min(H - h, H * .05); }
+      const cv = document.createElement('canvas'); cv.width = 384; cv.height = 276;
+      cv.getContext('2d').drawImage(im, l, t, w, h, 0, 0, 384, 276);
+      URL.revokeObjectURL(url); res(cv.toDataURL('image/jpeg', .85));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    im.src = url;
+  });
+}
+// Ein Foto speichern (aus Paket oder vom Gegner); nur echte JPEG/PNG-Daten-URLs bekannter Karten, höchstens 400 KB
+const ndKeyOk = id => ALL_IDS.includes(id) || (/^w-[a-z0-9]+$/.test(id) && CLUBS.some(c => 'w-' + c.k === id));
+const ndOk = (id, data) => ndKeyOk(id) && typeof data === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(data) && data.length < 400000;
+async function ndStore(map){
+  const db = await ndDb(); let n = 0;
+  for (const [id, data] of Object.entries(map || {})) {
+    if (!ndOk(id, data)) continue;
+    await new Promise(r => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').put(data, id); tx.oncomplete = r; tx.onerror = r; });
+    ND.photos[id] = data; n++;
+  }
+  return n;
+}
+// Fotopaket: eine Datei mit allen zugeschnittenen Fotos ({ format: 'footcards-fotos', photos: { id: data-URL } })
+function ndExport(){
+  const blob = new Blob([JSON.stringify({ format: 'footcards-fotos', v: 1, made: new Date().toISOString().slice(0, 10), photos: ND.photos })], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'footcards-fotopaket.json'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+// Wappen-Datei: höchstens 128 px, als PNG (Transparenz bleibt)
+function ndCrestFile(file){
+  return new Promise(res => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const k = Math.min(1, 128 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+      cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url); res(cv.toDataURL('image/png')); };
+    im.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    im.src = url;
+  });
+}
+async function ndImport(files){
+  const ids = new Set(ALL_IDS), pick = {}; let other = 0, pack = 0, used = 0;
+  for (const f of files) {
+    if (/\.json$/i.test(f.name)) {
+      try { const d = JSON.parse(await f.text()); if (d && d.format === 'footcards-fotos') { pack += await ndStore(d.photos); used++; continue; } } catch (e) {}
+      other++; continue;
+    }
+    const w = /^wappen-([a-z0-9]+)\.(png|webp|jpe?g)$/i.exec(f.name);
+    if (w && ndKeyOk('w-' + w[1].toLowerCase())) { const data = await ndCrestFile(f); if (data) { pack += await ndStore({ ['w-' + w[1].toLowerCase()]: data }); used++; continue; } }
+    const m = /^([a-z]\d{2,3})-[^_.]*(_v\d+)?\.(jpe?g|png|webp)$/i.exec(f.name);
+    if (!m || !ids.has(m[1].toLowerCase())) { other++; continue; }
+    const id = m[1].toLowerCase(), variant = !!m[2];
+    if (!pick[id] || (pick[id].variant && !variant)) pick[id] = { f, variant };
+  }
+  const db = await ndDb(); let n = 0;
+  for (const [id, x] of Object.entries(pick)) {
+    const data = await ndCrop(x.f, x.variant ? null : ND_CROPS[id]);
+    if (!data) continue;
+    await new Promise(r => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').put(data, id); tx.oncomplete = r; tx.onerror = r; });
+    ND.photos[id] = data; n++;
+  }
+  return { n: n + pack, pack, other, variants: files.length - n - other - used };
+}
+async function ndClear(){ try { const db = await ndDb(); await new Promise(r => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').clear(); tx.oncomplete = r; tx.onerror = r; }); } catch (e) {} ND.photos = {}; }
+function ndToggle(){ ND.on = !ND.on; LS.set('fc3-design-a9', ND.on); render(); }
+const ndCount = () => { const k = Object.keys(ND.photos), w = k.filter(x => x.startsWith('w-')).length; return { f: k.length - w, w }; };
+function ndPanel(){
+  const c0 = ndCount(), n = c0.f + c0.w;
+  return `<div class="panel mode ndpanel"><h2>Kartendesign</h2>
+    <div class="muted">Neues Design (Runde 9) zum Ausprobieren. „Fotos laden“ nimmt das <b>Fotopaket</b> (eine Datei) oder einzelne Fotos wie <b>c17-mickael-cuisance.jpg</b>. Die Fotos bleiben in diesem Browser. Bei einem Online-Spiel bekommt der Gegner deine Fotos automatisch.</div>
+    <div class="row"><button class="btn${ND.on ? ' primary' : ''}" id="ndToggle" aria-pressed="${ND.on}">${ND.on ? 'Karten: neu' : 'Karten: alt'}</button>
+      <label class="btn" style="cursor:pointer">Fotos laden<input type="file" id="ndFiles" accept="image/*,.json" multiple hidden></label>
+      ${n ? `<button class="btn" id="ndExport">Fotopaket speichern</button><button class="btn" id="ndClear">Fotos entfernen</button>` : ''}</div>
+    <div class="muted" style="font-size:13px" id="ndMsg">${n ? `${c0.f} Fotos${c0.w ? ` und ${c0.w} Wappen` : ''} geladen.` : 'Noch keine Fotos geladen.'}</div>
+  </div>`;
+}
+function bindNd(){
+  const t = $('#ndToggle'); if (t) t.onclick = ndToggle;
+  const f = $('#ndFiles'); if (f) f.onchange = async () => { const m = $('#ndMsg'); if (m) m.textContent = 'Fotos werden zugeschnitten …'; const r = await ndImport([...f.files]); render(); const m2 = $('#ndMsg'); if (m2) m2.textContent = `${r.n} Bilder übernommen${r.variants ? `, ${r.variants} weitere Varianten nicht gebraucht` : ''}${r.other ? `, ${r.other} Dateien ohne Kartennummer übersprungen` : ''}. Insgesamt ${ndCount().f} Fotos und ${ndCount().w} Wappen.`; };
+  const c = $('#ndClear'); if (c) c.onclick = async () => { await ndClear(); render(); };
+  const x = $('#ndExport'); if (x) x.onclick = ndExport;
+}
 function myName(){ const el = $('#p2pName'); const v = el ? el.value.trim().slice(0,24) : (LS.get('fc-name')||''); if (el) LS.set('fc-name', v); return v; }
 function newCode6(){ const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; for(let i=0;i<5;i++) c+=al[Math.floor(Math.random()*al.length)]; return c; }
 function p2pClose(){
@@ -3052,6 +3299,21 @@ function p2pSetState(next){
 }
 function p2pRestart(){
   p2pSetState(FC.newGame(Object.assign({ names:{A:'Heim',B:'Gast'} }, (app.st && app.st.opts) || gameOpts())));
+}
+// Fotos im Online-Spiel austauschen: Jeder nennt, welche Fotos er hat; fehlende schickt der andere in Paketen zu 8
+function p2pPhotoHello(){ p2pSend({ t:'photoids', ids: Object.keys(ND.photos) }); }
+function p2pPhotoData(d){
+  if (d.t === 'photoids' && Array.isArray(d.ids)) {
+    const have = new Set(d.ids), miss = Object.keys(ND.photos).filter(id => !have.has(id));
+    for (let i = 0; i < miss.length; i += 8) p2pSend({ t:'photos', p: Object.fromEntries(miss.slice(i, i + 8).map(id => [id, ND.photos[id]])) });
+    return true;
+  }
+  if (d.t === 'photos' && d.p && typeof d.p === 'object') {
+    const fresh = Object.fromEntries(Object.entries(d.p).filter(([id]) => !ND.photos[id]));
+    ndStore(fresh).then(n => { if (n) { app.photoGot = (app.photoGot || 0) + n; clearTimeout(app.photoT); app.photoT = setTimeout(() => { flash(`${app.photoGot} Fotos vom Gegner übernommen.`); app.photoGot = 0; render(); }, 800); } });
+    return true;
+  }
+  return false;
 }
 function p2pAvailable(){ return typeof window.Peer === 'function'; }
 function p2pHost(resume, opts){
@@ -3089,11 +3351,12 @@ function p2pHost(resume, opts){
 }
 function p2pHostData(d){
   if (!d || typeof d !== 'object') return;
+  if (p2pPhotoData(d)) return;
   if (d.t === 'hello') {
     app.p2pNames.B = String(d.name||'').slice(0,24);
     app.versionMismatch = d.build !== BUILD ? (d.build || 'älter') : null;
     p2pSend({ t:'version', build: BUILD });
-    p2pSetState(app.st); return;
+    p2pSetState(app.st); p2pPhotoHello(); return;
   }
   // Gast fragt regelmäßig nach: Hat er nicht den aktuellen Stand, bekommt er ihn neu
   if (d.t === 'sync') { if (!app.st || d.seq !== app.st.seq) p2pSend({ t:'state', st: app.st, names: app.p2pNames, build: BUILD }); else p2pSend({ t:'pong' }); return; }
@@ -3131,7 +3394,7 @@ function p2pJoin(code){
     const c = peer.connect(P2P_PREFIX + code.toLowerCase(), { reliable: true });
     app.conn = c;
     c.on('open', () => {
-      app.connected = true; app.p2pStatus = ''; c.send({ t:'hello', name: myName(), build: BUILD }); render();
+      app.connected = true; app.p2pStatus = ''; c.send({ t:'hello', name: myName(), build: BUILD }); p2pPhotoHello(); render();
       clearInterval(app.syncTimer);
       app.hostSeen = Date.now();
       app.syncTimer = setInterval(() => { if (p2pWatch(c)) return; if (app.conn === c && c.open && !app.busy) { try { c.send({ t:'sync', seq: app.st ? app.st.seq : -1 }); } catch(e){} } }, 3000);
@@ -3139,6 +3402,7 @@ function p2pJoin(code){
     c.on('data', d => {
       if (!d || typeof d !== 'object') return;
       app.hostSeen = Date.now(); if (d.t === 'pong') app.hostPongs = true;
+      if (p2pPhotoData(d)) return;
       if (d.t === 'full') { app.lobbyMsg = 'Dieses Spiel hat schon zwei Spieler.'; leave(); return; }
       if (d.t === 'version' || (d.t === 'state' && 'build' in d)) { const vm = d.build !== BUILD ? (d.build || 'älter') : null; if (vm !== app.versionMismatch) { app.versionMismatch = vm; render(); } }
       if (d.t === 'state') {
@@ -3290,6 +3554,7 @@ function localPanels(){
       ${(() => { const sv = LS.get('fc3-tour'); return sv && sv.st && sv.st.phase !== 'tover' ? `<div class="row"><button class="btn" id="tourResume">Turnier fortsetzen <small>(Station ${sv.st.tour.station + 1} · ${sv.st.tour.points.A}:${sv.st.tour.points.B} Punkte)</small></button></div>` : ''; })()}
     </div>
     ${mwtPanel()}
+    ${ndPanel()}
     <div class="panel mode"><h2>Gegen den Bot</h2>
       <div class="muted">Zum Regeln-Üben allein. Der Bot spielt einfach und etwas zufällig.</div>
       <div class="row"><button class="btn primary" id="bot">Spiel starten</button></div>
@@ -3309,7 +3574,7 @@ function bindLobby(){
   $('#local').onclick = () => startLocal('local', gameOpts());
   const tl = $('#tourLocal'); if (tl) tl.onclick = () => startLocal('local', { mode: 'tour', chaseRule: gameOpts().chaseRule, names: { A: 'Heim', B: 'Gast' } });
   const tp = $('#tourP2P'); if (tp) tp.onclick = () => { app.lobbyMsg=''; p2pHost(false, { mode: 'tour', chaseRule: gameOpts().chaseRule, names: { A: 'Heim', B: 'Gast' } }); };
-  bindMwtLobby();
+  bindMwtLobby(); bindNd();
   const tr = $('#tourResume'); if (tr) tr.onclick = () => { const sv = LS.get('fc3-tour'); if (!sv) return; clearReplayTimers(); app.replay = null; app.mode = 'local'; app.me = null; app.st = sv.st; render(); };
   $('#bot').onclick = () => startLocal('bot', gameOpts());
 }
@@ -3317,6 +3582,7 @@ function bindLobby(){
 // ---------- Start ----------
 async function boot(){
   render();
+  ndLoadPhotos();
   if (P2P_BUILD || !window.claude || !window.claude.use) return;
   try {
     const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
