@@ -38,8 +38,10 @@
     d.players.forEach(p => (byId[p.id] = p));
     d.gks.forEach(p => (byId[p.id] = p));
     // Vereine aus den Kartendaten (neue Mannschaften aus dem Editor erscheinen so automatisch)
-    if (Array.isArray(d.clubs)) d.clubs.forEach(c => { CLUB_NAMES[c.k] = c.name; });
+    if (Array.isArray(d.clubs)) d.clubs.forEach(c => { CLUB_NAMES[c.k] = c.name; if (c.tier) CLUB_TIER[c.k] = c.tier; });
   }
+  // Stufe je Verein (aus den Kartendaten, neue Vereine aus dem Editor kommen so automatisch in den richtigen Turnier-Stapel)
+  const CLUB_TIER = { vfl: 'vfl', s04: 'bl', dfb: 'nat', dfbf: 'nat', flu: 't5', asche: 't5' };
   const card = id => byId[id];
   const power = id => { const c = byId[id]; return c.tempo + c.praesenz + c.assist + c.kopf + c.schuss; };
   const other = s => (s === 'A' ? 'B' : 'A');
@@ -953,8 +955,8 @@
   }
 
   // ---------- Turnier (zwei Spielende, vier Spiele, Draft dazwischen) ----------
-  // Stufen: 5. Liga (Union Flutlicht, SV Ascheplatz), VfL, Nationalmannschaften (Männer und Frauen gemischt)
-  const tierOfClub = c => (c === 'flu' || c === 'asche') ? 't5' : (c === 'dfb' || c === 'dfbf') ? 'nat' : (!c || c === 'vfl') ? 'vfl' : 'x';
+  // Stufen: 5. Liga (alle Vereine mit Stufe t5: Union Flutlicht, SV Ascheplatz, Lokomotive Leibniz), VfL, Nationalmannschaften (Männer und Frauen gemischt)
+  const tierOfClub = c => { const t = CLUB_TIER[c || 'vfl']; return t === 't5' || t === 'nat' || t === 'vfl' ? t : 'x'; };
   const tierOf = id => tierOfClub(byId[id] && byId[id].club);
   const isGk = id => !!(byId[id] && byId[id].fields);
   const tierIds = (tier, kind) => (kind === 'g' ? DATA.gks : DATA.players).filter(p => tierOfClub(p.club) === tier).map(p => p.id);
@@ -1085,7 +1087,8 @@
   ];
   const MWT_FINAL = { field: 10, budget: 850 };
   const MWT_OPEN = 3, MWT_REVEAL = 3;
-  const mwtGroupOf = id => { const c = (byId[id] && byId[id].club) || 'vfl'; return Object.keys(MWT_GROUPS).find(g => MWT_GROUPS[g].includes(c)) || null; };
+  // Gruppe je Verein: Stufe t5 → Fünftligisten (auch neue Vereine aus dem Editor), sonst wie in MWT_GROUPS
+  const mwtGroupOf = id => { const c = (byId[id] && byId[id].club) || 'vfl'; return CLUB_TIER[c] === 't5' ? 't5' : Object.keys(MWT_GROUPS).find(g => MWT_GROUPS[g].includes(c)) || null; };
   const mwtIds = (g, kind) => (kind === 'g' ? DATA.gks : DATA.players).filter(p => mwtGroupOf(p.id) === g).map(p => p.id);
   const mwtOwned = M => new Set(M.teams.flatMap(t => [...t.A.f, ...t.B.f, t.A.g, t.B.g].filter(Boolean)));
   function mwtNew(st, opts) {
