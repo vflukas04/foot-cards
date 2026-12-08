@@ -3192,9 +3192,30 @@ function ndCrop(file, box){
     im.src = url;
   });
 }
+// Ein Foto speichern (aus Paket oder vom Gegner); nur echte JPEG/PNG-Daten-URLs bekannter Karten, höchstens 400 KB
+const ndOk = (id, data) => ALL_IDS.includes(id) && typeof data === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(data) && data.length < 400000;
+async function ndStore(map){
+  const db = await ndDb(); let n = 0;
+  for (const [id, data] of Object.entries(map || {})) {
+    if (!ndOk(id, data)) continue;
+    await new Promise(r => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').put(data, id); tx.oncomplete = r; tx.onerror = r; });
+    ND.photos[id] = data; n++;
+  }
+  return n;
+}
+// Fotopaket: eine Datei mit allen zugeschnittenen Fotos ({ format: 'footcards-fotos', photos: { id: data-URL } })
+function ndExport(){
+  const blob = new Blob([JSON.stringify({ format: 'footcards-fotos', v: 1, made: new Date().toISOString().slice(0, 10), photos: ND.photos })], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'footcards-fotopaket.json'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
 async function ndImport(files){
-  const ids = new Set(ALL_IDS), pick = {}; let other = 0;
+  const ids = new Set(ALL_IDS), pick = {}; let other = 0, pack = 0;
   for (const f of files) {
+    if (/\.json$/i.test(f.name)) {
+      try { const d = JSON.parse(await f.text()); if (d && d.format === 'footcards-fotos') { pack += await ndStore(d.photos); continue; } } catch (e) {}
+      other++; continue;
+    }
     const m = /^([a-z]\d{2,3})-[^_.]*(_v\d+)?\.(jpe?g|png|webp)$/i.exec(f.name);
     if (!m || !ids.has(m[1].toLowerCase())) { other++; continue; }
     const id = m[1].toLowerCase(), variant = !!m[2];
@@ -3207,24 +3228,25 @@ async function ndImport(files){
     await new Promise(r => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').put(data, id); tx.oncomplete = r; tx.onerror = r; });
     ND.photos[id] = data; n++;
   }
-  return { n, other, variants: files.length - n - other };
+  return { n: n + pack, pack, other, variants: files.length - n - other - (pack ? 1 : 0) };
 }
 async function ndClear(){ try { const db = await ndDb(); await new Promise(r => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').clear(); tx.oncomplete = r; tx.onerror = r; }); } catch (e) {} ND.photos = {}; }
 function ndToggle(){ ND.on = !ND.on; LS.set('fc3-design-a9', ND.on); render(); }
 function ndPanel(){
   const n = Object.keys(ND.photos).length;
   return `<div class="panel mode ndpanel"><h2>Kartendesign</h2>
-    <div class="muted">Neues Design (Runde 9) zum Ausprobieren. Fotos lädst du aus deinem Ordner, sie bleiben nur in diesem Browser auf diesem Gerät. Dateinamen wie <b>c17-mickael-cuisance.jpg</b>; Varianten mit „_v2“ nur, wenn es keine Hauptdatei gibt.</div>
+    <div class="muted">Neues Design (Runde 9) zum Ausprobieren. „Fotos laden“ nimmt das <b>Fotopaket</b> (eine Datei) oder einzelne Fotos wie <b>c17-mickael-cuisance.jpg</b>. Die Fotos bleiben in diesem Browser. Bei einem Online-Spiel bekommt der Gegner deine Fotos automatisch.</div>
     <div class="row"><button class="btn${ND.on ? ' primary' : ''}" id="ndToggle" aria-pressed="${ND.on}">${ND.on ? 'Karten: neu' : 'Karten: alt'}</button>
-      <label class="btn" style="cursor:pointer">Fotos laden<input type="file" id="ndFiles" accept="image/*" multiple hidden></label>
-      ${n ? `<button class="btn" id="ndClear">Fotos entfernen</button>` : ''}</div>
-    <div class="muted" style="font-size:13px" id="ndMsg">${n ? n + ' Fotos geladen.' : 'Noch keine Fotos geladen. Im Dateifenster alle Fotos markieren (Strg+A).'}</div>
+      <label class="btn" style="cursor:pointer">Fotos laden<input type="file" id="ndFiles" accept="image/*,.json" multiple hidden></label>
+      ${n ? `<button class="btn" id="ndExport">Fotopaket speichern</button><button class="btn" id="ndClear">Fotos entfernen</button>` : ''}</div>
+    <div class="muted" style="font-size:13px" id="ndMsg">${n ? n + ' Fotos geladen.' : 'Noch keine Fotos geladen.'}</div>
   </div>`;
 }
 function bindNd(){
   const t = $('#ndToggle'); if (t) t.onclick = ndToggle;
   const f = $('#ndFiles'); if (f) f.onchange = async () => { const m = $('#ndMsg'); if (m) m.textContent = 'Fotos werden zugeschnitten …'; const r = await ndImport([...f.files]); render(); const m2 = $('#ndMsg'); if (m2) m2.textContent = `${r.n} Fotos übernommen${r.variants ? `, ${r.variants} weitere Varianten nicht gebraucht` : ''}${r.other ? `, ${r.other} Dateien ohne Kartennummer übersprungen` : ''}. Insgesamt ${Object.keys(ND.photos).length}.`; };
   const c = $('#ndClear'); if (c) c.onclick = async () => { await ndClear(); render(); };
+  const x = $('#ndExport'); if (x) x.onclick = ndExport;
 }
 function myName(){ const el = $('#p2pName'); const v = el ? el.value.trim().slice(0,24) : (LS.get('fc-name')||''); if (el) LS.set('fc-name', v); return v; }
 function newCode6(){ const al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c=''; for(let i=0;i<5;i++) c+=al[Math.floor(Math.random()*al.length)]; return c; }
@@ -3242,6 +3264,21 @@ function p2pSetState(next){
 }
 function p2pRestart(){
   p2pSetState(FC.newGame(Object.assign({ names:{A:'Heim',B:'Gast'} }, (app.st && app.st.opts) || gameOpts())));
+}
+// Fotos im Online-Spiel austauschen: Jeder nennt, welche Fotos er hat; fehlende schickt der andere in Paketen zu 8
+function p2pPhotoHello(){ p2pSend({ t:'photoids', ids: Object.keys(ND.photos) }); }
+function p2pPhotoData(d){
+  if (d.t === 'photoids' && Array.isArray(d.ids)) {
+    const have = new Set(d.ids), miss = Object.keys(ND.photos).filter(id => !have.has(id));
+    for (let i = 0; i < miss.length; i += 8) p2pSend({ t:'photos', p: Object.fromEntries(miss.slice(i, i + 8).map(id => [id, ND.photos[id]])) });
+    return true;
+  }
+  if (d.t === 'photos' && d.p && typeof d.p === 'object') {
+    const fresh = Object.fromEntries(Object.entries(d.p).filter(([id]) => !ND.photos[id]));
+    ndStore(fresh).then(n => { if (n) { app.photoGot = (app.photoGot || 0) + n; clearTimeout(app.photoT); app.photoT = setTimeout(() => { flash(`${app.photoGot} Fotos vom Gegner übernommen.`); app.photoGot = 0; render(); }, 800); } });
+    return true;
+  }
+  return false;
 }
 function p2pAvailable(){ return typeof window.Peer === 'function'; }
 function p2pHost(resume, opts){
@@ -3279,11 +3316,12 @@ function p2pHost(resume, opts){
 }
 function p2pHostData(d){
   if (!d || typeof d !== 'object') return;
+  if (p2pPhotoData(d)) return;
   if (d.t === 'hello') {
     app.p2pNames.B = String(d.name||'').slice(0,24);
     app.versionMismatch = d.build !== BUILD ? (d.build || 'älter') : null;
     p2pSend({ t:'version', build: BUILD });
-    p2pSetState(app.st); return;
+    p2pSetState(app.st); p2pPhotoHello(); return;
   }
   // Gast fragt regelmäßig nach: Hat er nicht den aktuellen Stand, bekommt er ihn neu
   if (d.t === 'sync') { if (!app.st || d.seq !== app.st.seq) p2pSend({ t:'state', st: app.st, names: app.p2pNames, build: BUILD }); else p2pSend({ t:'pong' }); return; }
@@ -3321,7 +3359,7 @@ function p2pJoin(code){
     const c = peer.connect(P2P_PREFIX + code.toLowerCase(), { reliable: true });
     app.conn = c;
     c.on('open', () => {
-      app.connected = true; app.p2pStatus = ''; c.send({ t:'hello', name: myName(), build: BUILD }); render();
+      app.connected = true; app.p2pStatus = ''; c.send({ t:'hello', name: myName(), build: BUILD }); p2pPhotoHello(); render();
       clearInterval(app.syncTimer);
       app.hostSeen = Date.now();
       app.syncTimer = setInterval(() => { if (p2pWatch(c)) return; if (app.conn === c && c.open && !app.busy) { try { c.send({ t:'sync', seq: app.st ? app.st.seq : -1 }); } catch(e){} } }, 3000);
@@ -3329,6 +3367,7 @@ function p2pJoin(code){
     c.on('data', d => {
       if (!d || typeof d !== 'object') return;
       app.hostSeen = Date.now(); if (d.t === 'pong') app.hostPongs = true;
+      if (p2pPhotoData(d)) return;
       if (d.t === 'full') { app.lobbyMsg = 'Dieses Spiel hat schon zwei Spieler.'; leave(); return; }
       if (d.t === 'version' || (d.t === 'state' && 'build' in d)) { const vm = d.build !== BUILD ? (d.build || 'älter') : null; if (vm !== app.versionMismatch) { app.versionMismatch = vm; render(); } }
       if (d.t === 'state') {
