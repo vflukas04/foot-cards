@@ -271,3 +271,22 @@ Offen: Das Bewertungssystem (tools/bewertung) kennt die Aktion noch nicht, im Ed
 Gelb ist ein Foul und damit eine neue Spielsituation. Der gefoulte Angreifer bleibt am Ball, wird aber nicht mehr Ballführer: Der nächste Schuss bekommt keinen Assist-Wert. Das gilt auch für Gelb-Rot.
 Test (Lukas): 2.000 Bot-Spiele ohne Fehler; Tore pro Spiel 2,83 statt 2,94, im Rauschen. Gelb gegen „Ball sichern“ ist damit nicht mehr wirkungslos, weil es den Assist nimmt.
 Offen: Marktwerte der 11 Karten mit Gelb nicht neu gerechnet.
+
+## 08.12.2026: Lokomotive Leibniz im Spiel (Wunsch Simon, aus dem Karten-Editor)
+
+Simons neue Fünftliga-Mannschaft **Lokomotive Leibniz** (Kürzel `lokl`, Stufe t5) ist im Spiel: 17 Feldspieler und 2 Torhüter, alle so übernommen, wie Simon sie im Editor gebaut hat.
+
+- **Turnier (Station 1, 7 gegen 7)** und **Transfermarkt-Turnier (Runde 1, Fünftligisten):** Die Lok-Karten sind in den Fünftliga-Stapel eingemischt, ebenso die beiden Torhüter in den Keeper-Markt bzw. die Torhüter-Auslage. Sonst bleibt alles gleich.
+- **Vereinsduell:** Lok ist als Gegner wählbar (VfL gewinnt im Bot-Test 93 %, gegen Flutlicht 92 %; 4,97 Tore pro Spiel).
+- **Kartenpool im normalen Spiel:** Lok steht in der Vereinsliste, ist wie Schalke oder Flutlicht anfangs nicht dabei.
+- Technik: Die Turnier-Stufe und die Transfermarkt-Gruppe kommen jetzt aus der Stufe des Vereins in `cards.json` (`tier`), statt fest Flutlicht und Ascheplatz. Neue t5-Vereine aus dem Editor landen so automatisch bei den Fünftligisten.
+
+Torhüter:
+
+| Torhüter | Felder L/M/R | Distanz | 1 gegen 1 | Strafraum | Ausstrahlung | Marktwert |
+|---|---|---|---|---|---|---|
+| Olli Endstation | 5/5/5 | 4 | 3 | 1 | 2 | 1,2 Mio. |
+| Leibchen Butterhand | 5/5/5 | 4 | 2 | 3 | 1 | 0,6 Mio. |
+
+Marktwerte: Feldspieler mit der Editor-Formel (Gewichte aus `tools/bewertung`), im Schnitt 1,8 Mio. (Flutlicht/Ascheplatz 2,9 Mio.); Torhüter über die xG-Rechnung (`schuesse.js`, `torhueter.js`) und dieselbe Umrechnung wie die übrigen Torhüter. Kein Tauschtest; Ausreißer der Formel möglich (z. B. Rolf Fuß 0,5 Mio. trotz Schuss 6).
+Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle gegen Lok, 60 gegen Flutlicht, 30 Zufallsspiele mit allen Karten: keine Fehler, keine hängenden Spiele, alle 19 Lok-Karten kommen vor.

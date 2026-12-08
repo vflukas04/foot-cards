@@ -2769,7 +2769,7 @@ function scoutHtml(st){
     const tail = 2.7 + (B.lineup.length + B.bench.length) * .18;
     return `<div class="scout">
       <div class="sc-report"><div class="sc-tag">Scouting-Bericht · vertraulich</div><h2>${esc(B.name)}</h2>
-        <div class="sc-msg${fresh ? '' : ' done'}">Unsere Scouts gehen davon aus, dass ${esc(({ dfb: 'die Nationalmannschaft', dfbf: 'die Frauen-Nationalmannschaft', flu: 'Union Flutlicht', asche: 'der SV Ascheplatz' })[st.opp] || 'Schalke')} mit diesem Kader antritt.</div></div>
+        <div class="sc-msg${fresh ? '' : ' done'}">Unsere Scouts gehen davon aus, dass ${esc(({ dfb: 'die Nationalmannschaft', dfbf: 'die Frauen-Nationalmannschaft', flu: 'Union Flutlicht', asche: 'der SV Ascheplatz', s04: 'Schalke' })[st.opp] || FC.CLUB_NAMES[st.opp] || 'Schalke')} mit diesem Kader antritt.</div></div>
       <div class="sc-h">Erwartete Startelf (${B.lineup.length}) · ${st.opp === 'dfbf' ? 'Torhüterin' : 'Torhüter'} ${esc(card(B.gk).name)}</div>
       <div class="sc-grid">${cardsOf(B.lineup, 2.6)}</div>
       <div class="sc-h">Bank (${B.bench.length})</div>
@@ -3232,7 +3232,7 @@ function settingsHtml(){
   };
   const club = s.mode === 'club';
   const info = club
-    ? `Die Scouts zeigen dir zuerst den Kader des Gegners (${FC.SQUAD} zufällige Karten), dann wählst du deine ${FC.SQUAD} aus allen VfL-Karten. Gegen den Bot spielt der Bot den Gegner. ${({ dfb: 'Weltklasse: ein Sieg wäre eine Sensation.', dfbf: 'Weltklasse: ein Sieg wäre eine Sensation.', flu: 'Fünftligist: Hier ist der VfL klarer Favorit.', asche: 'Fünftligist: Hier ist der VfL klarer Favorit.' })[s.opp] || 'Schalke ist deutlich stärker.'}`
+    ? `Die Scouts zeigen dir zuerst den Kader des Gegners (${FC.SQUAD} zufällige Karten), dann wählst du deine ${FC.SQUAD} aus allen VfL-Karten. Gegen den Bot spielt der Bot den Gegner. ${({ dfb: 'Weltklasse: ein Sieg wäre eine Sensation.', dfbf: 'Weltklasse: ein Sieg wäre eine Sensation.', flu: 'Fünftligist: Hier ist der VfL klarer Favorit.', asche: 'Fünftligist: Hier ist der VfL klarer Favorit.', s04: 'Schalke ist deutlich stärker.' })[s.opp] || (FC.tierOf((CLUB_IDS[s.opp] || [])[0]) === 't5' ? 'Fünftligist: Hier ist der VfL klarer Favorit.' : 'Schalke ist deutlich stärker.')}`
     : settingsOk(s)
       ? `${n} Karten im Pool → ${per} pro Mannschaft: 10 im Spiel${bench ? `, ${bench} auf der Bank (Wechsel in der Halbzeit)` : ', keine Bank (keine Wechsel)'}${rest ? `, ${rest} Karten bleiben übrig` : ''}.${CLUBS.reduce((a, c) => a + clubCount(s, c.k), 0) % 2 ? ' Eine Karte bleibt zufällig draußen (ungerade Anzahl).' : ''}`
       : `Zu wenige Karten: Es braucht mindestens ${2 * FC.LINEUP} (10 pro Mannschaft). Bitte mehr Karten wählen.`;
