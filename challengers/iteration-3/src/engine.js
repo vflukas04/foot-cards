@@ -1101,7 +1101,7 @@
   }
 
   // ---------- Marktwert-Turnier (Lukas, Regeln: challengers/iteration-3/TURNIER-MW.md) ----------
-  // Drei Vorrunden mit jeweils neuem Kader (4, 6, 8 Feldspieler plus Torhüter), Kauf zum Marktwert, Finale 11 gegen 11 aus allen drei Kadern.
+  // Drei Vorrunden mit jeweils neuem Kader (seit 09.12.: 7·7·7·11; früher 4, 6, 8 Feldspieler plus Torhüter), Kauf zum Marktwert, Finale 11 gegen 11 aus allen drei Kadern.
   // Geld in Zehntel-Millionen (ganze Zahlen), damit nichts durch Rundung verloren geht.
   let MWV = {};
   function setMarketValues(m) { MWV = {}; if (m) for (const [id, v] of Object.entries(m)) MWV[id] = Math.round(v * 10); }
@@ -1132,7 +1132,7 @@
   const mwtIds = (g, kind) => (kind === 'g' ? DATA.gks : DATA.players).filter(p => mwtGroupOf(p.id) === g).map(p => p.id);
   const mwtOwned = M => new Set(M.teams.flatMap(t => [...t.A.f, ...t.B.f, t.A.g, t.B.g].filter(Boolean)));
   function mwtNew(st, opts) {
-    const v = MWT_VARIANTS[opts.mwtVar] ? opts.mwtVar : 'std';
+    const v = MWT_VARIANTS[opts.mwtVar] ? opts.mwtVar : 'v777';   // seit 09.12. Standard; 'std' (5·7·9·11) nur noch für alte Spielstände
     st.mode = 'mwt'; st.opts = { mode: 'mwt', mwtVar: v, coaches: !!opts.coaches, chaseRule: normChase(opts.chaseRule), botLevel: opts.botLevel || 'normal' };
     st.mwt = { v, coach: { A: null, B: null }, coachPool: [], coachTurn: null, round: 0, final: false, names: { A: st.names.A, B: st.names.B }, teams: [], results: [], budget: { A: 0, B: 0 }, bonus: { A: 0, B: 0 },
       decks: { t5: [], ver: [], nat: [] }, display: [], gkDisplay: [], active: 'A', start: 'A', step: 'name', buyer: 'A', need: 1, noRebuy: [], sellK: 0,
