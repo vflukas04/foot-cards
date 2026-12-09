@@ -2730,18 +2730,18 @@ function mwtSave(st){ if (st && st.mwt && app.mode === 'local') LS.set('fc3-mwt'
 function mwtPanel(){
   const sv = LS.get('fc3-mwt');
   return `<div class="panel mode"><h2>Marktwert-Turnier</h2>
-      <div class="muted">Drei Vorrunden mit jeweils neuem Kader: Stapel nennen, Karten zum Marktwert kaufen, wer pleite ist, muss verkaufen. Im Finale 11 gegen 11 aus allen drei Kadern.</div>
-      <div class="mwopt"><span>Vorrunden:</span>${Object.entries(FC.MWT_VARIANTS).map(([k, v]) => `<label><input type="radio" name="mwtVar" value="${k}"${mwtPref().v === k ? ' checked' : ''}> ${esc(v.name)}</label>`).join('')}
-        <label><input type="checkbox" id="mwtCoach"${mwtPref().coaches ? ' checked' : ''}> mit Trainern (Draft zu Beginn)</label></div>
-      <div class="muted" style="font-size:13px">${Object.values(FC.MWT_VARIANTS).map(v => `${esc(v.name)}: Budget ${v.rounds.map(r => mwtMio(r.budget)).join(' / ')}, Finale ${mwtMio(v.final.budget)}`).join(' · ')}</div>
+      <div class="muted">Drei Vorrunden 7 gegen 7 mit jeweils neuem Kader und wachsendem Budget: Stapel nennen, Karten zum Marktwert kaufen, wer pleite ist, muss verkaufen. Im Finale 11 gegen 11 aus allen drei Kadern.</div>
+      <div class="mwopt"><label><input type="checkbox" id="mwtCoach"${mwtPref().coaches ? ' checked' : ''}> mit Trainern (Draft zu Beginn)</label></div>
+      <div class="muted" style="font-size:13px">${(v => `Budget ${v.rounds.map(r => mwtMio(r.budget)).join(' / ')}, Finale ${mwtMio(v.final.budget)}`)(FC.MWT_VARIANTS.v777)}</div>
       <div class="row"><button class="btn primary" id="mwtLocal">An einem Gerät</button>${P2P_BUILD ? '<button class="btn" id="mwtP2P">Online (Spielcode)</button>' : ''}</div>
       ${sv && sv.st && sv.st.mwt && sv.st.phase !== 'mover' ? `<div class="row"><button class="btn" id="mwtResume">Turnier fortsetzen <small>(${sv.st.mwt.final ? 'Finale' : 'Runde ' + (sv.st.mwt.round + 1)})</small></button></div>` : ''}
     </div>`;
 }
-function mwtPref(){ const p = LS.get('fc3-mwt-pref') || {}; return { v: FC.MWT_VARIANTS[p.v] ? p.v : 'std', coaches: !!p.coaches }; }
+// Seit 09.12. nur noch 7·7·7·11 (Lukas); 5·7·9·11 bleibt nur für fortgesetzte alte Turniere in der Engine
+function mwtPref(){ const p = LS.get('fc3-mwt-pref') || {}; return { v: 'v777', coaches: !!p.coaches }; }
 function bindMwtLobby(){
-  const save = () => { const r = document.querySelector('input[name="mwtVar"]:checked'), c = $('#mwtCoach'); LS.set('fc3-mwt-pref', { v: r ? r.value : 'std', coaches: !!(c && c.checked) }); };
-  document.querySelectorAll('input[name="mwtVar"]').forEach(el => el.onchange = save); const cc = $('#mwtCoach'); if (cc) cc.onchange = save;
+  const save = () => { const c = $('#mwtCoach'); LS.set('fc3-mwt-pref', { v: 'v777', coaches: !!(c && c.checked) }); };
+  const cc = $('#mwtCoach'); if (cc) cc.onchange = save;
   const o = () => { save(); const p = mwtPref(); return { mode: 'mwt', mwtVar: p.v, coaches: p.coaches, chaseRule: gameOpts().chaseRule, names: { A: 'Heim', B: 'Gast' } }; };
   const ml = $('#mwtLocal'); if (ml) ml.onclick = () => startLocal('local', o());
   const mp = $('#mwtP2P'); if (mp) mp.onclick = () => { app.lobbyMsg=''; p2pHost(false, o()); };
