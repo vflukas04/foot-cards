@@ -27,7 +27,8 @@
     LD: 'links defensiv', ZD: 'zentral defensiv', RD: 'rechts defensiv',
   };
   const CORNERS = ['links', 'Mitte', 'rechts'];
-  const PASSES = ['Querpass', 'Rückpass', 'Steilpass', 'Flanke', 'Vorlage', 'Diagonalball', 'Seitenwechsel'];
+  // Hereingabe (seit 10.12., Lukas und Simon): flache Hereingabe von LO/RO nach ZO, kein direkter Schuss, Zug geht normal weiter
+  const PASSES = ['Querpass', 'Rückpass', 'Steilpass', 'Flanke', 'Vorlage', 'Diagonalball', 'Seitenwechsel', 'Hereingabe'];
   const NOTHING = a => a === '--' || a === '-- und erschöpft' || a === '-- und Regeneriert';
 
   let DATA = null;
@@ -749,6 +750,7 @@
       case 'Rückpass': return offerMove(st, BACKWARD[z] ? [BACKWARD[z]] : [z], 'Rückpass');
       case 'Diagonalball': return offerMove(st, DIAG[z] || [z], 'Diagonalball');
       case 'Seitenwechsel': return offerMove(st, SEITE[z] ? [SEITE[z]] : [z], 'Seitenwechsel');
+      case 'Hereingabe': return offerMove(st, z === 'LO' || z === 'RO' ? ['ZO'] : [z], 'Hereingabe');
       case 'Flanke': st.flank = true; st.ball = 'ZO'; st.stats[attS].passes++; log(st, 'Flanke kommt an. Nächster Zug: Kopfball.', 'ok'); setOut(st, 'ok', 'Flanke kommt an – nächster Zug ist ein Kopfball'); return endTurn(st, false);
       case 'Vorlage': st.ball = 'ZO'; st.volley = true; st.stats[attS].passes++; log(st, 'Vorlage. Im nächsten Zug folgt der Direktschuss.', 'ok'); setOut(st, 'ok', 'Vorlage – jetzt folgt der Direktschuss'); return endTurn(st, false);
       case 'Schuss': return startShot(st, act);   // Kopfball gibt es nur im Kopfballduell nach einer Flanke
@@ -1424,7 +1426,7 @@
         const o = row.opts[a.opt];
         let val;
         if (ph === 'def') val = DEF_BEATS(o.a, st.cur.att.action, st.cur.att.green) ? 6 : 0;
-        else val = ({ 'Schuss': 5, 'Kopfball': 4, 'Vorlage': 4, 'Flanke': 3, 'Steilpass': 3, 'Sprint': 3, 'Dribbling': 3, 'Diagonalball': 3, 'Seitenwechsel': 2.5, 'Querpass': 2, 'Ball sichern': 2, 'Rückpass': 1, 'Slapstick': 1.5, 'Kerze': 1, 'Befreiungsschlag': .5, 'Fehlpass': -3, 'Ballverlust': -3 })[o.a] ?? 0;
+        else val = ({ 'Schuss': 5, 'Kopfball': 4, 'Vorlage': 4, 'Flanke': 3, 'Steilpass': 3, 'Sprint': 3, 'Dribbling': 3, 'Diagonalball': 3, 'Seitenwechsel': 2.5, 'Hereingabe': 3, 'Querpass': 2, 'Ball sichern': 2, 'Rückpass': 1, 'Slapstick': 1.5, 'Kerze': 1, 'Befreiungsschlag': .5, 'Fehlpass': -3, 'Ballverlust': -3 })[o.a] ?? 0;
         const cost = a.pay === 'exhaust' ? 1.5 : a.pay === 'token' ? 1 : a.pay === 'both' ? 2.5 : 0;
         return val + (o.g ? 1 : 0) - cost + Math.random();
       };

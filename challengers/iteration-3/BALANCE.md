@@ -296,3 +296,10 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - **Variante 7 · 7 · 7 · 11:** drei Vorrunden 7 gegen 7 mit 25 / 48 / 62 Mio., Finale 81 Mio. Herleitung in `TURNIER-MW.md`. Die Standardvariante 5 · 7 · 9 · 11 bleibt unverändert und ist voreingestellt.
 - **Trainer als Schalter:** Trainer-Draft vor der ersten Runde, fünf Trainer mit Start-Token und Fähigkeit (Tabelle in `TURNIER-MW.md`). Nur im Marktwert-Turnier; in allen anderen Modi ändert sich nichts.
 - **Kartendesign:** Schalter „Karten: alt/neu“ (Übersicht und oben im Spiel) zeigt Feldspieler im neuen Design (Runde 9). Torhüter bleiben im alten Design. Fotos lädt man lokal; sie bleiben im Browser (IndexedDB) und kommen nicht ins Repository.
+
+## 10.12.2026: Neue Angriffsaktion Hereingabe (Lukas, mit Simon abgesprochen, Issue #71)
+
+- **Hereingabe:** flache Hereingabe von LO oder RO nach ZO. Kein Kopfballduell (anders als Flanke) und kein direkter Schuss (anders als Vorlage). Der Ball kommt in ZO an, der Zug geht normal weiter, der Hereingeber zählt als Vorlagengeber für den nächsten Abschluss.
+- **Stoppen:** wie jeder Pass mit Passabfangen und Ballgewinn (nicht gegen eine grüne Hereingabe), dazu wie immer Gelb.
+- Noch auf keiner Karte; Simon verteilt sie im Editor. Marktwert-Gewichte für die Hereingabe gibt es noch nicht (wie beim Seitenwechsel), bis `tools/bewertung` neu gerechnet wird.
+- Test: 300 Zufallsspiele mit 40 Testfeldern (Flanke → Hereingabe): 397 Hereingaben, 336 kamen in ZO an, keine Fehler.
