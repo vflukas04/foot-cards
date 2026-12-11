@@ -296,3 +296,9 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - **Variante 7 · 7 · 7 · 11:** drei Vorrunden 7 gegen 7 mit 25 / 48 / 62 Mio., Finale 81 Mio. Herleitung in `TURNIER-MW.md`. Die Standardvariante 5 · 7 · 9 · 11 bleibt unverändert und ist voreingestellt.
 - **Trainer als Schalter:** Trainer-Draft vor der ersten Runde, fünf Trainer mit Start-Token und Fähigkeit (Tabelle in `TURNIER-MW.md`). Nur im Marktwert-Turnier; in allen anderen Modi ändert sich nichts.
 - **Kartendesign:** Schalter „Karten: alt/neu“ (Übersicht und oben im Spiel) zeigt Feldspieler im neuen Design (Runde 9). Torhüter bleiben im alten Design. Fotos lädt man lokal; sie bleiben im Browser (IndexedDB) und kommen nicht ins Repository.
+
+## 11.12.2026: Neue Trikots (Wunsch Lukas)
+
+- **Lokomotive Leibniz** spielt jetzt **schwarz-weiß gestreift** (vorher ziegelrot wie Ascheplatz). Wappen im neuen Kartendesign passend schwarz.
+- Neue Trikotfarbe **rot-weiß gestreift** für SpVgg Rot-Weiß Roth (noch nicht im Spiel, nur im Editor als Vorschlag).
+- Im Editor sind beide Farben auswählbar. Nur Darstellung, keine Regeländerung.

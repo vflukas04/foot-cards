@@ -79,7 +79,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pcard .head{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .pcard .pname{font-family:var(--font-d);font-weight:700;font-size:17px;line-height:1.1}
 .shirt{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 5px;border-radius:5px 5px 7px 7px;color:#fff;font-family:var(--font-d);font-weight:800;font-size:15px;clip-path:polygon(18% 0,82% 0,100% 22%,86% 36%,86% 100%,14% 100%,14% 36%,0 22%)}
-.shirt.lila{background:var(--lila)}.shirt.blau{background:var(--blau)}.shirt.weiss{background:linear-gradient(#fff 0 70%,#111 70% 80%,#d00 80% 90%,#ffce00 90%);color:#111}.shirt.gelb{background:linear-gradient(#f2c200 0 62%,#1c1c1c 62%);color:#111}.shirt.asche{background:#b4502e}
+.shirt.lila{background:var(--lila)}.shirt.blau{background:var(--blau)}.shirt.weiss{background:linear-gradient(#fff 0 70%,#111 70% 80%,#d00 80% 90%,#ffce00 90%);color:#111}.shirt.gelb{background:linear-gradient(#f2c200 0 62%,#1c1c1c 62%);color:#111}.shirt.asche{background:#b4502e}.shirt.sw{background:repeating-linear-gradient(90deg,#1c1c1c 0 4px,#f4f4f4 4px 8px);color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}.shirt.rw{background:repeating-linear-gradient(90deg,#c8102e 0 4px,#fff 4px 8px);color:#fff;text-shadow:0 0 2px #7a0010,0 0 2px #7a0010}
 .attrs{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted)}
 .attrs b{font-family:var(--font-d);font-size:15px;color:var(--fg)}
 .attrs .sw{border:1.5px solid var(--fg);border-radius:5px;padding:0 6px;color:var(--fg)}
@@ -178,6 +178,11 @@ textarea{min-height:56px;resize:vertical}
 
 /* Listen (Postfach, Vorschläge, Export) */
 .list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.tdadd{display:flex;gap:8px;margin-top:14px}.tdadd input{flex:1;min-width:0}
+.tdcat{font-size:20px;margin:22px 0 0}.tdcat .muted{font-size:14px;font-family:var(--font-b);font-weight:500}
+.item.td .tdl{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.item.td .tdl input{margin-top:4px;width:18px;height:18px;flex:none}
+.item.td .tdl span{display:flex;flex-direction:column;gap:2px}.item.td .tdl small{font-size:12.5px;color:var(--muted)}
+.item.td.done b{text-decoration:line-through;opacity:.6}
 .item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
 .item h3{font-size:18px}
 .item .sub{font-size:13.5px;color:var(--muted)}
@@ -216,7 +221,7 @@ const DEF_ACTIONS = ['--','Tackling','Passabfangen','Ballgewinn','Block','Schuss
 const STATS = [['tempo','Tempo'],['praesenz','Präsenz'],['assist','Assist'],['kopf','Kopfball'],['schuss','Schuss']];
 const GK_TRAITS = [['dist','Distanz',1],['ovo','1 gegen 1',0],['box','Strafraum',0],['aura','Ausstrahlung',0]];
 const CORNERS = ['Links','Mitte','Rechts'];
-const COLS = [['lila','Lila'],['blau','Blau'],['weiss','Weiß (DFB)'],['gelb','Gelb-Schwarz'],['asche','Ziegelrot']];
+const COLS = [['lila','Lila'],['blau','Blau'],['weiss','Weiß (DFB)'],['gelb','Gelb-Schwarz'],['asche','Ziegelrot'],['sw','Schwarz-Weiß gestreift'],['rw','Rot-Weiß gestreift']];
 const TIERS = [['t5','5. Liga'],['vfl','VfL-Niveau'],['bl','Bundesliga'],['nat','Nationalteam']];
 const POSITIONS = [['IV','Innenverteidiger','def'],['LV','Linker Verteidiger','def'],['RV','Rechter Verteidiger','def'],['6','Sechser','mid'],['ZM','Zentrales Mittelfeld','mid'],['10','Offensives Mittelfeld','mid'],['LF','Linker Flügel','mid'],['RF','Rechter Flügel','mid'],['ST','Stürmer','att']];
 const POS_IDX = Object.fromEntries(POSITIONS.map((p, i) => [p[0], i]));
@@ -287,6 +292,7 @@ const LS = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e
 const app = {
   me: LS.get('fce-role'), tab: 'teams', club: LS.get('fce-club') || 'vfl', q: '', filter: 'alle',
   props: {},             // Vorschläge aus der Datenbank: docId -> Daten
+  todos: {},             // ToDo-Liste (Sammlung „todos“): docId -> { text, cat, name, done, by, at, hidden }
   db: null, user: null, dbState: 'loading', canWrite: true, dbMsg: '',
   open: null,            // { kind:'card'|'club', id, draft, isNew, zone, unlocked, note, compare }
   unlocked: new Set(),
@@ -408,6 +414,10 @@ async function connect(){
       if (!snap.metadata.fromCache) { app.dbState = 'ok'; clearTimeout(loadTimer); }
       render();
     }, e => { app.dbState = 'error'; app.dbMsg = e && e.code; clearTimeout(loadTimer); render(); });
+    db.collection('todos').onSnapshot(snap => {
+      const t = {}; snap.docs.forEach(d => { if (d.exists) t[d.id] = d.data(); });
+      app.todos = t; render();
+    }, () => {});
   } catch (e) { app.dbState = 'off'; render(); }
 }
 async function save(docId, data){
@@ -475,6 +485,32 @@ let toastTimer = null;
 function toast(t){ app.toast = t; clearTimeout(toastTimer); toastTimer = setTimeout(() => { app.toast = ''; render(); }, 4200); render(); }
 const ago = t => { const s = Math.round((now() - t) / 1000); if (s < 60) return 'gerade eben'; if (s < 3600) return `vor ${Math.round(s/60)} Min.`; if (s < 86400) return `vor ${Math.round(s/3600)} Std.`; const d = new Date(t); return d.toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit' }) + ' ' + d.toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' }); };
 const inbox = () => Object.entries(app.props).filter(([, p]) => p.waitingFor === app.me).sort((a, b) => b[1].updatedAt - a[1].updatedAt);
+// ---------- ToDo-Liste ----------
+async function saveTodo(id, data){
+  if (!app.db) { toast('Keine Verbindung zur gemeinsamen Datenbank – nichts gespeichert.'); return false; }
+  const before = app.todos[id];
+  app.todos = { ...app.todos, [id]: data }; render();
+  try { await app.db.collection('todos').doc(id).set(data); return true; }
+  catch (e) { const t = { ...app.todos }; if (before) t[id] = before; else delete t[id]; app.todos = t; toast('Speichern hat nicht geklappt (' + (e && e.code || 'Fehler') + ').'); render(); return false; }
+}
+const todoOpen = () => Object.values(app.todos).filter(t => !t.hidden && !t.done).length;
+// Passender Vorschlag zu einem ToDo (gleicher Name), damit man ihn direkt öffnen kann
+function todoProp(t){
+  if (!t.name) return null;
+  const hit = Object.entries(app.props).find(([, p]) => { try { return p.kind !== 'club' && JSON.parse(p.json).name === t.name && !['abgelehnt', 'zurueckgezogen'].includes(p.status); } catch (e) { return false; } });
+  return hit || null;
+}
+function todoHtml(){
+  const all = Object.entries(app.todos).filter(([, t]) => !t.hidden);
+  const ord = ([, a], [, b]) => (a.done - b.done) || ((a.order ?? a.at) - (b.order ?? b.at));
+  const cats = [...new Set(all.map(([, t]) => t.cat || 'Allgemein'))];
+  const row = ([id, t]) => { const hp = todoProp(t);
+    return `<article class="item td${t.done ? ' done' : ''}"><label class="tdl"><input type="checkbox" data-tdcheck="${esc(id)}"${t.done ? ' checked' : ''}${app.canWrite ? '' : ' disabled'}><span><b>${esc(t.text)}</b>${t.note ? `<small>${esc(t.note)}</small>` : ''}<small>${t.done ? `erledigt von ${PEOPLE[t.doneBy] || 'Claude'} · ${ago(t.doneAt)}` : `angelegt von ${PEOPLE[t.by] || 'Claude'}`}</small></span></label>
+      <div class="right">${hp ? `${statusPill(hp[1])}<div class="acts"><button type="button" class="btn sm" data-openprop="${esc(hp[0])}">Vorschlag öffnen</button></div>` : t.name ? '<span class="pill">noch kein Vorschlag</span>' : ''}${app.canWrite ? `<div class="acts"><button type="button" class="btn sm" data-tdhide="${esc(id)}" title="Aus der Liste nehmen">Entfernen</button></div>` : ''}</div></article>`; };
+  return `<p class="muted" style="margin:16px 0 0">Gemeinsame Aufgaben für Simon und Lukas. Abhaken, wenn erledigt. Bei Spielern zeigt die Liste, ob es schon einen Vorschlag gibt.</p>
+    ${app.canWrite ? `<div class="tdadd"><input type="text" id="tdText" maxlength="120" placeholder="Neue Aufgabe …" aria-label="Neue Aufgabe"><button type="button" class="btn pri" id="tdAdd">Hinzufügen</button></div>` : ''}
+    ${all.length ? cats.map(c => `<h2 class="tdcat">${esc(c)} <span class="muted">${all.filter(([, t]) => (t.cat || 'Allgemein') === c && t.done).length}/${all.filter(([, t]) => (t.cat || 'Allgemein') === c).length}</span></h2><div class="list">${all.filter(([, t]) => (t.cat || 'Allgemein') === c).sort(ord).map(row).join('')}</div>`).join('') : '<div class="empty">Noch keine Aufgaben.</div>'}`;
+}
 const exportPill = p => p.exportState === 'exportiert' ? (p.exportJson === p.json ? `<span class="pill exportiert" title="Seit Stand ${esc(p.exportStand)} im Spiel">im Spiel</span>` : `<span class="pill angefordert">seit Export geändert</span>`) : p.exportState === 'angefordert' ? (p.exportJson === p.json ? `<span class="pill angefordert">Export angefordert</span>` : `<span class="pill angefordert">Export angefordert, danach geändert</span>`) : '';
 const statusPill = p => `<span class="pill ${p.status}">${STATUS_TXT[p.status] || p.status}</span>`;
 
@@ -485,9 +521,9 @@ function render(){
   const n = inbox().length, exp = Object.values(app.props).filter(p => p.exportState === 'angefordert').length;
   root.innerHTML = `<header class="top"><div class="toprow"><h1>Foot Cards Editor</h1><span class="stand">Iteration 3 · Kartenstand ${esc(STAND)}</span>
       <div class="who">Du bist <b>${PEOPLE[app.me]}</b> <button type="button" id="switchMe">wechseln</button></div></div>
-    <nav class="tabs" aria-label="Bereiche">${[['teams','Mannschaften'],['inbox',`Postfach<span class="badge${n ? '' : ' zero'}">${n}</span>`],['all','Alle Vorschläge'],['export',`Export<span class="badge${exp ? '' : ' zero'}">${exp}</span>`]].map(([k, t]) => `<button type="button" data-tab="${k}" class="${app.tab === k ? 'on' : ''}">${t}</button>`).join('')}</nav></header>
+    <nav class="tabs" aria-label="Bereiche">${[['teams','Mannschaften'],['inbox',`Postfach<span class="badge${n ? '' : ' zero'}">${n}</span>`],['todo',`ToDo<span class="badge${todoOpen() ? '' : ' zero'}">${todoOpen()}</span>`],['all','Alle Vorschläge'],['export',`Export<span class="badge${exp ? '' : ' zero'}">${exp}</span>`]].map(([k, t]) => `<button type="button" data-tab="${k}" class="${app.tab === k ? 'on' : ''}">${t}</button>`).join('')}</nav></header>
     ${dbNotice()}
-    <main>${app.tab === 'teams' ? teamsHtml() : app.tab === 'inbox' ? inboxHtml() : app.tab === 'all' ? allHtml() : exportHtml()}</main>
+    <main>${app.tab === 'teams' ? teamsHtml() : app.tab === 'inbox' ? inboxHtml() : app.tab === 'todo' ? todoHtml() : app.tab === 'all' ? allHtml() : exportHtml()}</main>
     ${app.open ? `<div class="scrim" data-close="1"></div><aside class="panel" role="dialog" aria-modal="true" aria-label="Karte bearbeiten">${app.open.kind === 'club' ? clubPanelHtml() : panelHtml()}</aside>` : ''}
     ${app.toast ? `<div class="notice" role="status" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:min(560px,calc(100% - 32px))">${esc(app.toast)}</div>` : ''}`;
   bind();
@@ -700,6 +736,11 @@ function fixToks(r, role){ const list = role === 'a' ? r.a : r.d, key = role ===
 
 function bind(){
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { app.tab = b.dataset.tab; render(); });
+  document.querySelectorAll('[data-tdcheck]').forEach(b => b.onchange = () => { const id = b.dataset.tdcheck, t = app.todos[id]; if (!t) return; saveTodo(id, { ...t, done: b.checked, doneBy: b.checked ? app.me : null, doneAt: b.checked ? Date.now() : null }); });
+  document.querySelectorAll('[data-tdhide]').forEach(b => b.onclick = () => { const id = b.dataset.tdhide, t = app.todos[id]; if (t) saveTodo(id, { ...t, hidden: true }); });
+  const ta = $('#tdAdd'), tt = $('#tdText');
+  if (ta && tt) { const add = () => { const text = tt.value.trim(); if (!text) return; saveTodo('t-' + Date.now().toString(36), { text, cat: 'Allgemein', done: false, by: app.me, at: Date.now() }); };
+    ta.onclick = add; tt.onkeydown = e => { if (e.key === 'Enter') add(); }; }
   const sw = $('#switchMe'); if (sw) sw.onclick = () => { app.me = null; LS.set('fce-role', null); render(); };
   document.querySelectorAll('[data-club]').forEach(b => b.onclick = () => { app.club = b.dataset.club; LS.set('fce-club', app.club); app.q = ''; render(); });
   const q = $('#q'); if (q) q.oninput = () => { app.q = q.value; const pos = q.selectionStart; render(); const q2 = $('#q'); q2.focus(); q2.setSelectionRange(pos, pos); };

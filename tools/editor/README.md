@@ -9,6 +9,7 @@ https://claude.ai/artifact/BCGiGrbs9gUmgWQweKqdip (nur für Simon und die Person
 - Neue Spieler, Torhüter (leer oder als Kopie) und neue Mannschaften (Name, Kurzname, Stufe, Trikot).
 - VfL-Karten sind gesperrt, bis man sie bewusst entsperrt.
 - Jede Änderung ist ein **Vorschlag** (einer pro Karte) in der Datenbank-Sammlung `vorschlaege`. Postfach: Simon und Lukas sehen, was der andere vorgeschlagen, geändert, bestätigt, abgelehnt oder kommentiert hat. Wer „Simon“ und wer „Lukas“ ist, wählt man beim ersten Öffnen (gemerkt im Browser).
+- **ToDo** (seit 11.12.): gemeinsame Aufgabenliste in der Sammlung `todos` (Text, Kategorie, optional Spielername; abhaken, entfernen). Bei Spielern zeigt die Liste, ob es schon einen Vorschlag mit diesem Namen gibt.
 - „Ins Spiel exportieren“ setzt `exportState: "angefordert"`, mit Bestätigung oder ohne. Neue Mannschaften werden als Ganzes exportiert (mindestens 16 Feldspieler und 2 Torhüter).
 
 ## Export ins Spiel (Claude)
