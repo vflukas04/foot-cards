@@ -302,3 +302,14 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - **Lokomotive Leibniz** spielt jetzt **schwarz-weiß gestreift** (vorher ziegelrot wie Ascheplatz). Wappen im neuen Kartendesign passend schwarz.
 - Neue Trikotfarbe **rot-weiß gestreift** für SpVgg Rot-Weiß Roth (noch nicht im Spiel, nur im Editor als Vorschlag).
 - Im Editor sind beide Farben auswählbar. Nur Darstellung, keine Regeländerung.
+
+## 11.12.2026: Regeln aus der Absprache Lukas/Simon (eingebaut 12.12.)
+
+- **Kopfballduell nach Flanke:** Angreifer Kopfball + Assist des Flankengebers gegen Verteidiger Kopfball + Strafraumbeherrschung des eigenen Torhüters (Trainer Koschinat weiter +1). Gleichstand: Die Abwehr klärt (keine Präsenz mehr als zweiter Vergleich). Der Kopfball aufs Tor zählt danach nur den Kopfballwert: kein Assist, kein Abzug.
+- **Distanzschuss** (jeder Schuss nicht aus ZO): kein Assist. Die Mitte ist immer gehalten, Schütze und Torhüter wählen nur links oder rechts. Neuer Schritt vor dem Verteilen: Der Torhüter zieht seine Distanzpunkte offen von seinen Feldern links und rechts ab (nicht unter 0). Danach verteilt der Schütze seinen Schusswert. Die Torhüterwerte bleiben, wie sie sind.
+- **Schuss blocken** stoppt jetzt auch den Befreiungsschlag (auch grün) und ist überall erlaubt. **Block** wird im Editor nicht mehr angeboten; auf alten Karten wirkt er noch wie bisher.
+- **Steilpass** geht jetzt auch von links oder rechts vorne in die Mitte vorne.
+- **Slapstick** bleibt im Spiel, wird im Editor aber nicht mehr angeboten. Die betroffenen Karten stehen im Editor unter ToDo.
+- **Editor:** Warnungen für Flanke aus LD/RD, Rückpass in ZD, Diagonalball außerhalb der Abwehr, Vorlage aus der Abwehr, Steilpass aus ZO, Befreiungsschlag jetzt auch im Mittelfeld erlaubt. „-- und erschöpft“ und „-- und Regeneriert“ mit und ohne Ball. Neuer Reiter **Regelfragen**; ToDo-Einträge öffnen per Klick die Karte, den Vorschlag oder eine neue Karte.
+- **Nicht geändert:** Höchstwert für Spielerwerte (Vorschlag 8) ist noch offen.
+- Test (400 Spiele Bot gegen Bot, gleiche Karten, alt → neu): Tore pro Spiel 5,1 → 5,0; Abschlüsse pro Spiel: Schuss aus ZO 9,2 → 7,2 (vorher inkl. Fernschüsse), Distanzschuss 1,7, Kopfball 1,3 → 2,1. 50 Marktwert-Turniere ohne Fehler.
