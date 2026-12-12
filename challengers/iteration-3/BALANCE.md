@@ -313,3 +313,9 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - **Editor:** Warnungen für Flanke aus LD/RD, Rückpass in ZD, Diagonalball außerhalb der Abwehr, Vorlage aus der Abwehr, Steilpass aus ZO, Befreiungsschlag jetzt auch im Mittelfeld erlaubt. „-- und erschöpft“ und „-- und Regeneriert“ mit und ohne Ball. Neuer Reiter **Regelfragen**; ToDo-Einträge öffnen per Klick die Karte, den Vorschlag oder eine neue Karte.
 - **Nicht geändert:** Höchstwert für Spielerwerte (Vorschlag 8) ist noch offen.
 - Test (400 Spiele Bot gegen Bot, gleiche Karten, alt → neu): Tore pro Spiel 5,1 → 5,0; Abschlüsse pro Spiel: Schuss aus ZO 9,2 → 7,2 (vorher inkl. Fernschüsse), Distanzschuss 1,7, Kopfball 1,3 → 2,1. 50 Marktwert-Turniere ohne Fehler.
+
+## 12.12.2026: Höchstwert 8 für Spielerwerte (Absprache Lukas/Simon)
+
+- Tempo, Präsenz, Assist, Kopfball und Schuss höchstens 8. Der Editor bietet nur noch 0–8 an und warnt bei höheren Werten.
+- Torhüter laut Absprache vom 11.12.: Felder 0–7, Eigenschaften 0–4, Distanz darf 0 sein. Der Editor warnt entsprechend (vorher: Felder 1–6 „üblich“, Distanz mindestens 1).
+- Betroffen heute: Simakala (Schuss 10), Karim Adeyemi (Tempo 9), Nicole Anyomi (Tempo 9). Sie stehen im Editor unter ToDo › Karten überarbeiten; die Kartenwerte selbst sind noch unverändert.

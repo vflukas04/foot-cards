@@ -381,12 +381,14 @@ function checks(c, isNew){
   const mates = cardsOfClub(clubOf(c)).filter(x => x.id !== c.id && x.nr === c.nr);
   if (mates.length) w.push({ t: `Die Nummer ${c.nr} trägt schon ${mates.map(m => m.name).join(', ')}.` });
   if (isGkCard(c)) {
-    c.fields.forEach((v, i) => { if (v < 1 || v > 6) w.push({ t: `Feld ${CORNERS[i]} ist ${v}; üblich sind Werte von 1 bis 6.` }); });
-    if ((c.dist == null ? 1 : c.dist) < 1) w.push({ t: 'Distanz ist mindestens 1 (Absprache Torhüter).' });
+    // Absprache 11.12.: Felder 0–7, Eigenschaften 0–4 (Distanz darf 0 sein)
+    c.fields.forEach((v, i) => { if (v < 0 || v > 7) w.push({ t: `Feld ${CORNERS[i]} ist ${v}; erlaubt sind 0 bis 7.` }); });
+    for (const [k, n, d] of GK_TRAITS) { const v = c[k] == null ? d : c[k]; if (v < 0 || v > 4) w.push({ t: `${n} ist ${v}; erlaubt sind 0 bis 4.` }); }
     return w;
   }
   if (!posOf(c).p) w.push({ t: 'Die Position fehlt.' });
-  for (const [k, n] of STATS) if (c[k] < 0 || c[k] > 9) w.push({ t: `${n} ${c[k]} liegt außerhalb von 0 bis 9.` });
+  // Höchstwert 8 für Spielerwerte (Absprache Lukas/Simon, 12.12.2026)
+  for (const [k, n] of STATS) if (c[k] < 0 || c[k] > 8) w.push({ t: `${n} ${c[k]}: erlaubt sind 0 bis 8 (Höchstwert 8, Absprache 12.12.).` });
   for (const z of ZONES) {
     const r = c.z[z];
     r.a.forEach(([a, g]) => {
@@ -631,8 +633,8 @@ function panelHtml(){
       ${gk ? '' : `<label class="fld" style="grid-column:1/-1"><span class="label">Spielertyp (optional)</span><input id="fTyp" value="${esc(c.typ || '')}" placeholder="z. B. Schneller Flügel" ${editable ? '' : 'disabled'}></label>`}</div>`;
   const stepper = (k, n, v, bv, min, max) => `<div class="fld"><span class="label">${n}</span><div class="step${bv != null && bv !== v ? ' chg' : ''}"><button type="button" data-step="${k}" data-d="-1" ${editable && v > min ? '' : 'disabled'} aria-label="${n} verringern">−</button><output>${v}</output><button type="button" data-step="${k}" data-d="1" ${editable && v < max ? '' : 'disabled'} aria-label="${n} erhöhen">+</button></div></div>`;
   const values = gk
-    ? `<div class="fields">${c.fields.map((v, i) => stepper('f' + i, 'Feld ' + CORNERS[i], v, base ? base.fields[i] : null, 0, 9)).join('')}${GK_TRAITS.map(([k, n, d]) => stepper(k, n, c[k] == null ? d : c[k], base ? (base[k] == null ? d : base[k]) : null, 0, 4)).join('')}</div>`
-    : `<div class="fields">${STATS.map(([k, n]) => stepper(k, n, c[k], base ? base[k] : null, 0, 9)).join('')}</div>`;
+    ? `<div class="fields">${c.fields.map((v, i) => stepper('f' + i, 'Feld ' + CORNERS[i], v, base ? base.fields[i] : null, 0, 7)).join('')}${GK_TRAITS.map(([k, n, d]) => stepper(k, n, c[k] == null ? d : c[k], base ? (base[k] == null ? d : base[k]) : null, 0, 4)).join('')}</div>`
+    : `<div class="fields">${STATS.map(([k, n]) => stepper(k, n, c[k], base ? base[k] : null, 0, 8)).join('')}</div>`;
   const thread = pr && pr.history ? `<ul class="thread">${pr.history.map(h => `<li><b>${PEOPLE[h.by] || 'Claude'}</b> ${ACTION_TXT[h.action] || h.action} <span class="when">${ago(h.at)}</span>${h.note ? `<div class="note">${esc(h.note)}</div>` : ''}</li>`).join('')}</ul>` : '';
   const cmp = o.compare && base ? `<div class="cmp"><div><div class="label" style="margin-bottom:4px">Original (Spielstand ${esc(STAND)})</div>${cardHtml(base, {})}</div><div><div class="label" style="margin-bottom:4px">Mit Änderungen</div>${cardHtml(c, { base })}</div></div>` : '';
   return `<div class="phead"><h2>${esc(c.name || (gk ? 'Neuer Torhüter' : 'Neuer Spieler'))}</h2><span class="muted">${esc(clubName(clubOf(c)))}</span>
