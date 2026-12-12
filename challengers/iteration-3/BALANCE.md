@@ -313,3 +313,9 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - **Editor:** Warnungen für Flanke aus LD/RD, Rückpass in ZD, Diagonalball außerhalb der Abwehr, Vorlage aus der Abwehr, Steilpass aus ZO, Befreiungsschlag jetzt auch im Mittelfeld erlaubt. „-- und erschöpft“ und „-- und Regeneriert“ mit und ohne Ball. Neuer Reiter **Regelfragen**; ToDo-Einträge öffnen per Klick die Karte, den Vorschlag oder eine neue Karte.
 - **Nicht geändert:** Höchstwert für Spielerwerte (Vorschlag 8) ist noch offen.
 - Test (400 Spiele Bot gegen Bot, gleiche Karten, alt → neu): Tore pro Spiel 5,1 → 5,0; Abschlüsse pro Spiel: Schuss aus ZO 9,2 → 7,2 (vorher inkl. Fernschüsse), Distanzschuss 1,7, Kopfball 1,3 → 2,1. 50 Marktwert-Turniere ohne Fehler.
+
+## 12.12.2026: Nachtrag zu den Regeln vom 11.12. (Lukas)
+
+- **Kopfballduell bei Gleichstand wie bisher:** Gleichstand nach Kopfball + Assist gegen Kopfball + Strafraumbeherrschung → Präsenz entscheidet, ist auch die gleich, klärt die Abwehr (wird noch mit Simon geklärt).
+- **Schuss aus ZO und Direktschuss:** Der Torhüter zieht seinen Wert 1 gegen 1 jetzt ebenfalls vorher offen von seinen drei Feldern ab (nicht unter 0), statt ihn von den Schusspunkten abzuziehen. Danach verteilt der Schütze Schusswert + Assist.
+- Test (400 Spiele Bot gegen Bot): Tore pro Spiel 5,0 → 5,4. Grund: Abzüge auf Felder, die schon niedrig sind, verpuffen teilweise (Feld nicht unter 0), der Abzug von den Schusspunkten wirkte immer voll.

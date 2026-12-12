@@ -296,10 +296,17 @@
   // Distanzschuss: Die Mitte ist immer gehalten, es zählen nur links und rechts
   function distributionsLR(n) { const out = []; for (let a = 0; a <= n; a++) out.push([a, 0, n - a]); return out; }
   const corners = sh => sh && sh.fern ? [0, 2] : [0, 1, 2];
-  // Torwart beim Distanzschuss: zieht seine Distanzpunkte vorher von links/rechts ab (nicht unter 0)
+  // Torwart zieht vor dem Schützen Punkte von seinen Feldern ab (nicht unter 0), seit 12.12. bei jedem Schuss:
+  // Distanzschuss: Distanz, nur links/rechts (Mitte gehalten); Schuss aus ZO und Direktschuss: 1 gegen 1, alle drei Felder
+  const cutFree = sh => [0, 1, 2].filter(i => !(sh.fern && i === 1));
+  const cutMaxOf = sh => Math.min(sh.gkDist, cutFree(sh).reduce((a, i) => a + sh.gkOrig[i], 0));
   function gkCuts(sh) {
-    const f = sh.gkOrig, n = Math.min(sh.gkDist, f[0] + f[2]), out = [];
-    for (let l = 0; l <= n; l++) { const r = n - l; if (l <= f[0] && r <= f[2]) out.push([l, 0, r]); }
+    const f = sh.gkOrig, n = cutMaxOf(sh), out = [];
+    for (let a = 0; a <= n; a++) for (let b = 0; b <= n - a; b++) {
+      const c = [a, b, n - a - b];
+      if (sh.fern && c[1]) continue;
+      if (c.every((x, i) => x <= f[i])) out.push(c);
+    }
     return out;
   }
   function legal(st, s) {
@@ -558,7 +565,8 @@
         const sh = st.cur.shot;
         sh.cut = act.cut.slice();
         sh.gkBase = sh.gkOrig.map((v, i) => Math.max(0, v - sh.cut[i]));
-        log(st, `${card(sh.gk).name} stellt sich gegen den Distanzschuss: ${sh.cut[0]} links, ${sh.cut[2]} rechts abgezogen. Torwartfelder jetzt ${sh.gkBase[0]} · gehalten · ${sh.gkBase[2]}.`, 'shot');
+        log(st, sh.fern ? `${card(sh.gk).name} stellt sich gegen den Distanzschuss: ${sh.cut[0]} links, ${sh.cut[2]} rechts abgezogen. Torwartfelder jetzt ${sh.gkBase[0]} · gehalten · ${sh.gkBase[2]}.`
+          : `${card(sh.gk).name} stellt sich (1 gegen 1): ${sh.cut.join(' · ')} abgezogen. Torwartfelder jetzt ${sh.gkBase.join(' · ')}.`, 'shot');
         st.phase = 'dist';
         break;
       }
@@ -633,7 +641,7 @@
     return null;
   }
   // Kopfballduell nach Flanke (seit 11.12.2026): Kopfball + Assist des Flankengebers gegen
-  // Kopfball + Strafraumbeherrschung des Torhüters; Gleichstand gewinnt die Abwehr
+  // Kopfball + Strafraumbeherrschung des Torhüters; Gleichstand wie bisher: dann Präsenz, ist auch die gleich, klärt die Abwehr
   function headerDuel(st, attS, a, d) {
     const defS = other(attS), h = st.holder;
     const asId = h && h.s === attS && h.id !== a.id ? h.id : null;
@@ -646,7 +654,9 @@
     if (as) { res.assistA = as; res.assistId = asId; }
     if (box) { res.boxD = box; res.gkId = gkId; }
     if (ca) res.coachA = ca; if (cd) res.coachD = cd;
-    res.win = res.a > res.d ? 'att' : 'def';
+    if (res.a !== res.d) { res.win = res.a > res.d ? 'att' : 'def'; return res; }
+    res.kind2 = 'Präsenz'; res.a2 = A.praesenz; res.d2 = D ? D.praesenz : 0;
+    res.win = res.a2 === res.d2 ? 'tie' : res.a2 > res.d2 ? 'att' : 'def';
     return res;
   }
   function duelText(r) {
@@ -679,7 +689,7 @@
       st.cur.duel = r; st.stats[r.win === 'att' ? attS : defS].duels++;
       log(st, `Kopfballduell: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') return startShot(st, 'Kopfball');
-      return change(st, r.a === r.d ? 'Kopfballduell unentschieden, Abwehr klärt' : 'Kopfballduell verloren', r);
+      return change(st, r.win === 'tie' ? 'Kopfballduell unentschieden, Abwehr klärt' : 'Kopfballduell verloren', r);
     }
     let act = a.action;
     if (NOTHING(act)) act = '--';
@@ -836,16 +846,16 @@
     const assistId = !fern && kind !== 'Kopfball' && h && h.s === attS && h.id !== a.id ? h.id : null;
     const assist = assistId ? card(assistId).assist : 0;
     const gk = card(st.teams[defS].gk);
-    // Torhüter: 1 gegen 1 zieht vom Schuss aus der Mitte vorne ab. Strafraumbeherrschung zählt im Kopfballduell,
-    // Distanz verteilt der Torwart vor dem Schützen auf seine Felder (Phase gkdist).
-    const ded = !fern && kind !== 'Kopfball' ? { k: 'ovo', name: '1 gegen 1', v: gk.ovo || 0 } : null;
+    // Torhüter: Strafraumbeherrschung zählt im Kopfballduell. Distanz (Distanzschuss) bzw. 1 gegen 1 (Schuss aus ZO,
+    // Direktschuss) zieht er vor dem Schützen von seinen Feldern ab (Phase gkdist, seit 12.12. auch 1 gegen 1).
+    const ded = null;
     const lateC = coachOf(st, attS), late = lateC && lateC.id === 'c-schweinsteiger' && (st.finalPhase || st.stoppage) ? 1 : 0;
-    const points = Math.max(0, base + assist + late - (ded ? ded.v : 0));
-    const gkDist = fern ? (gk.dist == null ? 1 : gk.dist) : 0;
+    const points = Math.max(0, base + assist + late);
+    const gkDist = kind === 'Kopfball' ? 0 : fern ? (gk.dist == null ? 1 : gk.dist) : (gk.ovo || 0);
     st.cur.shot = { shooter: a.id, kind, base, assist, assistId, fern, ded, points, late, gkOrig: gk.fields.slice(), gkBase: gk.fields.slice(), gkDist, cut: [0, 0, 0], gk: gk.id, add: [0, 0, 0] };
     st.stats[attS].shots++;
-    log(st, `${fern ? 'Distanzschuss' : kind}! ${sh.name} kommt zum Abschluss: ${kind === 'Kopfball' ? 'Kopfball' : 'Schuss'}wert ${base}${assist ? ` + Assist ${assist} (${card(assistId).name})` : ''}${late ? ' + 1 Last-Minute (Trainer)' : ''}${ded && ded.v ? ` − ${ded.name} ${ded.v} (${gk.name})` : ''} = ${points} Punkte.${fern ? ` Die Mitte ist gehalten.${gkDist ? ` Zuerst verteilt ${gk.name} seine Distanz ${gkDist}.` : ''}` : ''}`, 'shot');
-    st.phase = fern && gkCuts(st.cur.shot).some(c => c[0] + c[2] > 0) ? 'gkdist' : 'dist';
+    log(st, `${fern ? 'Distanzschuss' : kind}! ${sh.name} kommt zum Abschluss: ${kind === 'Kopfball' ? 'Kopfball' : 'Schuss'}wert ${base}${assist ? ` + Assist ${assist} (${card(assistId).name})` : ''}${late ? ' + 1 Last-Minute (Trainer)' : ''}${ded && ded.v ? ` − ${ded.name} ${ded.v} (${gk.name})` : ''} = ${points} Punkte.${fern ? ' Die Mitte ist gehalten.' : ''}${gkDist ? ` Zuerst zieht ${gk.name} ${fern ? 'seine Distanz' : 'sein 1 gegen 1'} ${gkDist} ab.` : ''}`, 'shot');
+    st.phase = cutMaxOf(st.cur.shot) > 0 ? 'gkdist' : 'dist';
   }
 
   function shoot(st, aim) {
@@ -1503,8 +1513,8 @@
       const sh = st.cur.shot, n = sh.points + (st.teams[st.poss].tok.R && !st.cur.att.usedRed ? 1 : 0);
       const cand = gkCuts(sh).map(cut => {
         const b = sh.gkOrig.map((v, i) => Math.max(0, v - cut[i]));
-        const all = distributionsLR(n).map(add => b.map((x, i) => x + add[i])), ok = all.filter(f => distOk(f, true));
-        const v = Math.max(...(ok.length ? ok : all).map(f => shotGame(f, true).v));
+        const all = (sh.fern ? distributionsLR : distributions)(n).map(add => b.map((x, i) => x + add[i])), ok = all.filter(f => distOk(f, sh.fern));
+        const v = Math.max(...(ok.length ? ok : all).map(f => shotGame(f, sh.fern).v));
         return { cut, v };
       });
       const low = Math.min(...cand.map(c => c.v));
@@ -1525,6 +1535,6 @@
     return pick(acts);
   }
 
-  const api = { STEIL, gkCuts, corners, MWT_ROUNDS, MWT_FINAL, MWT_VARIANTS, mwtCfg, COACHES, coachOf, TOK_NAME, MWT_GROUPS, MWT_GROUP_NAME, setMarketValues, mwOf, mwtGroupOf, mwtFmt, TOUR_STATIONS, TOUR_POINTS, tierOf, isGk, lineupOf, halfOf, CLUB_NAMES, ZONES, MIRROR, LATERAL, QUER, FORWARD, BACKWARD, DIAG, ZONE_NAME, CORNERS, SQUAD, LINEUP, MAX_SUBS, MARKET, squadOf, benchOf, setData, card, other, newGame, legal, apply, actor, zoneRow, canPay, botAct, shotGame, distOk, DEF_BEATS, duelText, grades };
+  const api = { STEIL, gkCuts, cutMaxOf, corners, MWT_ROUNDS, MWT_FINAL, MWT_VARIANTS, mwtCfg, COACHES, coachOf, TOK_NAME, MWT_GROUPS, MWT_GROUP_NAME, setMarketValues, mwOf, mwtGroupOf, mwtFmt, TOUR_STATIONS, TOUR_POINTS, tierOf, isGk, lineupOf, halfOf, CLUB_NAMES, ZONES, MIRROR, LATERAL, QUER, FORWARD, BACKWARD, DIAG, ZONE_NAME, CORNERS, SQUAD, LINEUP, MAX_SUBS, MARKET, squadOf, benchOf, setData, card, other, newGame, legal, apply, actor, zoneRow, canPay, botAct, shotGame, distOk, DEF_BEATS, duelText, grades };
   if (typeof module !== 'undefined') module.exports = api; else root.FC = api;
 })(typeof window !== 'undefined' ? window : globalThis);
