@@ -82,7 +82,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .pcard .pname{font-family:var(--font-d);font-weight:700;font-size:17px;line-height:1.1}
 .shirt{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 5px;border-radius:5px 5px 7px 7px;color:#fff;font-family:var(--font-d);font-weight:800;font-size:15px;clip-path:polygon(18% 0,82% 0,100% 22%,86% 36%,86% 100%,14% 100%,14% 36%,0 22%)}
 .gktraits{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12.5px;color:var(--muted)}.gktraits b{color:var(--fg);font-size:14px}
-.shirt.lila{background:var(--lila)}.shirt.blau{background:var(--blau)}.shirt.weiss{background:linear-gradient(#fff 0 70%,#111 70% 80%,#d00 80% 90%,#ffce00 90%);color:#111}.shirt.gelb{background:linear-gradient(#f2c200 0 62%,#1c1c1c 62%);color:#111}.shirt.asche{background:#b4502e}
+.shirt.lila{background:var(--lila)}.shirt.blau{background:var(--blau)}.shirt.weiss{background:linear-gradient(#fff 0 70%,#111 70% 80%,#d00 80% 90%,#ffce00 90%);color:#111}.shirt.gelb{background:linear-gradient(#f2c200 0 62%,#1c1c1c 62%);color:#111}.shirt.asche{background:#b4502e}.shirt.sw{background:repeating-linear-gradient(90deg,#1c1c1c 0 4px,#f4f4f4 4px 8px);color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}.shirt.rw{background:repeating-linear-gradient(90deg,#c8102e 0 4px,#fff 4px 8px);color:#fff;text-shadow:0 0 2px #7a0010,0 0 2px #7a0010}
 .shirt.tilt{transform:rotate(90deg)}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;border:1px solid var(--line);border-radius:6px;font-family:var(--font-d);font-weight:700;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;width:78px;flex:none}
 .shots span{border:1px solid var(--line);padding:1px 0}
@@ -654,6 +654,8 @@ button.tokb.sel{box-shadow:0 0 0 4px var(--hl);animation:none}
 .gv-fields{position:absolute;inset:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr)}
 .gv-f{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding-top:6px;border-right:1px dashed rgba(255,255,255,.35);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .gv-f:last-child{border-right:none}
+.gv-f.held{background:repeating-linear-gradient(135deg,rgba(0,0,0,.28) 0 8px,rgba(0,0,0,.12) 8px 16px)}
+.gv-f.held b,.gv-f.held small{opacity:.7}
 .gv-f .label{color:#fff;opacity:.85}
 .gv-f b{font-family:var(--font-d);font-size:34px;line-height:1}
 .gv-f small{font-size:12px;opacity:.85}
@@ -724,23 +726,23 @@ button.gv-ar:hover{background:var(--att);color:#fff}
     <ul>
       <li>Jede Mannschaft hat 13 der 26 Feldspieler (zufällig oder per Draft, Reihenfolge A-B-B-A …, es werden alle Karten verteilt) und einen der beiden Keeper (zufällig). <b>Neu in Version 3:</b> Nach dem Draft gibt sich jede Mannschaft einen Namen und setzt 3 Spieler auf die Ersatzbank, die anderen 10 bilden das Deck.</li>
       <li>Ein Spielzug: Beide ziehen ihre Karte. Der Verteidiger sieht seine Karte sofort und kann schon überlegen. Der Angreifer deckt auf und wählt seine Aktion (orange). Danach deckt der Verteidiger auf, sieht die Angriffsaktion und wählt in der gespiegelten Zone (blau). Die Option hinter „/“ kostet: Spieler erschöpfen oder Token (Angreifer rot, Verteidiger blau).</li>
-      <li>Abwehr: Passabfangen schlägt Querpass, Rückpass, Steilpass, Flanke, Vorlage, Diagonalball, Seitenwechsel und <b>neu in Version 3 auch „--“, aber keine grünen Pässe</b>. Tackling schlägt Dribbling und „--“. Block schlägt Schuss und Kopfball, Schuss blocken den Schuss und <b>neu in Version 3 auch „--“</b>. Ballgewinn schlägt alles außer grüne Aktionen. Ball sichern ist nicht zu erobern.</li>
+      <li>Abwehr: Passabfangen schlägt Querpass, Rückpass, Steilpass, Flanke, Vorlage, Diagonalball, Seitenwechsel und <b>neu in Version 3 auch „--“, aber keine grünen Pässe</b>. Tackling schlägt Dribbling und „--“. Schuss blocken schlägt Schuss, „--“ und <b>seit 11.12. auch den Befreiungsschlag</b> (auch grün); es ist überall erlaubt. Block gibt es nicht mehr (auf alten Karten wirkt er noch gegen Schuss). Ballgewinn schlägt alles außer grüne Aktionen. Ball sichern ist nicht zu erobern.</li>
       <li>Steilpass: Spielt die Abwehr Passabfangen oder Ballgewinn (nicht gegen grüne Pässe), ist der Ball weg. Sonst folgt im nächsten Zug sofort ein Tempo-Duell: Beide decken ihre nächste Karte auf, es zählt das Tempo (bei Gleichstand die Präsenz). Gewinnt die Abwehr, erobert sie den Ball in der Zielzone. Gleichstand: Ball bleibt, ohne Bewegung. <b>Neu in Version 3:</b> Gewinnt der Angreifer, kommt der Ball in der Zone davor an, und <b>dieselbe Karte macht sofort ihre Aktion</b> (keine neue Karte). <b>Testregel „Abwehr überlaufen“</b> (im Spielmodus umschaltbar): Die Abwehr kann nur eingreifen, wenn sie bezahlt, Option vor „/“ Erschöpfen oder blauer Token, Option hinter „/“ beides; sonst gelingt die Aktion (eigene Fehler wie Fehlpass ausgenommen). Weitere Testregeln: „Abwehr normal“ (Abwehr wählt ganz normal) und „Abwehr unmöglich“ (Abwehr kann gar nicht eingreifen, die Aktion gelingt immer, eigene Fehler ausgenommen). Sprint: Tempo-Duell der Karten, die gerade gespielt werden, danach wie Dribbling.</li>
       <li>„--“ gegen „--“: Der Ball ist frei. Im nächsten Zug decken beide sofort eine neue Karte auf, es zählt deren Präsenz (bei Gleichstand das Tempo, ist auch das gleich, bleibt der Ballführende am Ball). <b>Neu in Version 3:</b> Der Gewinner spielt mit seiner Karte ganz normal den Angriff, auch wenn es vorher die Abwehr war, und sieht dabei schon die Karte des Verlierers. Der Verlierer reagiert mit seiner Abwehraktion. Erst danach ist der Zug vorbei. Für Halbzeit und Abpfiff zählt ein Ballbesitzwechsel, wenn der Ball am Ende des Zuges bei der anderen Mannschaft ist als vor dem Duell.</li>
       <li>Vorlage: Kommt sie an, schießt im nächsten Zug die nächste Karte des Angreifers direkt (Schusswert plus Assist des Vorlagengebers). <b>Seit 19.11.:</b> Die Abwehr deckt dabei wie gewohnt eine Karte auf und kann den Direktschuss wie jeden Schuss stoppen (Block, Schuss blocken, Ballgewinn; Gelb ist ein Foul).</li>
       <li>Gelbe Karte: Foul, der Angreifer bleibt am Ball, seine Aktion wird nicht ausgeführt. Zweite Gelbe: Der Spieler ist raus. „Gelb OOO“ bringt alle drei Token. Fehlpass: Ball sofort weg.</li>
-      <li>Querpass seitlich, aber nicht ins ZO. Dribbling vorwärts, seitlich oder auf der Stelle, Steilpass direkt vorwärts, Rückpass direkt rückwärts, Diagonalball auf den anderen Flügel nach vorn, Seitenwechsel (nur auf den Außenbahnen) auf gleicher Höhe auf die andere Seite (LO↔RO, LD↔RD), Flanke und Vorlage nach ZO.</li>
-      <li>Nach einer gelungenen Flanke folgt sofort ein Kopfballduell: Beide decken auf, verglichen werden nur die Kopfballwerte (bei Gleichstand die Präsenz). Die Aktionen auf den Karten werden nicht ausgeführt. <b>Kopfbälle gibt es nur so</b>: Eine eigene Aktion „Kopfball“ oder „Kopfball blocken“ auf der Karte gibt es nicht (Stand 03.11.). Gewinnt der Angreifer, folgt der Kopfball aufs Tor mit seinem Kopfballwert plus Assist, sonst klärt die Abwehr und bekommt den Ball.</li>
-      <li>Torschuss: Punkte = Schusswert (Mitte) bzw. Kopfballwert, plus Assist des Spielers, der vorher am Ball war, plus 1 mit rotem Token, minus den passenden Torhüterwert (seit 05.11.: Distanz bei Fernschuss, 1 gegen 1 bei Schuss und Direktschuss aus der Mitte vorne, Strafraumbeherrschung bei Kopfball). Der Schütze verteilt die Punkte offen auf die drei Keeperfelder. Dann wählen beide gleichzeitig eine Ecke. Gleiche Ecke: gehalten. Sonst würfelt der Schütze und muss echt unter den Feldwert kommen. Fehlschuss oder Parade: Abstoß (ZD).</li>
+      <li>Querpass seitlich, aber nicht ins ZO. Dribbling vorwärts, seitlich oder auf der Stelle, Steilpass direkt vorwärts (seit 11.12. auch von links oder rechts vorne in die Mitte vorne), Rückpass direkt rückwärts, Diagonalball auf den anderen Flügel nach vorn, Seitenwechsel (nur auf den Außenbahnen) auf gleicher Höhe auf die andere Seite (LO↔RO, LD↔RD), Flanke und Vorlage nach ZO.</li>
+      <li>Nach einer gelungenen Flanke folgt sofort ein Kopfballduell: Beide decken auf, die Aktionen auf den Karten werden nicht ausgeführt. <b>Seit 11.12.:</b> Angreifer: Kopfball plus Assist des Flankengebers; Verteidiger: Kopfball plus Strafraumbeherrschung des eigenen Torhüters. Gleichstand: Die Abwehr klärt. <b>Kopfbälle gibt es nur so</b>: Eine eigene Aktion „Kopfball“ oder „Kopfball blocken“ auf der Karte gibt es nicht. Gewinnt der Angreifer, folgt der Kopfball aufs Tor nur mit seinem Kopfballwert (kein Assist, kein Abzug), sonst klärt die Abwehr und bekommt den Ball.</li>
+      <li>Torschuss aus der Mitte vorne (auch Direktschuss): Punkte = Schusswert plus Assist des Spielers, der vorher am Ball war, plus 1 mit rotem Token, minus 1 gegen 1 des Torhüters. Kopfball: nur der Kopfballwert (plus 1 mit rotem Token). <b>Distanzschuss (seit 11.12., jeder Schuss nicht aus der Mitte vorne):</b> kein Assist; die Mitte ist immer gehalten, es zählen nur links und rechts. Zuerst zieht der Torhüter seine Distanzpunkte offen von seinen Feldern links und rechts ab (nicht unter 0), dann verteilt der Schütze seinen Schusswert. Der Schütze verteilt die Punkte offen auf die Keeperfelder. Dann wählen beide gleichzeitig eine Ecke. Gleiche Ecke: gehalten. Sonst würfelt der Schütze und muss echt unter den Feldwert kommen. Fehlschuss oder Parade: Abstoß (ZD).</li>
       <li>Token: Ein farbiges O bei der gewählten Aktion bringt diesen Token (max. je einer). <b>Version 3:</b> Die Token gehören zu einer einzelnen Aktion, vor oder hinter dem „/“, und nur diese Aktion bringt sie (z. B. Köhler ZO: nur „Gelb“ bringt die drei Token). Blau: zweiten Verteidiger ziehen. Grün: erschöpften Spieler beim Aufdecken entschöpfen. Rot: Option hinter „/“ bezahlen oder +1 beim Schuss. „Regeneriert“ entschöpft die Karte, „und erschöpft“ erschöpft sie.</li>
       <li>Zeit: Jeder Spielzug ist eine Minute. Halbzeit beim ersten Ballbesitzwechsel ab Minute 45, spätestens Minute 50. Ende beim ersten Ballbesitzwechsel ab Minute 90 plus eine Minute je Tor.</li>
       <li><b>Spielmodus (neu in Version 3):</b> Kader zufällig, kompletter Draft (alle Karten offen) oder offener Markt (5 Karten offen, für jede gewählte wird eine vom verdeckten Stapel aufgedeckt). Kartenpool getrennt nach Verein: VfL-Karten alle, zufällig oder selbst abgehakt; Schalke-Karten nicht dabei, alle, zufällig oder selbst abgehakt. Pro Mannschaft höchstens 13 Karten: 10 im Spiel, der Rest auf der Bank; bei größerem Pool bleiben Karten übrig. Torhüter kommen nur von Vereinen, deren Karten im Pool sind. <b>Vereinsduell:</b> Gegner wählbar: FC Schalke 04, die deutsche Nationalmannschaft, die Frauen-Nationalmannschaft (Werte nach ihrer Klasse im Frauenfußball, also etwa so stark wie die Männer-Nationalmannschaft) oder einer der erfundenen Fünftligisten Union Flutlicht 05 und SV Ascheplatz. Die Scouts zeigen zuerst den Kader des Gegners (13 zufällige Karten, Startelf und Bank stehen fest), dann wählt Heim 13 aus allen VfL-Karten. Gegen den Bot spielt der Bot den Gegner.</li>
-      <li><b>Torhüter (seit 05.11.):</b> Neben den Eckwerten hat jeder Torhüter vier Werte. <b>Distanz</b> (1–4) wird bei Fernschüssen von den Schusspunkten abgezogen und ersetzt den bisherigen Abzug von 1. <b>1 gegen 1</b> (0–3) wird bei Schüssen und Direktschüssen aus der Mitte vorne abgezogen, <b>Strafraumbeherrschung</b> (0–3) bei Kopfbällen. <b>Ausstrahlung</b> (0–2): Bei Präsenz-Duellen (auch beim Slapstick) in der Abwehrmitte seiner Mannschaft, also direkt vor seinem Tor, bekommt der eigene Spieler + Ausstrahlung auf die Präsenz, egal wer den Ball hat. Zum Ausgleich wurden die Ecken links und rechts aller Torhüter um 1 erhöht.</li>
+      <li><b>Torhüter (seit 05.11.):</b> Neben den Eckwerten hat jeder Torhüter vier Werte. <b>Distanz</b>: So viele Punkte zieht der Torhüter beim Distanzschuss vorher von seinen Feldern links und rechts ab (seit 11.12.). <b>1 gegen 1</b> wird bei Schüssen und Direktschüssen aus der Mitte vorne abgezogen. <b>Strafraumbeherrschung</b> zählt seit 11.12. im Kopfballduell für den Verteidiger. <b>Ausstrahlung</b> (0–2): Bei Präsenz-Duellen (auch beim Slapstick) in der Abwehrmitte seiner Mannschaft, also direkt vor seinem Tor, bekommt der eigene Spieler + Ausstrahlung auf die Präsenz, egal wer den Ball hat. Zum Ausgleich wurden die Ecken links und rechts aller Torhüter um 1 erhöht.</li>
       <li><b>Turnier zu zweit (seit 05.11.):</b> Vier Spiele, vor jedem ein Draft. Station 1: je 7 Karten aus der 5. Liga, davon genau ein Keeper aus dem Keeper-Markt; 7 gegen 7, 54 Minuten. Station 2: je 3 VfL-Karten; 9 gegen 9, 72 Minuten. Station 3: je 3 VfL-Karten; 11 gegen 11, 90 Minuten. Station 4: erst je 2 VfL-Karten, dann je 2 Nationalspieler (Männer und Frauen gemischt); Finale 11 gegen 11, 90 Minuten. Jeder hat einen eigenen Markt mit 3 offenen Karten; aus dem eigenen Markt gratis, aus dem Markt des Gegners gegen einen Token (1 pro Station, verfällt). Höchstens ein Torhüter pro Station. Wer das letzte Spiel verloren hat, zieht zuerst. Punkte für den Sieg: 1, 2, 3, 4; bei Unentschieden bekommen beide die Punkte. Nach Spiel 1 bis 3 holt sich der Sieger eine Karte des Verlierers, der eine zufällige Karte derselben Stufe und Art aus dem Vorrat und für die nächste Station einen zusätzlichen Draft-Token bekommt. Gleichstand am Ende: Finalsieger, sonst Tordifferenz. Das Turnier wird gespeichert (an einem Gerät: „Turnier fortsetzen“, online: „Eigenes Spiel fortsetzen“).</li>
-      <li><b>Neue Aktionen (seit 05.11., vor allem in der 5. Liga):</b> <b>Kerze</b>: Der Ball geht hoch, die Abwehraktion zählt nicht (nur Gelb). Im nächsten Zug decken beide eine neue Karte auf: Kopfballduell (bei Gleichstand Präsenz). Wer gewinnt, hat den Ball in derselben Zone; bei erneutem Gleichstand behält ihn die Mannschaft, die die Kerze geschlagen hat. Danach beginnt ein neuer Zug. <b>Slapstick</b>: Die Abwehraktion zählt nicht (nur Gelb); Präsenz-Duell der gerade gespielten Karten (bei Gleichstand Tempo). Gewonnen: Ball eine Zone nach vorn oder zur Seite; verloren: Ballbesitzwechsel; Gleichstand: Ball bleibt. <b>Befreiungsschlag</b> (nur hinten): Der Ball fliegt gerade nach vorn (links hinten nach links vorn, Mitte hinten nach vorn Mitte, rechts hinten nach rechts vorn), danach hat immer der Gegner den Ball, tief in seiner Hälfte. Grün kommt er sicher an; sonst kann Passabfangen ihn direkt vor dem eigenen Tor abfangen.</li>
+      <li><b>Neue Aktionen (seit 05.11., vor allem in der 5. Liga):</b> <b>Kerze</b>: Der Ball geht hoch, die Abwehraktion zählt nicht (nur Gelb). Im nächsten Zug decken beide eine neue Karte auf: Kopfballduell (bei Gleichstand Präsenz). Wer gewinnt, hat den Ball in derselben Zone; bei erneutem Gleichstand behält ihn die Mannschaft, die die Kerze geschlagen hat. Danach beginnt ein neuer Zug. <b>Slapstick</b>: Die Abwehraktion zählt nicht (nur Gelb); Präsenz-Duell der gerade gespielten Karten (bei Gleichstand Tempo). Gewonnen: Ball eine Zone nach vorn oder zur Seite; verloren: Ballbesitzwechsel; Gleichstand: Ball bleibt. <b>Befreiungsschlag</b> (hinten, seit 11.12. auch aus der Mitte): Der Ball fliegt gerade nach vorn (links hinten nach links vorn, Mitte hinten oder Mitte nach vorn Mitte, rechts hinten nach rechts vorn), danach hat immer der Gegner den Ball, tief in seiner Hälfte. Passabfangen fängt ihn ab, wenn er nicht grün ist; Schuss blocken stoppt ihn immer.</li>
       <li><b>Halbzeit (neu in Version 3):</b> Jede Mannschaft darf bis zu 3 Spieler auswechseln. Wer Gelb-Rot gesehen hat, kann nicht ersetzt werden. Danach wird jedes Deck aus den 10 Spielern im Spiel frisch gemischt, die Ablage ist leer, Einwechselspieler sind frisch. Erschöpfung, Gelbe Karten und Token bleiben. Die Seiten werden gewechselt.</li>
       <li><b>Noten und xG:</b> Jeder Spieler bekommt eine Schulnote von 1 (sehr gut) bis 6 (ungenügend) nach seinen erfolgreichen und missglückten Aktionen, gewonnenen und verlorenen Duellen, Toren und Vorlagen, Keeper nach Paraden und Gegentoren. xG (erwartete Tore) ist die Summe der Torchancen aller Schüsse. Gezählt wird die Chance direkt nach der Punkteverteilung, bevor Schütze und Keeper ihre Ecke wählen – unter der Annahme, dass beide ihre Ecke klug mischen (Gleichgewicht des Torschuss-Duells). Auch eine Parade zählt also mit ihrer Torchance.</li>
-      <li><b>Annahmen, bitte prüfen:</b> Fernschuss (nicht aus ZO) kostet 1 Punkt. Diagonalball geht aus LD nach RO, aus RD nach LO, aus der Mitte auf einen der beiden Flügel vorn. Gleichstand im Tempo-Duell nach Präsenz: Ball bleibt beim Angreifer, ohne Bewegung. Ein O in Cyan oder Lila gilt als blauer Token. Kopfballduell auch nach Präsenz gleich: Die Abwehr klärt. Im Kopfballduell gibt es keine Token und keine Token-Aktionen.</li>
+      <li><b>Annahmen, bitte prüfen:</b> Diagonalball geht aus LD nach RO, aus RD nach LO, aus der Mitte auf einen der beiden Flügel vorn. Gleichstand im Tempo-Duell nach Präsenz: Ball bleibt beim Angreifer, ohne Bewegung. Ein O in Cyan oder Lila gilt als blauer Token. Im Kopfballduell gibt es keine Token und keine Token-Aktionen.</li>
     </ul>
   </details>
 </div>
@@ -835,7 +837,7 @@ function gkHtml(id, o){
   const p = card(id);
   const f = o.fields || p.fields;
   const boxes = f.map((v,i)=>`<div class="gkfield${o.mark===i?' mark':''}${o.aim===i?' aim':''}"><span class="label">${FC.CORNERS[i]}</span><b>${v}</b>${o.fields&&o.fields[i]!==p.fields[i]?`<small>${p.fields[i]} + ${o.fields[i]-p.fields[i]}</small>`:''}</div>`).join('');
-  const tr = [['Distanz', p.dist == null ? 1 : p.dist, 'zieht Punkte bei Fernschüssen ab'], ['1 gegen 1', p.ovo || 0, 'zieht Punkte bei Schüssen aus der Mitte vorne ab'], ['Strafraum', p.box || 0, 'Strafraumbeherrschung: zieht Punkte bei Kopfbällen ab'], ['Ausstrahlung', p.aura || 0, '+ auf die Präsenz der eigenen Spieler bei Präsenz-Duellen vor dem eigenen Tor']];
+  const tr = [['Distanz', p.dist == null ? 1 : p.dist, 'zieht beim Distanzschuss vorher Punkte von den Feldern links und rechts ab'], ['1 gegen 1', p.ovo || 0, 'zieht Punkte bei Schüssen aus der Mitte vorne ab'], ['Strafraum', p.box || 0, 'Strafraumbeherrschung: + auf den Kopfball des Verteidigers im Kopfballduell'], ['Ausstrahlung', p.aura || 0, '+ auf die Präsenz der eigenen Spieler bei Präsenz-Duellen vor dem eigenen Tor']];
   return `<div class="pcard gk"><div class="head"><div class="pname">${esc(p.name)} <span class="muted" style="font-size:13px">Tor</span></div><span class="muted" style="font-size:12.5px">Würfel muss unter dem Wert liegen</span></div><div class="gkgoal">${boxes}</div><div class="gktraits">${tr.map(([n, v, t]) => `<span title="${esc(t)}">${n} <b>${v}</b></span>`).join('')}</div></div>`;
 }
 
@@ -971,7 +973,7 @@ function bubblesHtml(st, az){
   }
   // Live: die gewählte Angriffsaktion steht auf dem Platz, solange die Abwehr überlegt
   const cur = st.cur;
-  if (cur && cur.att && cur.att.id && cur.att.action && ['def','def_pick2','dist','gk','shot','move'].includes(st.phase)) {
+  if (cur && cur.att && cur.att.id && cur.att.action && ['def','def_pick2','gkdist','dist','gk','shot','move'].includes(st.phase)) {
     const [v, ic] = verb(ATT_VERB, cur.att.action, 'att');
     h += bub(`lb-${cur.turn}-a`, st.poss, `<b>${esc(card(cur.att.id).name)}</b> ${esc(v)}${cur.att.tired ? ' <i class="tired">erschöpft</i>' : ''}`, ic, above, 'act' + (cur.att.tired ? ' isTired' : ''));
   }
@@ -1544,7 +1546,7 @@ function syncMusic(){
 const ZONE_TENSION = { LD: 0, ZD: 0, RD: 0, ZM: 0, LO: 0, RO: 0, ZO: .5 };   // nur vor dem Tor wird es laut
 function tensionOf(st){
   if (!st || !st.ball) return 0;
-  if (['dist','gk','shot'].includes(st.phase)) return 1;
+  if (['gkdist','dist','gk','shot'].includes(st.phase)) return 1;
   let t = ZONE_TENSION[st.ball] || 0;
   if (st.through && st.through.to === 'ZO') t = Math.max(t, .6);   // Steilpass ins Zentrum; auf den Flügel bleibt es ruhig
   if (st.flank) t = Math.max(t, .75);   // Flanke unterwegs: gleich kommt das Kopfballduell
@@ -1995,7 +1997,9 @@ function vsHtml(du, attId, defId, attSeat, defSeat){
     const win = du.win === cls;
     const name = id ? card(id).name : 'keine Karte';
     const au = cls === 'att' ? du.auraA : du.auraD;
-    return `<div class="sit-s ${cls==='att'?'a':'d'}${win?' win':''}"><small>${cls==='att'?'Angriff':'Abwehr'} · ${esc(name)}</small><b>${v==null?'?':v}</b>${au?`<span class="tb">inkl. +${au} Ausstrahlung des Torhüters</span>`:''}${du.kind2?`<span class="tb">${esc(du.kind2)} ${v2==null?'?':v2}</span>`:''}</div>`;
+    const ex = cls === 'att' ? (du.assistA ? `inkl. +${du.assistA} Assist von ${card(du.assistId).name}` : '') : (du.boxD ? `inkl. +${du.boxD} Strafraumbeherrschung von ${card(du.gkId).name}` : '');
+    const co = cls === 'att' ? du.coachA : du.coachD;
+    return `<div class="sit-s ${cls==='att'?'a':'d'}${win?' win':''}"><small>${cls==='att'?'Angriff':'Abwehr'} · ${esc(name)}</small><b>${v==null?'?':v}</b>${au?`<span class="tb">inkl. +${au} Ausstrahlung des Torhüters</span>`:''}${ex?`<span class="tb">${esc(ex)}</span>`:''}${co?`<span class="tb">inkl. +1 Trainer</span>`:''}${du.kind2?`<span class="tb">${esc(du.kind2)} ${v2==null?'?':v2}</span>`:''}</div>`;
   };
   return `<div class="sit-vs">${side('att', attSeat, attId, du.a, du.a2)}<div class="sit-x">:</div>${side('def', defSeat, defId, du.d, du.d2)}</div>`;
 }
@@ -2039,9 +2043,15 @@ function situationHtml(st){
       `Beide decken ihre nächste Karte auf, die Aktionen darauf werden nicht ausgeführt. Gewinnt der Angriff, kommt der Steilpass in ${esc(c.through.to)} an. Gewinnt die Abwehr, erobert sie den Ball dort. Bei komplettem Gleichstand bleibt der Ball, wo er ist.`);
   }
   if (c.header) {
-    return sitHtml('Kopfballduell', 'nach Flanke', vsHtml(preview('Kopfball','Präsenz'), a&&a.id, d&&d.id, attS, defS),
-      'Nur der Kopfballwert zählt, bei Gleichstand die Präsenz.',
-      'Beide decken auf, die Aktionen auf den Karten werden nicht ausgeführt. Gewinnt der Angriff, folgt der Kopfball aufs Tor mit Kopfballwert plus Assist. Sonst klärt die Abwehr und bekommt den Ball. Im Kopfballduell gibt es keine Token.');
+    // Kopfballduell (seit 11.12.): Kopfball + Assist des Flankengebers gegen Kopfball + Strafraumbeherrschung des Keepers
+    const h = st.holder, fl = h && h.s === attS && h.id && !(a && a.id === h.id) ? card(h.id) : null;
+    const gk = st.teams[defS].gk ? card(st.teams[defS].gk) : null, box = gk ? (gk.box || 0) : 0;
+    const ca = (FC.coachOf(st, attS) || {}).duel === 'kopf' ? 1 : 0, cdd = (FC.coachOf(st, defS) || {}).duel === 'kopf' ? 1 : 0;
+    const av = val('att', 'kopf'), dv = val('def', 'kopf');
+    const du = { kind: 'Kopfball', a: av == null ? null : av + (fl ? fl.assist : 0) + ca, d: dv == null ? null : dv + box + cdd, assistA: fl ? fl.assist : 0, assistId: fl ? fl.id : null, boxD: box, gkId: gk ? gk.id : null, coachA: ca, coachD: cdd };
+    return sitHtml('Kopfballduell', 'nach Flanke', vsHtml(du, a&&a.id, d&&d.id, attS, defS),
+      `Kopfball${fl ? ` + Assist von ${esc(fl.name)} (${fl.assist})` : ''} gegen Kopfball${box ? ` + Strafraumbeherrschung von ${esc(gk.name)} (${box})` : ''}. Gleichstand: Die Abwehr klärt.`,
+      'Beide decken auf, die Aktionen auf den Karten werden nicht ausgeführt. Der Angreifer bekommt den Assist des Flankengebers dazu, der Verteidiger die Strafraumbeherrschung seines Keepers. Gewinnt der Angriff, folgt der Kopfball aufs Tor nur mit dem Kopfballwert (kein Assist, kein Abzug). Sonst klärt die Abwehr und bekommt den Ball. Im Kopfballduell gibt es keine Token.');
   }
   if (c.presence && c.duel) {
     return sitHtml('Präsenz-Duell gewonnen', 'nach „--“ gegen „--“', vsHtml(c.duel, a&&a.id, d&&d.id, attS, defS),
@@ -2059,7 +2069,7 @@ function stopHint(a, green, defOpts){
   if (a === 'Sprint') return `<span class="stop">Tempo-Duell gegen die Abwehrkarte</span>`;
   if (a === 'Slapstick') return `<span class="stop">Präsenz-Duell gegen die Abwehrkarte · gewonnen: eine Zone weiter</span>`;
   if (a === 'Kerze') return `<span class="stop">nicht zu stoppen · danach Kopfballduell der neuen Karten</span>`;
-  if (a === 'Befreiungsschlag') return green ? `<span class="stop ok">kommt sicher vorn an · danach Ball beim Gegner</span>` : `<span class="stop warn">Passabfangen fängt ihn ab · sonst Ball vorn beim Gegner</span>`;
+  if (a === 'Befreiungsschlag') return green ? `<span class="stop">Schuss blocken stoppt ihn · sonst Ball vorn beim Gegner</span>` : `<span class="stop warn">Passabfangen oder Schuss blocken stoppt ihn · sonst Ball vorn beim Gegner</span>`;
   // Abwehrkarte liegt offen (nach gewonnenem Präsenz-Duell): konkret prüfen
   if (defOpts) {
     const hit = defOpts.filter(d => d !== 'Gelb' && FC.DEF_BEATS(d, a, green));
@@ -2113,8 +2123,8 @@ function buildDecide(st, role, side, seat, D){
   }
   return { html, def, shirtPay: sx && sx.bo ? 'both' : !!(sx && sx.ex), tokPay: !!(sx && (sx.tk || sx.bo)), payBoth: !!(sx && sx.bo), nodef: acts.some(x => x.type === 'nodef'), n: opts.length };
 }
-const TASK = { att:'Wähle deine Angriffsaktion im leuchtenden Feld deiner Karte.', def:'Wähle deine Abwehraktion im leuchtenden Feld deiner Karte.', move:'Wähle eine leuchtende Zone auf dem Spielfeld.', dist:'Verteile die Schusspunkte am Tor in der Mitte.', gk:'Wähle am Tor in der Mitte, wohin dein Keeper springt.', shot:'Wähle am Tor in der Mitte die Ecke für deinen Schuss.', def_pick2:'Klicke die Karte an, die du behältst.' };
-const WAIT = { def:'deckt auf und wählt die Abwehraktion', att:'wählt die Angriffsaktion', move:'wählt, wohin der Ball geht', dist:'verteilt die Schusspunkte', gk:'wählt verdeckt die Ecke für den Keeper', shot:'wählt die Ecke für den Schuss', def_pick2:'wählt einen von zwei Verteidigern' };
+const TASK = { att:'Wähle deine Angriffsaktion im leuchtenden Feld deiner Karte.', def:'Wähle deine Abwehraktion im leuchtenden Feld deiner Karte.', move:'Wähle eine leuchtende Zone auf dem Spielfeld.', gkdist:'Verteile die Distanzpunkte deines Keepers am Tor in der Mitte.', dist:'Verteile die Schusspunkte am Tor in der Mitte.', gk:'Wähle am Tor in der Mitte, wohin dein Keeper springt.', shot:'Wähle am Tor in der Mitte die Ecke für deinen Schuss.', def_pick2:'Klicke die Karte an, die du behältst.' };
+const WAIT = { def:'deckt auf und wählt die Abwehraktion', att:'wählt die Angriffsaktion', move:'wählt, wohin der Ball geht', gkdist:'stellt den Keeper gegen den Distanzschuss', dist:'verteilt die Schusspunkte', gk:'wählt verdeckt die Ecke für den Keeper', shot:'wählt die Ecke für den Schuss', def_pick2:'wählt einen von zwei Verteidigern' };
 function statusHtml(st, s, D){
   if (app.replay || st.phase === 'over') return '';
   const actor = FC.actor(st);
@@ -2126,7 +2136,7 @@ function statusHtml(st, s, D){
   const who = esc(teamLabel(s));
   if (D && D.seat === s && D.forced) {
     const f = D.forced;
-    const label = f.type === 'choose' ? choiceLabel(st, st.phase, f).a : f.type === 'nodef' ? 'Nicht verteidigen (keine Kosten bezahlbar)' : f.type === 'dist' ? 'Keine Punkte zu verteilen' : 'Weiter';
+    const label = f.type === 'choose' ? choiceLabel(st, st.phase, f).a : f.type === 'nodef' ? 'Nicht verteidigen (keine Kosten bezahlbar)' : f.type === 'dist' ? 'Keine Punkte zu verteilen' : f.type === 'gkdist' ? `Distanzpunkte: ${f.cut[0]} links, ${f.cut[2]} rechts` : 'Weiter';
     return `<div class="turn auto"><span class="thinking"></span>${app.mode==='local'?`<b>${who}:</b> `:''}Nur eine Möglichkeit: <b>${esc(label)}</b> · geht automatisch weiter</div>`;
   }
   if (D && D.seat === s) return `<div class="turn me"><b>${app.mode === 'local' ? who + ' ist dran' : 'Du bist dran'}</b><span>${TASK[st.phase] || ''}</span></div>`;
@@ -2194,17 +2204,27 @@ function goalView(st, D){
   const intro = !rp && !app.revealed.has(introKey) && !reduceMotion();
   app.revealed.add(introKey);
   if (intro) SFX.play('murmur');
-  let fields = sh.fields || sh.gkBase, dist = null;
+  let fields = sh.fields || sh.gkBase, dist = null, gkd = null;
+  const held = i => sh.fern && i === 1;   // Distanzschuss: Mitte immer gehalten
+  if (ph === 'gkdist') {
+    fields = sh.gkOrig;
+    if (mine) {
+      gkd = app.gkd && app.gkd.turn === st.cur.turn ? app.gkd : (app.gkd = { turn: st.cur.turn, cut: [0,0,0] });
+      fields = sh.gkOrig.map((v, i) => v - gkd.cut[i]);
+    }
+  }
   if (ph === 'dist' && mine) {
     dist = app.dist && app.dist.turn === st.cur.turn ? app.dist : (app.dist = { turn: st.cur.turn, add: [0,0,0], boost: false });
     fields = sh.gkBase.map((v, i) => v + dist.add[i]);
   }
   const total = dist ? sh.points + (dist.boost ? 1 : 0) : 0, used = dist ? dist.add.reduce((x, y) => x + y, 0) : 0;
+  const cutMax = gkd ? Math.min(sh.gkDist, sh.gkOrig[0] + sh.gkOrig[2]) : 0, cutUsed = gkd ? gkd.cut[0] + gkd.cut[2] : 0;
   // Kopfzeile: was passiert gerade, wer ist dran
-  const kind = sh.kind === 'Kopfball' ? 'Kopfball' : 'Schuss';
-  const calc = `${kind} ${sh.base}${sh.assist ? ` + Assist ${sh.assist} von ${esc(card(sh.assistId).name)}` : ''}${sh.ded && sh.ded.v ? ` − ${sh.ded.name} ${sh.ded.v} (${esc(gk.name)})` : sh.fern && !sh.ded ? ' − 1 Fernschuss' : ''}`;
+  const kind = sh.kind === 'Kopfball' ? 'Kopfball' : sh.fern ? 'Distanzschuss' : 'Schuss';
+  const calc = `${kind} ${sh.base}${sh.assist ? ` + Assist ${sh.assist} von ${esc(card(sh.assistId).name)}` : ''}${sh.late ? ' + 1 Last-Minute' : ''}${sh.ded && sh.ded.v ? ` − ${sh.ded.name} ${sh.ded.v} (${esc(gk.name)})` : ''}${sh.fern && sh.cut && (sh.cut[0] || sh.cut[2]) ? ` · ${esc(gk.name)} hat ${sh.cut[0]} links und ${sh.cut[2]} rechts abgezogen` : ''}`;
   let title = '', sub = '';
-  if (ph === 'dist') { title = mine ? 'Schusspunkte verteilen' : `${esc(shooter.name)} verteilt die Schusspunkte …`; sub = mine ? `${calc}${dist.boost ? ' + 1 Token' : ''} = <b>${total}</b> · noch <b>${total - used}</b> übrig. Je höher ein Feld, desto leichter triffst du dort.` : calc; }
+  if (ph === 'gkdist') { title = mine ? `Distanzschuss! ${esc(gk.name)} stellt sich` : `${esc(teamLabel(defSeat))} stellt ${esc(gk.name)} gegen den Distanzschuss …`; sub = mine ? `Ziehe die Distanzpunkte deines Keepers (${sh.gkDist}) links und rechts ab · noch <b>${cutMax - cutUsed}</b> übrig. Die Mitte ist beim Distanzschuss immer gehalten. Danach verteilt ${esc(shooter.name)} ${sh.points} Schusspunkte.` : `Die Mitte ist gehalten. ${esc(gk.name)} zieht ${sh.gkDist} Distanzpunkte ab, danach verteilt ${esc(shooter.name)} ${sh.points} Schusspunkte.`; }
+  else if (ph === 'dist') { title = mine ? 'Schusspunkte verteilen' : `${esc(shooter.name)} verteilt die Schusspunkte …`; sub = mine ? `${calc}${dist.boost ? ' + 1 Token' : ''} = <b>${total}</b> · noch <b>${total - used}</b> übrig. Je höher ein Feld, desto leichter triffst du dort.${sh.fern ? ' Die Mitte ist gehalten.' : ''}` : calc; }
   else if (ph === 'gk') { title = mine ? 'Keeper: Wohin springst du?' : `${esc(teamLabel(defSeat))} entscheidet, wohin ${esc(gk.name)} springt …`; sub = mine ? 'Klicke ein Feld im Tor. Der Schütze sieht deine Wahl erst nach seinem Schuss.' : 'Danach zielt der Schütze.'; }
   else if (ph === 'shot') { title = mine ? 'Keeper hat sich entschieden. Wohin schießt du?' : `Keeper hat sich entschieden. ${esc(shooter.name)} zielt …`; sub = mine ? 'Klicke einen Pfeil. Liegt der Keeper falsch, wird gewürfelt: Der Würfel muss unter dem Feldwert liegen.' : ''; }
   else {
@@ -2214,6 +2234,8 @@ function goalView(st, D){
   }
   // Felder im Tor
   const fieldHtml = fields.map((v, i) => {
+    if (held(i)) return `<div class="gv-f held"><span class="label">${FC.CORNERS[i]}</span><b>–</b><small>gehalten</small></div>`;
+    if (gkd) return `<div class="gv-f decide decide-d"><span class="label">${FC.CORNERS[i]}</span><b>${v}</b><span class="gv-pm"><button class="btn small" data-gkd="${i}:-1" ${gkd.cut[i]===0?'disabled':''} aria-label="weniger abziehen ${FC.CORNERS[i]}">−</button><button class="btn small" data-gkd="${i}:1" ${cutUsed>=cutMax||v<=0?'disabled':''} aria-label="mehr abziehen ${FC.CORNERS[i]}">+</button></span><small>${gkd.cut[i] ? `−${gkd.cut[i]}` : 'abziehen'}</small></div>`;
     if (ph === 'dist' && mine) return `<div class="gv-f decide decide-a"><span class="label">${FC.CORNERS[i]}</span><b>${v}</b><span class="gv-pm"><button class="btn small" data-dist="${i}:-1" ${dist.add[i]===0?'disabled':''} aria-label="weniger ${FC.CORNERS[i]}">−</button><button class="btn small" data-dist="${i}:1" ${used>=total?'disabled':''} aria-label="mehr ${FC.CORNERS[i]}">+</button></span><small>Treffer ${pct(v)} %</small></div>`;
     if (ph === 'gk' && mine) return `<div class="gv-f pick decide decide-d" role="button" tabindex="0" data-act='{"type":"gk","n":${i}}' data-key="${i+1}" title="Keeper springt nach ${FC.CORNERS[i]}"><span class="label">${FC.CORNERS[i]}</span><b>${v}</b><small>hierhin springen</small></div>`;
     const hit = ph === 'replay' && rp.step >= 2 && i === sh.aim;
@@ -2230,6 +2252,7 @@ function goalView(st, D){
   let arrows = '';
   if (ph === 'shot' || ph === 'replay') {
     arrows = `<div class="gv-arrows">${[0,1,2].map(n => {
+      if (held(n)) return `<div class="gv-ar off">${arrowSvg(n)}<span>gehalten</span></div>`;
       if (ph === 'shot' && mine) return `<button type="button" class="gv-ar decide decide-a" data-act='{"type":"aim","n":${n}}' data-key="${n+1}" title="Schuss nach ${FC.CORNERS[n]}">${arrowSvg(n)}<span>${FC.CORNERS[n]}</span><small>${pct(fields[n])} %</small></button>`;
       const sel = ph === 'replay' && n === sh.aim;
       return `<div class="gv-ar${sel ? ' sel' : ''}${ph === 'replay' && !sel ? ' off' : ''}">${arrowSvg(n)}<span>${FC.CORNERS[n]}</span></div>`;
@@ -2261,6 +2284,7 @@ function goalView(st, D){
       ${intro ? `<div class="gv-chance">TORCHANCE!</div>` : ''}
       <div class="gv-name">${esc(gk.name)}</div></div>`;
   let foot = '';
+  if (gkd) foot = `<div class="row"><button class="btn primary" id="gkdOk" data-enter ${cutUsed !== cutMax ? 'disabled' : ''}>Abzug bestätigen</button><span class="muted">Der Schütze sieht den Abzug.</span></div>`;
   if (ph === 'dist' && mine) {
     const hasBoost = D.acts.some(x => x.boost);
     foot = `<div class="row"><button class="btn primary" id="distOk" data-enter ${used !== total ? 'disabled' : ''}>Punkte bestätigen</button><span class="muted">Der Gegner sieht die Verteilung.${hasBoost && !dist.boost ? ' Roter Token über deiner Karte: +1 Punkt.' : ''}</span></div>`;
@@ -2284,7 +2308,7 @@ function centerHtml(st, D){
     return `<div class="banner outcome o-goal">Abpfiff · ${st.goals.A}:${st.goals.B} · ${esc(st.goals.A===st.goals.B?'Unentschieden':'Sieg '+teamLabel(st.goals.A>st.goals.B?'A':'B'))}</div>` + recapHtml(st) + `<div class="row"><button class="btn primary" id="again" data-enter>Neues Spiel</button></div>`;
   }
   const active = st.phase === 'att' ? 1 : st.phase === 'def' || st.phase === 'def_pick2' ? 2 : 3;
-  if (['dist','gk','shot'].includes(st.phase)) return centerNotice(st) + stepsHtml(active) + goalView(st, D);
+  if (['gkdist','dist','gk','shot'].includes(st.phase)) return centerNotice(st) + stepsHtml(active) + goalView(st, D);
   return centerNotice(st) + stepsHtml(active) + pitchHtml(st) + situationHtml(st);
 }
 // Seiten: Heim immer links, Gast immer rechts, für beide Spieler gleich
@@ -2323,6 +2347,11 @@ function bindDist(){
   });
   const bo = $('#boost'); if (bo && app.st && app.st.phase==='dist') bo.onchange = () => { app.dist.boost = bo.checked; const tot = app.st.cur.shot.points + (bo.checked?1:0); let used = app.dist.add.reduce((x,y)=>x+y,0); for (let i=2;i>=0 && used>tot;i--){ const r=Math.min(app.dist.add[i], used-tot); app.dist.add[i]-=r; used-=r; } render(); };
   const ok = $('#distOk'); if (ok) ok.onclick = () => act({type:'dist', add: app.dist.add.slice(), boost: !!app.dist.boost});
+  document.querySelectorAll('[data-gkd]').forEach(b=>b.onclick=()=>{
+    const [i,dv] = b.dataset.gkd.split(':').map(Number);
+    app.gkd.cut[i] = Math.max(0, app.gkd.cut[i] + dv); render();
+  });
+  const gok = $('#gkdOk'); if (gok) gok.onclick = () => act({type:'gkdist', cut: app.gkd.cut.slice()});
 }
 // ---------- Spiel im Zeitraffer ----------
 // Waagerechtes Feld: Heim spielt nach rechts, Gast nach links
@@ -3142,7 +3171,7 @@ const LS = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e
 // ---------- Neues Kartendesign (A9) – Schalter „Karten: neu“, Fotos nur lokal im Browser ----------
 // Fotos bleiben auf dem eigenen Gerät (IndexedDB), sie werden nicht hochgeladen und liegen nicht im Repository.
 const ND = { on: !!LS.get('fc3-design-a9'), photos: {} };
-const ND_COL = { weiss:'#1C1917', lila:'#5B2A86', blau:'#1E4FA0', s04:'#1E4FA0', dfb:'#1C1917', dfbf:'#1C1917', gelb:'#B08900', asche:'#B4502E' };
+const ND_COL = { weiss:'#1C1917', lila:'#5B2A86', blau:'#1E4FA0', s04:'#1E4FA0', dfb:'#1C1917', dfbf:'#1C1917', gelb:'#B08900', asche:'#B4502E', sw:'#2B2B2B', rw:'#C8102E' };
 const ND_WORD = { 'Passabfangen':'Abfangen', 'Ball sichern':'Sichern', 'Befreiungsschlag':'Befreiung', 'Diagonalball':'Diagonal', 'Schuss blocken':'Schussblock', '-- und erschöpft':'erschöpft', '-- und Regeneriert':'frisch' };
 const ND_GRID = { LO:[1,'1 / span 3'], ZO:[2,'1 / span 2'], RO:[3,'1 / span 3'], ZM:[2,'3 / span 2'], LD:[1,'4 / span 3'], ZD:[2,'5 / span 2'], RD:[3,'4 / span 3'] };
 const ND_TOK = { R:'<svg viewBox="0 0 12 12"><polygon points="6,0.8 10.6,3.4 10.6,8.6 6,11.2 1.4,8.6 1.4,3.4" fill="#DC2626" stroke="#fff" stroke-width="1.2"/></svg>',
@@ -3157,8 +3186,8 @@ const ND_CREST_SVG = {
   flu: '<svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 17-17 21C11 40 3 34 3 23z" fill="#F2C230" stroke="#1F2A44" stroke-width="3"/><path d="M20 15v22" stroke="#1F2A44" stroke-width="2.6"/><rect x="11.5" y="8" width="17" height="8" rx="1.5" fill="#1F2A44"/><g fill="#FFF6C8"><circle cx="15" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="25" cy="12" r="1.6"/></g><path d="M9 21l-4 4M31 21l4 4M8 15H4M32 15h4" stroke="#1F2A44" stroke-width="1.6" stroke-linecap="round"/><text x="20" y="35.5" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="8.5" fill="#1F2A44" stroke="#F2C230" stroke-width="2.4" paint-order="stroke">05</text></svg>',
   // SV Ascheplatz: runder Aschenplatz-Stempel mit Kreidelinie
   asche: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="#F3E6D0" stroke="#5A2A17" stroke-width="2.4"/><circle cx="20" cy="20" r="13.5" fill="#B4502E"/><path d="M7 20h26" stroke="#F3E6D0" stroke-width="1.4"/><circle cx="20" cy="20" r="5" fill="none" stroke="#F3E6D0" stroke-width="1.4"/><text x="20" y="13.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="7" fill="#F3E6D0">SV</text><text x="20" y="31.8" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="6.2" fill="#F3E6D0">ASCHE</text></svg>',
-  // Lokomotive Leibniz: ziegelrotes Schild, Treibrad auf Schiene
-  lokl: '<svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 17-17 21C11 40 3 34 3 23z" fill="#A63A2B" stroke="#2B2523" stroke-width="3"/><circle cx="20" cy="20" r="9.5" fill="none" stroke="#F1E3C8" stroke-width="2.6"/><g stroke="#F1E3C8" stroke-width="1.6"><path d="M20 11v18M11 20h18M13.3 13.3l13.4 13.4M26.7 13.3L13.3 26.7"/></g><circle cx="20" cy="20" r="2.6" fill="#2B2523" stroke="#F1E3C8" stroke-width="1.4"/><path d="M8 33h24" stroke="#F1E3C8" stroke-width="2.2"/><path d="M11 33v3M17 33v3M23 33v3M29 33v3" stroke="#F1E3C8" stroke-width="1.4"/><text x="20" y="8.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="5.6" fill="#F1E3C8">LOK</text></svg>',
+  // Lokomotive Leibniz: schwarzes Schild (Trikot schwarz-weiß seit 11.12.), Treibrad auf Schiene
+  lokl: '<svg viewBox="0 0 40 46"><path d="M3 3h34v20c0 11-8 17-17 21C11 40 3 34 3 23z" fill="#222" stroke="#F4F4F4" stroke-width="2.6"/><circle cx="20" cy="20" r="9.5" fill="none" stroke="#F1E3C8" stroke-width="2.6"/><g stroke="#F1E3C8" stroke-width="1.6"><path d="M20 11v18M11 20h18M13.3 13.3l13.4 13.4M26.7 13.3L13.3 26.7"/></g><circle cx="20" cy="20" r="2.6" fill="#2B2523" stroke="#F1E3C8" stroke-width="1.4"/><path d="M8 33h24" stroke="#F1E3C8" stroke-width="2.2"/><path d="M11 33v3M17 33v3M23 33v3M29 33v3" stroke="#F1E3C8" stroke-width="1.4"/><text x="20" y="8.6" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="5.6" fill="#F1E3C8">LOK</text></svg>',
 };
 function ndCrest(club, short){
   const img = ND.photos['w-' + club];
