@@ -324,3 +324,11 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - Tempo, Präsenz, Assist, Kopfball und Schuss höchstens 8. Der Editor bietet nur noch 0–8 an und warnt bei höheren Werten.
 - Torhüter laut Absprache vom 11.12.: Felder 0–7, Eigenschaften 0–4, Distanz darf 0 sein. Der Editor warnt entsprechend (vorher: Felder 1–6 „üblich“, Distanz mindestens 1).
 - Betroffen heute: Simakala (Schuss 10), Karim Adeyemi (Tempo 9), Nicole Anyomi (Tempo 9). Sie stehen im Editor unter ToDo › Karten überarbeiten; die Kartenwerte selbst sind noch unverändert.
+
+## 18.12.2026: Mehr Schuss blocken in der Abwehr, Block ersetzt (Lukas)
+
+- Ziel-Häufigkeiten (Absprache 18.12.): Schuss blocken und Ballgewinn selten bis mittel; in den vorderen Zonen beide sehr selten. Gezählt wird, was auf den Karten steht (Einsatzaktionen mit Gewicht ⅓). Schuss blocken lag in den hinteren Zonen bei 3,5 je 100 Zonen, Ziel 4–8.
+- Block gibt es nicht mehr: alle 8 Block-Einträge (Jacobsen, Katić, Tah, Anton, Bisseck ×2, Hendrich, Minge) sind jetzt Schuss blocken, jeweils weiter als Einsatzaktion. Marktwerte unverändert (Formel: unter 0,1 Mio. Unterschied).
+- Schuss blocken als Standardaktion in ZD statt „--“ bei 9 Spielern mit eher niedrigem Marktwert für ihre Gruppe: Kleinhansl, Agu, Brown, Baku, Linder, Kett, Wamser, Becker, Präsident Pröll. Danach 5,6 je 100 hintere Zonen.
+- Marktwerte dieser 9: +1,5 Mio. (Formelgewicht Schuss blocken in ZD vor „/“). Kleinhansl stand am Mindestwert 0,5; sein Wert vorher lag darunter, die 2,0 sind eher zu hoch. Genauer erst mit neuem Tauschtest.
+- Test (1500 Spiele Bot gegen Bot, gleiche Seeds, alte → neue Karten): Tore pro Spiel 5,25 → 4,91, Schüsse 11,2 → 10,5.
