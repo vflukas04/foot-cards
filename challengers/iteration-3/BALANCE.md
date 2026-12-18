@@ -325,6 +325,12 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - Torhüter laut Absprache vom 11.12.: Felder 0–7, Eigenschaften 0–4, Distanz darf 0 sein. Der Editor warnt entsprechend (vorher: Felder 1–6 „üblich“, Distanz mindestens 1).
 - Betroffen heute: Simakala (Schuss 10), Karim Adeyemi (Tempo 9), Nicole Anyomi (Tempo 9). Sie stehen im Editor unter ToDo › Karten überarbeiten; die Kartenwerte selbst sind noch unverändert.
 
+## 18.12.2026: Grüne Aktionen stoppt nur Gelb (Lukas)
+
+- Grün schützt jetzt gegen jede Abwehraktion außer Gelb. Neu: Tackling stoppt kein grünes Dribbling, Schuss blocken (und Block auf alten Karten) keinen grünen Schuss und keinen grünen Befreiungsschlag. Passabfangen und Ballgewinn stoppten grüne Aktionen schon vorher nicht.
+- Damit ist die Absprache vom 11.12. „Schuss blocken stoppt den Befreiungsschlag, auch grün“ für grüne Befreiungsschläge aufgehoben. Nicht grüne stoppt es weiter.
+- Betroffen heute: 11 grüne Schüsse und 6 grüne Befreiungsschläge auf Karten; grünes Dribbling gibt es noch auf keiner Karte.
+- Test (1500 Spiele Bot gegen Bot, gleiche Seeds, alt → neu): Tore pro Spiel 5,25 → 5,30, Schüsse pro Spiel 11,2 → 11,3.
 ## 18.12.2026: Marktwert-Turnier 7 · 7 · 7 · 11 – runde Budgets (Lukas)
 
 - Budgets 25 / 45 / 65 Mio., Finale 80 Mio. (vorher 25 / 48 / 62 / 81).

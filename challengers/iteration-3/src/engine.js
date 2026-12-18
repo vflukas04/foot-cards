@@ -745,10 +745,10 @@
       return endTurn(st, false);
     }
     // Befreiungsschlag: aus der Abwehr gerade nach vorn, danach hat immer der Gegner den Ball (tief in seiner Hälfte).
-    // Grün ist er vor Passabfangen sicher; Schuss blocken stoppt ihn immer (seit 11.12.2026).
+    // Schuss blocken stoppt ihn (seit 11.12.2026). Grün ist er sicher: grüne Aktionen stoppt nur Gelb (seit 18.12.2026).
     if (act === 'Befreiungsschlag') {
       if (da === 'Passabfangen' && !a.green) return change(st, 'Befreiungsschlag abgefangen');
-      if (da === 'Schuss blocken') return change(st, 'Befreiungsschlag geblockt');
+      if (da === 'Schuss blocken' && !a.green) return change(st, 'Befreiungsschlag geblockt');
       st.ball = ({ LD: 'LO', ZD: 'ZO', RD: 'RO' })[z] || FORWARD[z] || z;
       st.stats[attS].passes++;
       log(st, `Befreiungsschlag nach ${ZONE_NAME[st.ball]}.`, 'ok');
@@ -782,13 +782,13 @@
       setOut(st, 'keep', '„--“ gegen „--“ – im nächsten Zug zählt die Präsenz der nächsten Karten');
       return endTurn(st, false);
     }
-    // 6. Verteidigung
+    // 6. Verteidigung. Grüne Aktionen stoppt nur Gelb (seit 18.12.2026; vorher stoppten Tackling und Schuss blocken auch grüne).
     if (da === 'Ballgewinn' && !a.green) return change(st, 'Ballgewinn');
     if (da === 'Passabfangen' && PASSES.includes(act) && !a.green) return change(st, 'Pass abgefangen');
     if (da === 'Passabfangen' && act === '--') return change(st, 'Ball abgefangen');
-    if (da === 'Tackling' && (act === 'Dribbling' || act === '--')) return change(st, 'Tackling');
-    if (da === 'Block' && (act === 'Schuss' || act === 'Kopfball')) return change(st, 'Geblockt');
-    if (da === 'Schuss blocken' && act === 'Schuss') return change(st, 'Schuss geblockt');
+    if (da === 'Tackling' && ((act === 'Dribbling' && !a.green) || act === '--')) return change(st, 'Tackling');
+    if (da === 'Block' && ((act === 'Schuss' && !a.green) || act === 'Kopfball')) return change(st, 'Geblockt');
+    if (da === 'Schuss blocken' && act === 'Schuss' && !a.green) return change(st, 'Schuss geblockt');
     if (da === 'Schuss blocken' && act === '--') return change(st, 'Ball erobert');
     // 7. Erfolg
     switch (act) {
@@ -1430,12 +1430,12 @@
     if (da === 'Gelb') return true;
     if (aa === 'Steilpass') return (da === 'Passabfangen' || da === 'Ballgewinn') && !green;
     if (aa === 'Sprint' || aa === 'Kerze' || aa === 'Slapstick') return false;
-    if (aa === 'Befreiungsschlag') return (da === 'Passabfangen' && !green) || da === 'Schuss blocken';
+    if (aa === 'Befreiungsschlag') return (da === 'Passabfangen' || da === 'Schuss blocken') && !green;
     if (da === 'Ballgewinn') return !green;
     if (da === 'Passabfangen') return (PASSES.includes(aa) && !green) || NOTHING(aa);
-    if (da === 'Tackling') return aa === 'Dribbling' || NOTHING(aa);
-    if (da === 'Block') return aa === 'Schuss' || aa === 'Kopfball';
-    if (da === 'Schuss blocken') return aa === 'Schuss' || NOTHING(aa);
+    if (da === 'Tackling') return (aa === 'Dribbling' && !green) || NOTHING(aa);
+    if (da === 'Block') return (aa === 'Schuss' && !green) || aa === 'Kopfball';
+    if (da === 'Schuss blocken') return (aa === 'Schuss' && !green) || NOTHING(aa);
     return false;
   };
   // Bot-Stufen: 'leicht' (trifft 40 % seiner Spielentscheidungen zufällig) und 'normal' (bisheriger Bot).
