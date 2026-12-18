@@ -4,25 +4,43 @@ Stand 18.12.2026, Entwurf zur Abstimmung (Lukas, Simon). Grundlage ist das Verfa
 
 ## Voraussetzungen
 Vor dem Rechnen muss der Regelstand fest sein, sonst stimmen die Werte nach der nächsten Änderung nicht mehr:
-- „Grüne Aktionen stoppt nur Gelb“ (PR #78) und mehr Schuss blocken / Block ersetzt (PR #79) entschieden.
+- „Grüne Aktionen stoppt nur Gelb“ (PR #78, gemergt 18.12.).
 - Aktionsregeln vom 11.12. (siehe unten), Höchstwert 8, Torhüter-Regeln vom 12.12.
 - Empfehlung: Rechnen ja, aber neue Marktwerte erst **nach dem ersten Echttest** einspielen. Bis dahin ändern sich keine Karten.
 
-## Schritte
-1. **Aktionsliste je Zonenklasse festschreiben** (Tabelle unten). Zonenklassen wie bisher: außen offensiv (OA), ZO, ZM, außen defensiv (DA), ZD; links und rechts gleich. Je Aktion vor und hinter dem „/“, Angriff und Abwehr getrennt, Grün als eigene Variante.
-2. **Ziel-Häufigkeiten** aus `ziel-haeufigkeiten.json` (Absprache 18.12.). Gezählt wird, was auf den Karten steht; Einsatzaktionen zählen ⅓.
-3. **Bauchgefühl-Startwerte** für alle Kombinationen ohne Daten (z. B. Steilpass aus OA, Sprint in ZO, Schuss blocken in DA vor dem „/“, „-- und erschöpft“ in der Abwehr). Claude schlägt vor, Lukas prüft. Bestehende gelernte Werte dienen als Startwerte für den Rest.
-4. **Testkarten neu bauen** (`testkarten.js`):
-   - Je Zone werden die Aktionen nach den Ziel-Häufigkeiten gezogen (Mitte der Range), nicht mehr zu 70 % von echten Karten kopiert. So rechnen die Bots in einem Kartenpool, wie er werden soll.
-   - Jede erlaubte Kombination kommt in mindestens 150 Testkarten vor (seltene werden gezielt beigemischt), damit sie einen eigenen Wert bekommt.
-   - Spielerwerte 0–8, Torhüter-Eigenschaften 0–4, Verteilungen aus den echten Karten.
-5. **Simulation und Lernen** wie bisher: 60.000 Spiele 5 gegen 5, Ridge-Regression zum Bauchgefühl hin.
-6. **Tauschtest** aller echten Karten gegen die Vergleichskarte, 800 Grundkader; Eichfaktor neu bestimmen.
-7. **Torhüter** neu: xG mit dem neuen Schussmix und den Regeln vom 12.12. (1 gegen 1 wird immer abgezogen). Ausstrahlung erstmals einrechnen.
-8. **Euro**: Mindestwert 0,5 Mio. bleibt; durchschnittliche VfL-Karte = 5 Mio. Danach **Marktwert-Bereiche je Stufe** ableiten (Fünftliga, VfL, Bundesliga, Nationalteams).
-9. **Nachholbedarf**: Karten außerhalb ihres Stufen-Bereichs oder mit Aktionen, die nicht mehr erlaubt sind, werden Editor-Todos. Häufigkeits-Check je Vereinsdeck als Warnung im Editor.
+## Grundidee (Absprache 18.12.)
+Sehr viele hypothetische Spieler werden nach den Ziel-Häufigkeiten gebaut. Dann spielen immer **gleich teure Mannschaften** gegeneinander. Gewinnt eine Mannschaft systematisch, weil sie mehr von einem Merkmal hat (z. B. mehr Schuss blocken), ist dieses Merkmal zu billig und wird teurer gemacht. Das wird wiederholt, bis gleich teure Mannschaften gleich stark sind. Das ist genau der Maßstab, an dem die Marktwerte gemessen werden (Ziel: etwa 8 % Genauigkeit).
 
-Laufzeit etwa 1,5 Stunden auf 2 Kernen.
+## Schritte
+1. **Aktionsliste je Zonenklasse festschreiben** (Tabelle unten). Merkmale wie bisher: Aktion × Zonenklasse × vor/hinter „/“, Grün als eigene Variante, Spielerwerte, Token, die Kombinationen Schuss × Schussoptionen und Tempo × Steilpass/Sprint.
+2. **Startwerte**: die gelernten Gewichte vom 25.11.; Kombinationen ohne Daten bekommen einen Bauchgefühl-Wert.
+3. **Bots prüfen** (vor dem Rechnen, sonst stimmen die Werte der Einsatzaktionen nicht): Kosten fürs Erschöpfen und für Token neu einstellen (`tools/bot-training`), gegen den bisherigen Bot testen. Zusätzlich mit dem Spielarchiv vergleichen (bisher 6 Partien, 335 Züge): Wie oft zahlen Lukas und Simon für Einsatzaktionen, wie oft der Bot? Für echtes Training reicht das Archiv noch nicht.
+4. **Pool bauen**: 20.000 hypothetische Spieler.
+   - Nach Positionstypen (IV, AV, 6, 8, 10, Flügel, ST), damit die Zonen einer Karte zusammenpassen. Zonen unabhängig voneinander auszulosen ergäbe Karten, die es so nie gibt.
+   - Häufigkeiten je Zone aus `ziel-haeufigkeiten.json`, Spielerwerte 0–8 passend zur Position, Torhüter aus den echten Verteilungen.
+   - Jede erlaubte Kombination kommt in mindestens 150 Spielern vor.
+   - 4.000 weitere Spieler bleiben als Prüfpool zurück und werden nur zum Testen genutzt.
+5. **Runde k (wiederholen)**:
+   - Marktwert jedes Spielers aus den aktuellen Gewichten.
+   - Mannschaften losen (7 gegen 7 wie im Turnier, Feldspieler plus Torhüter) und nur Paare mit gleichem Gesamtwert (±1 %) gegeneinander spielen lassen. Verschiedene Budgethöhen, damit billige und teure Mannschaften vorkommen.
+   - Etwa 100.000 Spiele je Runde, Seiten getauscht, gleiche Zufallszahlen für beide Seiten.
+   - Auswertung: Tordifferenz gegen den Unterschied der Merkmalssummen. Jedes Merkmal mit Wirkung ist falsch bepreist; Gewicht entsprechend anpassen (gedämpft, mit Unsicherheit).
+   - Abbruch, wenn kein Merkmal mehr deutlich wirkt und gleich teure Mannschaften im Prüfpool innerhalb von 8 % liegen. Erwartet: 6–10 Runden.
+6. **Nebenbedingungen**: Einsatzaktionen nie negativ (sie sind freiwillig). Negativ dürfen nur Standardaktionen sein, die schaden: Ballverlust, Fehlpass, „-- und erschöpft“. Keine Untergrenze für Marktwerte (vorerst offen).
+7. **Zusammensetzung prüfen**: Sind Mannschaften aus Stars und Lückenfüllern gleich stark wie ausgeglichene? Am 25.11. schnitten sie schlechter ab. Wenn ja, die Umrechnung in Euro nicht linear machen (Stars teurer).
+8. **Torhüter**: xG mit neuem Schussmix und den Regeln vom 12.12., Ausstrahlung neu. Im Mannschaftstest mitlaufen lassen (verschiedene Torhüter), damit Torhüter- und Feldspieler-Euro zusammenpassen.
+9. **Prüfung an echten Karten**: Tauschtest aller echten Karten gegen die Formel; gleich teure echte Mannschaften; Stichprobe 11 gegen 11.
+10. **Euro**: durchschnittliche VfL-Karte = 5 Mio. Danach Marktwert-Bereiche je Stufe und Nachholbedarf (Editor-Todos, Häufigkeits-Warnung je Vereinsdeck).
+
+## Rechenzeit
+Grob 100.000 Spiele je Runde, 6–10 Runden, dazu Tauschtest: auf den 2 Kernen hier 6–10 Stunden. Vorschlag: als GitHub-Action im Repo laufen lassen (für öffentliche Repos kostenlos, bis 6 Stunden je Lauf, mehrere Läufe parallel). Ergebnisse landen als Datei im Repo, Simon kann es selbst wieder anstoßen.
+
+## Was zu bedenken ist
+- **Die Werte gelten für den Bot.** Wo er schlecht entscheidet, ist ein Merkmal falsch bewertet. Deshalb Schritt 3 zuerst.
+- **Die Werte hängen vom Pool ab.** Passabfangen ist mehr wert, wenn viele Pässe gespielt werden. Deshalb wird der Pool nach den Ziel-Häufigkeiten gebaut, nicht nach den heutigen Karten.
+- **Zusammenspiel** (Flankengeber + Kopfballspieler, Vorlage + Schütze) steckt nur im Durchschnitt drin. Wenn es deutlich wirkt, ein Mannschaftsmerkmal ergänzen.
+- **Streuung**: Ein Spiel streut um etwa 2,3 Tore. Für 0,05 Tore Unterschied braucht es rund 10.000 Spiele je Vergleich; daher die großen Zahlen.
+- **Regelstand einfrieren**: Jede Regeländerung während der Rechnung macht sie ungültig. Der Lauf merkt sich den Stand (Build).
 
 ## Aktionsliste je Zonenklasse (Lesart der Beschlüsse vom 11.12., bitte prüfen)
 | Aktion | OA | ZO | ZM | DA | ZD | Bemerkung |
@@ -45,7 +63,12 @@ Laufzeit etwa 1,5 Stunden auf 2 Kernen.
 | Abwehr: Ballgewinn | sehr selten | sehr selten | ja | ja | ja | vorn zu stark |
 | Abwehr: Schuss blocken | selten | selten | ja | ja | ja | überall erlaubt, vorn wenig Nutzen |
 
-## Offene Entscheidungen
-- Positionen feiner unterscheiden (Mittelstürmer, hängende Spitze, ZDM, ZM, ZOM)? Nur nötig, wenn die Ranges je Position gelten sollen.
-- Bots vorher nachtrainieren? Bekannte Schwäche: Einsatzaktionen kommen teils negativ heraus, obwohl sie freiwillig sind (Bot nutzt sie zu oft). Alternative: Einsatzaktionen in der Formel auf mindestens 0 begrenzen.
+## Entschieden (18.12.)
+- Positionen bleiben wie bisher.
+- Einsatzaktionen nie negativ.
+- Keine Untergrenze für Marktwerte, vorerst offen.
+
+## Offen
 - Gewicht der Einsatzaktionen bei den Häufigkeiten: ⅓ (Annahme).
+- Rechnen per GitHub-Action?
+- Hauptgröße 7 gegen 7 (Turnier) mit Stichprobe 11 gegen 11?
