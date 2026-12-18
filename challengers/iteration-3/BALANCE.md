@@ -296,3 +296,31 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - **Variante 7 · 7 · 7 · 11:** drei Vorrunden 7 gegen 7 mit 25 / 48 / 62 Mio., Finale 81 Mio. Herleitung in `TURNIER-MW.md`. Die Standardvariante 5 · 7 · 9 · 11 bleibt unverändert und ist voreingestellt.
 - **Trainer als Schalter:** Trainer-Draft vor der ersten Runde, fünf Trainer mit Start-Token und Fähigkeit (Tabelle in `TURNIER-MW.md`). Nur im Marktwert-Turnier; in allen anderen Modi ändert sich nichts.
 - **Kartendesign:** Schalter „Karten: alt/neu“ (Übersicht und oben im Spiel) zeigt Feldspieler im neuen Design (Runde 9). Torhüter bleiben im alten Design. Fotos lädt man lokal; sie bleiben im Browser (IndexedDB) und kommen nicht ins Repository.
+
+## 11.12.2026: Neue Trikots (Wunsch Lukas)
+
+- **Lokomotive Leibniz** spielt jetzt **schwarz-weiß gestreift** (vorher ziegelrot wie Ascheplatz). Wappen im neuen Kartendesign passend schwarz.
+- Neue Trikotfarbe **rot-weiß gestreift** für SpVgg Rot-Weiß Roth (noch nicht im Spiel, nur im Editor als Vorschlag).
+- Im Editor sind beide Farben auswählbar. Nur Darstellung, keine Regeländerung.
+
+## 11.12.2026: Regeln aus der Absprache Lukas/Simon (eingebaut 12.12.)
+
+- **Kopfballduell nach Flanke:** Angreifer Kopfball + Assist des Flankengebers gegen Verteidiger Kopfball + Strafraumbeherrschung des eigenen Torhüters (Trainer Koschinat weiter +1). Gleichstand: Die Abwehr klärt (keine Präsenz mehr als zweiter Vergleich). Der Kopfball aufs Tor zählt danach nur den Kopfballwert: kein Assist, kein Abzug.
+- **Distanzschuss** (jeder Schuss nicht aus ZO): kein Assist. Die Mitte ist immer gehalten, Schütze und Torhüter wählen nur links oder rechts. Neuer Schritt vor dem Verteilen: Der Torhüter zieht seine Distanzpunkte offen von seinen Feldern links und rechts ab (nicht unter 0). Danach verteilt der Schütze seinen Schusswert. Die Torhüterwerte bleiben, wie sie sind.
+- **Schuss blocken** stoppt jetzt auch den Befreiungsschlag (auch grün) und ist überall erlaubt. **Block** wird im Editor nicht mehr angeboten; auf alten Karten wirkt er noch wie bisher.
+- **Steilpass** geht jetzt auch von links oder rechts vorne in die Mitte vorne.
+- **Slapstick** bleibt im Spiel, wird im Editor aber nicht mehr angeboten. Die betroffenen Karten stehen im Editor unter ToDo.
+- **Editor:** Warnungen für Flanke aus LD/RD, Rückpass in ZD, Diagonalball außerhalb der Abwehr, Vorlage aus der Abwehr, Steilpass aus ZO, Befreiungsschlag jetzt auch im Mittelfeld erlaubt. „-- und erschöpft“ und „-- und Regeneriert“ mit und ohne Ball. Neuer Reiter **Regelfragen**; ToDo-Einträge öffnen per Klick die Karte, den Vorschlag oder eine neue Karte.
+- **Nicht geändert:** Höchstwert für Spielerwerte (Vorschlag 8) ist noch offen.
+- Test (400 Spiele Bot gegen Bot, gleiche Karten, alt → neu): Tore pro Spiel 5,1 → 5,0; Abschlüsse pro Spiel: Schuss aus ZO 9,2 → 7,2 (vorher inkl. Fernschüsse), Distanzschuss 1,7, Kopfball 1,3 → 2,1. 50 Marktwert-Turniere ohne Fehler.
+
+## 12.12.2026: Nachtrag zu den Regeln vom 11.12. (Lukas)
+
+- **Kopfballduell bei Gleichstand wie bisher:** Gleichstand nach Kopfball + Assist gegen Kopfball + Strafraumbeherrschung → Präsenz entscheidet, ist auch die gleich, klärt die Abwehr (wird noch mit Simon geklärt).
+- **Schuss aus ZO und Direktschuss:** Der Torhüter zieht seinen Wert 1 gegen 1 jetzt ebenfalls vorher offen von seinen drei Feldern ab (nicht unter 0), statt ihn von den Schusspunkten abzuziehen. Danach verteilt der Schütze Schusswert + Assist.
+- Test (400 Spiele Bot gegen Bot): Tore pro Spiel 5,0 → 5,4. Grund: Abzüge auf Felder, die schon niedrig sind, verpuffen teilweise (Feld nicht unter 0), der Abzug von den Schusspunkten wirkte immer voll.
+## 12.12.2026: Höchstwert 8 für Spielerwerte (Absprache Lukas/Simon)
+
+- Tempo, Präsenz, Assist, Kopfball und Schuss höchstens 8. Der Editor bietet nur noch 0–8 an und warnt bei höheren Werten.
+- Torhüter laut Absprache vom 11.12.: Felder 0–7, Eigenschaften 0–4, Distanz darf 0 sein. Der Editor warnt entsprechend (vorher: Felder 1–6 „üblich“, Distanz mindestens 1).
+- Betroffen heute: Simakala (Schuss 10), Karim Adeyemi (Tempo 9), Nicole Anyomi (Tempo 9). Sie stehen im Editor unter ToDo › Karten überarbeiten; die Kartenwerte selbst sind noch unverändert.
