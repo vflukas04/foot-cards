@@ -2,18 +2,19 @@
 
 Stand 19.11.2026. Eigener Modus in Iteration 3, neben dem Turnier mit Draft. In der Übersicht: „Marktwert-Turnier“, an einem Gerät oder online mit Spielcode.
 
-## Ablauf
-- **Drei Vorrunden**, jede mit einem neuen Kader. Der Kader einer Runde wird nicht mitgenommen.
+## Ablauf (seit 09.12.2026 nur noch 7 · 7 · 7 · 11)
+- **Drei Vorrunden 7 gegen 7**, jede mit einem neuen Kader (6 Feldspieler + Torhüter). Der Kader einer Runde wird nicht mitgenommen.
 
-  | Runde | Spiel | Kader | offen zu Beginn | Budget | Siegerbonus |
-  |---|---|---|---|---|---|
-  | 1 | 5 gegen 5 | 4 Feldspieler + Torhüter | 3 Fünftligisten | 18 Mio. | 1,5 Mio. für Runde 2 |
-  | 2 | 7 gegen 7 | 6 Feldspieler + Torhüter | 3 aus dem Vereinsstapel | 48 Mio. | 2,3 Mio. für Runde 3 |
-  | 3 | 9 gegen 9 | 8 Feldspieler + Torhüter | 3 Nationalspieler | 80 Mio. | 2,0 Mio. fürs Finale |
+  | Runde | Spiel | offen zu Beginn | Budget | Siegerbonus |
+  |---|---|---|---|---|
+  | 1 | 7 gegen 7 | 3 Fünftligisten | 25 Mio. | 1,5 Mio. für Runde 2 |
+  | 2 | 7 gegen 7 | 3 aus dem Vereinsstapel | 48 Mio. | 1,9 Mio. für Runde 3 |
+  | 3 | 7 gegen 7 | 3 Nationalspieler | 62 Mio. | 2,0 Mio. fürs Finale |
 
-- **Finale** 11 gegen 11. Jeder wählt aus seinen drei Kadern 10 Feldspieler, mindestens einen aus jeder Runde, und einen seiner drei Torhüter. Jede Karte kostet wieder ihren Marktwert, Budget 85 Mio. (plus Siegerbonus).
+- **Finale** 11 gegen 11. Jeder wählt aus seinen drei Kadern 10 Feldspieler, mindestens einen aus jeder Runde, und einen seiner drei Torhüter. Jede Karte kostet wieder ihren Marktwert, Budget 81 Mio. (plus Siegerbonus).
 - **Turniersieger** ist der Sieger des Finales. Bei Remis zählen die Siege in den Vorrunden, dann deren Tordifferenz.
 - Keine Auswechselspieler (erste Version).
+- Die frühere Variante 5 · 7 · 9 · 11 (18 / 48 / 80 Mio., Finale 85 Mio.) ist gestrichen. Die Engine kennt sie nur noch, damit alte gespeicherte Turniere weiterlaufen.
 
 ## Markt
 - **Drei Stapel:** Fünftligisten (Flutlicht, Ascheplatz), Vereinsstapel (VfL, Schalke), Nationalmannschaften (Männer und Frauen). In jeder Runde darf jeder Stapel genannt werden.
@@ -29,8 +30,8 @@ Stand 19.11.2026. Eigener Modus in Iteration 3, neben dem Turnier mit Draft. In 
 - Torhüter werden nicht verkauft.
 - Reicht auch kein Verkauf (sehr selten), kauft man die billigste passende Karte trotzdem. Das Minus wird vom nächsten Budget abgezogen.
 
-## Variante 7 · 7 · 7 · 11 (seit 08.12.2026)
-Auswahl in der Übersicht unter „Vorrunden“. Drei Vorrunden 7 gegen 7 (6 Feldspieler + Torhüter) mit wachsendem Budget, Finale wie gehabt 11 gegen 11. Alles andere (Markt, Stapel, offene Karten je Runde, Zwangsverkauf, Torhüter) bleibt gleich.
+## Herleitung 7 · 7 · 7 · 11 (08.12.2026)
+Drei Vorrunden 7 gegen 7 (6 Feldspieler + Torhüter) mit wachsendem Budget, Finale wie gehabt 11 gegen 11. Alles andere (Markt, Stapel, offene Karten je Runde, Zwangsverkauf, Torhüter) bleibt gleich.
 
 | Runde | Spiel | offen zu Beginn | Budget | Siegerbonus |
 |---|---|---|---|---|
