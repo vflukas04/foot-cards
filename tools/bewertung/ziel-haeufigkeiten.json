@@ -1,0 +1,25 @@
+{
+  "stand": "18.12.2026, Absprache Lukas",
+  "einheit": "gewichtete Einträge je 100 Zonen des Bereichs; Standardaktion zählt 1, Einsatzaktion 1/3",
+  "gewichtEinsatz": 0.3333,
+  "bereiche": { "vorn": ["LO", "ZO", "RO"], "Mitte": ["ZM"], "hinten": ["LD", "ZD", "RD"] },
+  "angriff": {
+    "Querpass":     { "kategorie": "häufig", "alle": [25, 35] },
+    "Dribbling":    { "kategorie": "häufig", "alle": [15, 25] },
+    "Steilpass":    { "kategorie": "mittel", "Mitte": [15, 25], "hinten": [2, 5] },
+    "Flanke":       { "kategorie": "mittel", "vorn": [10, 16] },
+    "Schuss":       { "kategorie": "mittel", "vorn": [10, 16] },
+    "Vorlage":      { "kategorie": "mittel", "vorn": [7, 12] },
+    "Ball sichern": { "kategorie": "selten bis mittel", "alle": [3, 6] },
+    "Sprint":       { "kategorie": "selten", "alle": [2, 4] },
+    "Kerze":        { "kategorie": "selten", "alle": [1, 3] }
+  },
+  "abwehr": {
+    "Tackling":       { "kategorie": "häufig", "alle": [18, 28] },
+    "Passabfangen":   { "kategorie": "häufig", "alle": [12, 20] },
+    "Ballgewinn":     { "kategorie": "selten bis mittel", "Mitte": [3, 6], "hinten": [3, 6], "vorn": [0, 0.5] },
+    "Schuss blocken": { "kategorie": "selten bis mittel", "hinten": [4, 8], "vorn": [0, 1] },
+    "Gelb":           { "kategorie": "selten", "alle": [1, 2.5] }
+  },
+  "hinweis": "Leitplanke je Vereinsdeck, keine Regel für jede Karte. „--“ hat keine Vorgabe und ist der Puffer."
+}
