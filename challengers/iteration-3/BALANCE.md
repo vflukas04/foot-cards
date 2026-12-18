@@ -319,11 +319,19 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - **Kopfballduell bei Gleichstand wie bisher:** Gleichstand nach Kopfball + Assist gegen Kopfball + Strafraumbeherrschung → Präsenz entscheidet, ist auch die gleich, klärt die Abwehr (wird noch mit Simon geklärt).
 - **Schuss aus ZO und Direktschuss:** Der Torhüter zieht seinen Wert 1 gegen 1 jetzt ebenfalls vorher offen von seinen drei Feldern ab (nicht unter 0), statt ihn von den Schusspunkten abzuziehen. Danach verteilt der Schütze Schusswert + Assist.
 - Test (400 Spiele Bot gegen Bot): Tore pro Spiel 5,0 → 5,4. Grund: Abzüge auf Felder, die schon niedrig sind, verpuffen teilweise (Feld nicht unter 0), der Abzug von den Schusspunkten wirkte immer voll.
+
 ## 12.12.2026: Höchstwert 8 für Spielerwerte (Absprache Lukas/Simon)
 
 - Tempo, Präsenz, Assist, Kopfball und Schuss höchstens 8. Der Editor bietet nur noch 0–8 an und warnt bei höheren Werten.
 - Torhüter laut Absprache vom 11.12.: Felder 0–7, Eigenschaften 0–4, Distanz darf 0 sein. Der Editor warnt entsprechend (vorher: Felder 1–6 „üblich“, Distanz mindestens 1).
 - Betroffen heute: Simakala (Schuss 10), Karim Adeyemi (Tempo 9), Nicole Anyomi (Tempo 9). Sie stehen im Editor unter ToDo › Karten überarbeiten; die Kartenwerte selbst sind noch unverändert.
+
+## 18.12.2026: Grüne Aktionen stoppt nur Gelb (Lukas)
+
+- Grün schützt jetzt gegen jede Abwehraktion außer Gelb. Neu: Tackling stoppt kein grünes Dribbling, Schuss blocken (und Block auf alten Karten) keinen grünen Schuss und keinen grünen Befreiungsschlag. Passabfangen und Ballgewinn stoppten grüne Aktionen schon vorher nicht.
+- Damit ist die Absprache vom 11.12. „Schuss blocken stoppt den Befreiungsschlag, auch grün“ für grüne Befreiungsschläge aufgehoben. Nicht grüne stoppt es weiter.
+- Betroffen heute: 11 grüne Schüsse und 6 grüne Befreiungsschläge auf Karten; grünes Dribbling gibt es noch auf keiner Karte.
+- Test (1500 Spiele Bot gegen Bot, gleiche Seeds, alt → neu): Tore pro Spiel 5,25 → 5,30, Schüsse pro Spiel 11,2 → 11,3.
 
 ## 18.12.2026: Mehr Schuss blocken in der Abwehr, Block ersetzt (Lukas)
 
