@@ -1173,10 +1173,11 @@
   const MWT_VARIANTS = {
     std: { name: '5 · 7 · 9 · 11', rounds: MWT_ROUNDS, final: MWT_FINAL },
     v777: { name: '7 · 7 · 7 · 11', rounds: [
+      // seit 18.12.2026 (Lukas): 25 / 45 / 65 Mio., Finale 80 Mio., Siegerbonus 1,5 / 2,0 / 2,5 Mio.
       { group: 't5', field: 6, budget: 250, bonus: 15 },
-      { group: 'ver', field: 6, budget: 480, bonus: 19 },
-      { group: 'nat', field: 6, budget: 620, bonus: 20 },
-    ], final: { field: 10, budget: 810 } },
+      { group: 'ver', field: 6, budget: 450, bonus: 20 },
+      { group: 'nat', field: 6, budget: 650, bonus: 25 },
+    ], final: { field: 10, budget: 800 } },
   };
   const mwtCfg = st => MWT_VARIANTS[(st && st.mwt && st.mwt.v) || 'std'] || MWT_VARIANTS.std;
   const MWT_OPEN = 3, MWT_REVEAL = 3;

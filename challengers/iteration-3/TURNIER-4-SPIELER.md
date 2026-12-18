@@ -16,7 +16,7 @@ Stand 09.12.2026, Wunsch Lukas. Zunächst für ein Offline-Spiel am Tisch gedach
 - Jeder bestreitet damit vier Spiele, wie im Turnier zu zweit.
 
 ## Marktwert-Turnier zu viert (7 · 7 · 7 · 11)
-- **Budgets, Siegerbonus, Finalbudget:** wie zu zweit (25 / 48 / 62 Mio., Finale 81 Mio.). Der Bonus gilt für jeden Sieger einer Vorrundenpartie.
+- **Budgets und Finalbudget:** wie zu zweit (25 / 45 / 65 Mio., Finale 80 Mio.). **Kein Siegerbonus** (den gibt es nur zu zweit, Absprache 18.12.).
 - **Markt:** ein gemeinsamer Markt für alle vier.
   - Wer dran ist, nennt einen Stapel. Davon werden **4** Karten aufgedeckt (statt 3), mit den 3 offenen liegen 7 aus.
   - Dann kauft **jeder** genau eine Karte: zuerst wer dran ist, danach im Uhrzeigersinn. So sind alle Kader gleichzeitig voll (7 Züge pro Runde).
