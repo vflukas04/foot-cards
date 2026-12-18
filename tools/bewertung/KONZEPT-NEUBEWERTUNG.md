@@ -72,3 +72,8 @@ Grob 100.000 Spiele je Runde, 6–10 Runden, dazu Tauschtest: auf den 2 Kernen h
 - Gewicht der Einsatzaktionen bei den Häufigkeiten: ⅓ (Annahme).
 - Rechnen per GitHub-Action?
 - Hauptgröße 7 gegen 7 (Turnier) mit Stichprobe 11 gegen 11?
+
+## Stand 19.12. (erste Schritte)
+- **Bots (Schritt 3):** Kosten fürs Erschöpfen und für Token getestet (je 1500 Kaderpaare 7 gegen 7, Seiten getauscht). Die heutigen Werte (1,5 / 1) sind am besten; mehr wie weniger Zahlen ist schlechter (−0,03 bis −0,17 Tore pro Spiel). Kein Nachtrainieren nötig. Spielarchiv (6 Partien): Im Angriff wählt ihr die Einsatzaktion in 36 % der Fälle mit zwei Optionen, der Bot in 16 %; in der Abwehr 22 % gegen 27 %. Kleine Stichprobe (±9 Prozentpunkte).
+- **Pool (Schritt 4):** `v2/pool.js` baut 20.000 + 4.000 Spieler nach Positionstypen; alle Ziel-Häufigkeiten getroffen (Ballgewinn vorn 0,8 statt höchstens 0,5, weil seltene Kombinationen aufgefüllt werden). Jede erlaubte Kombination mindestens 150-mal (`v2/erlaubt.js`).
+- **Kalibrierung (Schritt 5):** `v2/kalib.js` läuft. Probe mit 2 Runden à 8.000 Paaren: Merkmale mit deutlicher Fehlbewertung 49 → 34 von 184, restliche Fehlbewertung je Mannschaft 0,19 → 0,15 Tore. Für belastbare Werte braucht es deutlich mehr Paare je Runde (Ziel 50.000).
