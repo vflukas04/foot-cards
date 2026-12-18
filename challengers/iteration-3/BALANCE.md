@@ -324,3 +324,8 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - Tempo, Präsenz, Assist, Kopfball und Schuss höchstens 8. Der Editor bietet nur noch 0–8 an und warnt bei höheren Werten.
 - Torhüter laut Absprache vom 11.12.: Felder 0–7, Eigenschaften 0–4, Distanz darf 0 sein. Der Editor warnt entsprechend (vorher: Felder 1–6 „üblich“, Distanz mindestens 1).
 - Betroffen heute: Simakala (Schuss 10), Karim Adeyemi (Tempo 9), Nicole Anyomi (Tempo 9). Sie stehen im Editor unter ToDo › Karten überarbeiten; die Kartenwerte selbst sind noch unverändert.
+
+## 18.12.2026: Marktwert-Turnier 7 · 7 · 7 · 11 – runde Budgets (Lukas)
+
+- Budgets 25 / 45 / 65 Mio., Finale 80 Mio. (vorher 25 / 48 / 62 / 81).
+- Siegerbonus 1,5 / 2,0 / 2,5 Mio. (vorher 1,5 / 1,9 / 2,0), nur im Turnier zu zweit; zu viert gibt es keinen Siegerbonus.

@@ -8,10 +8,10 @@ Stand 19.11.2026. Eigener Modus in Iteration 3, neben dem Turnier mit Draft. In 
   | Runde | Spiel | offen zu Beginn | Budget | Siegerbonus |
   |---|---|---|---|---|
   | 1 | 7 gegen 7 | 3 Fünftligisten | 25 Mio. | 1,5 Mio. für Runde 2 |
-  | 2 | 7 gegen 7 | 3 aus dem Vereinsstapel | 48 Mio. | 1,9 Mio. für Runde 3 |
-  | 3 | 7 gegen 7 | 3 Nationalspieler | 62 Mio. | 2,0 Mio. fürs Finale |
+  | 2 | 7 gegen 7 | 3 aus dem Vereinsstapel | 45 Mio. | 2,0 Mio. für Runde 3 |
+  | 3 | 7 gegen 7 | 3 Nationalspieler | 65 Mio. | 2,5 Mio. fürs Finale |
 
-- **Finale** 11 gegen 11. Jeder wählt aus seinen drei Kadern 10 Feldspieler, mindestens einen aus jeder Runde, und einen seiner drei Torhüter. Jede Karte kostet wieder ihren Marktwert, Budget 81 Mio. (plus Siegerbonus).
+- **Finale** 11 gegen 11. Jeder wählt aus seinen drei Kadern 10 Feldspieler, mindestens einen aus jeder Runde, und einen seiner drei Torhüter. Jede Karte kostet wieder ihren Marktwert, Budget 80 Mio. (plus Siegerbonus).
 - **Turniersieger** ist der Sieger des Finales. Bei Remis zählen die Siege in den Vorrunden, dann deren Tordifferenz.
 - Keine Auswechselspieler (erste Version).
 - Die frühere Variante 5 · 7 · 9 · 11 (18 / 48 / 80 Mio., Finale 85 Mio.) ist gestrichen. Die Engine kennt sie nur noch, damit alte gespeicherte Turniere weiterlaufen.
@@ -36,12 +36,12 @@ Drei Vorrunden 7 gegen 7 (6 Feldspieler + Torhüter) mit wachsendem Budget, Fina
 | Runde | Spiel | offen zu Beginn | Budget | Siegerbonus |
 |---|---|---|---|---|
 | 1 | 7 gegen 7 | 3 Fünftligisten | 25 Mio. | 1,5 Mio. für Runde 2 |
-| 2 | 7 gegen 7 | 3 aus dem Vereinsstapel | 48 Mio. | 1,9 Mio. für Runde 3 |
-| 3 | 7 gegen 7 | 3 Nationalspieler | 62 Mio. | 2,0 Mio. fürs Finale |
-| Finale | 11 gegen 11 | aus allen drei Kadern | 81 Mio. | |
+| 2 | 7 gegen 7 | 3 aus dem Vereinsstapel | 45 Mio. | 2,0 Mio. für Runde 3 |
+| 3 | 7 gegen 7 | 3 Nationalspieler | 65 Mio. | 2,5 Mio. fürs Finale |
+| Finale | 11 gegen 11 | aus allen drei Kadern | 80 Mio. | |
 
 Herleitung (Startwerte, nach den ersten Partien anpassen):
-- **Vorrunden:** gleiches Geld pro Kaderplatz wie in der Standardvariante (3,6 / 6,9 / 8,9 Mio. je Karte, also 25 / 48 / 62 Mio. für 7 Karten). Damit kann man in jeder Runde ungefähr so stark einkaufen wie bisher in derselben Runde.
+- **Vorrunden:** gleiches Geld pro Kaderplatz wie in der Standardvariante (3,6 / 6,9 / 8,9 Mio. je Karte, also 25 / 48 / 62 Mio. für 7 Karten). Damit kann man in jeder Runde ungefähr so stark einkaufen wie bisher in derselben Runde. Seit 18.12.2026 auf 25 / 45 / 65 Mio. (Finale 80 Mio.) und Siegerbonus 1,5 / 2,0 / 2,5 Mio. gesetzt (Lukas).
 - **Finale:** Im Finale stehen wieder 18 Feldspieler zur Wahl, aber mehr billige aus Runde 1 und weniger teure aus Runde 3 als bisher. Das Finalbudget ist so gesetzt, dass es zwischen der billigsten und der teuersten erlaubten Final-Elf an derselben Stelle liegt wie in der Standardvariante (etwa 76 % des Wegs). Bot-Test (120 Turniere): billigste Elf 46 Mio., teuerste 93 Mio., Budget samt Bonus 82 Mio.
 - **Siegerbonus:** etwa 3 % des nächsten Budgets, fürs Finale wie bisher 2 Mio.
 - Bot gegen Bot (je 40–120 Turniere): keine Fehler; Zwangsverkäufe 0,45 pro Turnier (Standard 0,3–0,4), Restgeld wie bisher 1–2 Mio. pro Runde.
