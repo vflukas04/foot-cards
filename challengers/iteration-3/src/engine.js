@@ -1,4 +1,4 @@
-// Foot Cards – Regel-Engine Version 3 (wie Version 2; neu: Kader 10 + 3, Halbzeit mit bis zu 3 Wechseln und frischem Deck; Passabfangen schlägt „--“, aber keine grünen Pässe; Schuss blocken schlägt „--“; Gewinner des Präsenz-Duells spielt den Zug)
+// Foot Cards – Regel-Engine Version 3 (Regeln vom 11.12.2026: Kopfballduell mit Assist des Flankengebers gegen Strafraumbeherrschung; Distanzschuss: Torwart zieht vorher seine Distanzpunkte ab, Mitte gehalten; Schuss blocken stoppt auch Befreiungsschlag; Steilpass aus LO/RO nach ZO. wie Version 2; neu: Kader 10 + 3, Halbzeit mit bis zu 3 Wechseln und frischem Deck; Passabfangen schlägt „--“, aber keine grünen Pässe; Schuss blocken schlägt „--“; Gewinner des Präsenz-Duells spielt den Zug)
 (function (root) {
   'use strict';
 
@@ -17,15 +17,19 @@
     LD: ['ZD', 'ZM'], ZD: ['LD', 'RD'], RD: ['ZD', 'ZM'],
   };
   const FORWARD = { LD: 'LO', ZD: 'ZM', ZM: 'ZO', RD: 'RO' };
+  // Steilpass: wie FORWARD, zusätzlich von den Flügeln vorne in die Mitte vorne (seit 11.12.2026)
+  const STEIL = { ...FORWARD, LO: 'ZO', RO: 'ZO' };
   const BACKWARD = { LO: 'LD', ZO: 'ZM', ZM: 'ZD', RO: 'RD' };
   // Diagonalball: auf den gegenüberliegenden Flügel nach vorn
   const DIAG = { LD: ['RO'], RD: ['LO'], ZD: ['LO', 'RO'], ZM: ['LO', 'RO'], LO: ['RO'], RO: ['LO'], ZO: ['LO', 'RO'] };
+  // Seitenwechsel (seit 04.12.): nur auf den Außenbahnen, auf gleicher Höhe auf die andere Seite
+  const SEITE = { LO: 'RO', RO: 'LO', LD: 'RD', RD: 'LD' };
   const ZONE_NAME = {
     LO: 'links offensiv', ZO: 'zentral offensiv', RO: 'rechts offensiv', ZM: 'Mittelfeld',
     LD: 'links defensiv', ZD: 'zentral defensiv', RD: 'rechts defensiv',
   };
   const CORNERS = ['links', 'Mitte', 'rechts'];
-  const PASSES = ['Querpass', 'Rückpass', 'Steilpass', 'Flanke', 'Vorlage', 'Diagonalball'];
+  const PASSES = ['Querpass', 'Rückpass', 'Steilpass', 'Flanke', 'Vorlage', 'Diagonalball', 'Seitenwechsel'];
   const NOTHING = a => a === '--' || a === '-- und erschöpft' || a === '-- und Regeneriert';
 
   let DATA = null;
@@ -36,8 +40,10 @@
     d.players.forEach(p => (byId[p.id] = p));
     d.gks.forEach(p => (byId[p.id] = p));
     // Vereine aus den Kartendaten (neue Mannschaften aus dem Editor erscheinen so automatisch)
-    if (Array.isArray(d.clubs)) d.clubs.forEach(c => { CLUB_NAMES[c.k] = c.name; });
+    if (Array.isArray(d.clubs)) d.clubs.forEach(c => { CLUB_NAMES[c.k] = c.name; if (c.tier) CLUB_TIER[c.k] = c.tier; });
   }
+  // Stufe je Verein (aus den Kartendaten, neue Vereine aus dem Editor kommen so automatisch in den richtigen Turnier-Stapel)
+  const CLUB_TIER = { vfl: 'vfl', s04: 'bl', dfb: 'nat', dfbf: 'nat', flu: 't5', asche: 't5' };
   const card = id => byId[id];
   const power = id => { const c = byId[id]; return c.tempo + c.praesenz + c.assist + c.kopf + c.schuss; };
   const other = s => (s === 'A' ? 'B' : 'A');
@@ -191,7 +197,7 @@
       st.through = null;
       c.att.action = 'Steilpass-Lauf'; if (c.def) c.def.action = 'Hinterherlaufen';
       if (!id) { st.ball = to; return change(st, 'Steilpass abgelaufen'); }
-      const r = duel(id, did, 'tempo', 'praesenz');
+      const r = duel(id, did, 'tempo', 'praesenz', duelBonus(st, att, 'tempo'));
       c.duel = r; st.stats[r.win === 'def' ? defS : att].duels++;
       log(st, `Tempo-Duell nach Steilpass: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') { ratePt(st, id, .5); ratePt(st, did, -.5); } else if (r.win === 'def') { ratePt(st, did, .5); ratePt(st, id, -.5); }
@@ -210,7 +216,7 @@
       st.kerze = false; c.kerze = true;
       c.att.action = 'Kopfball nach Kerze'; if (c.def) c.def.action = 'Kopfball nach Kerze';
       if (!id || !did) { setOut(st, 'keep', 'Der Ball kommt herunter – niemand geht hin'); return endTurn(st, false); }
-      const r = duel(id, did, 'kopf', 'praesenz');
+      const r = duel(id, did, 'kopf', 'praesenz', duelBonus(st, att, 'kopf'));
       c.duel = r; st.stats[r.win === 'def' ? defS : att].duels++;
       log(st, `Kopfballduell nach der Kerze: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') { ratePt(st, id, .5); ratePt(st, did, -.5); } else if (r.win === 'def') { ratePt(st, did, .5); ratePt(st, id, -.5); }
@@ -224,7 +230,7 @@
       const defS = other(att);
       const did = st.cur.def.id;
       if (!id || !did) { st.cur.presence = false; return; }
-      const r = duel(id, did, 'praesenz', 'tempo', auraBonus(st, att));
+      const r = duel(id, did, 'praesenz', 'tempo', duelBonus(st, att, 'praesenz', auraBonus(st, att)));
       st.cur.duel = r; st.stats[r.win === 'def' ? defS : att].duels++;
       log(st, `Präsenz-Duell: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') { ratePt(st, id, .5); ratePt(st, did, -.5); } else if (r.win === 'def') { ratePt(st, did, .5); ratePt(st, id, -.5); }
@@ -265,8 +271,9 @@
       case 'tsteal': return st.tour.steal.by;
       case 'mmarket': return st.mwt.step === 'sell' ? other(st.mwt.buyer) : st.mwt.step === 'name' ? st.mwt.active : st.mwt.buyer;
       case 'mfinal': return !st.mwt.ready.A ? 'A' : !st.mwt.ready.B ? 'B' : null;
+      case 'mcoach': return st.mwt.coachTurn;
       case 'setup': case 'half': return !st.ready.A ? 'A' : !st.ready.B ? 'B' : null;
-      case 'def': case 'def_pick2': case 'gk': return other(st.poss);
+      case 'def': case 'def_pick2': case 'gk': case 'gkdist': return other(st.poss);
       case 'att': case 'move': case 'dist': case 'shot': return st.poss;
       default: return null;
     }
@@ -286,6 +293,22 @@
     for (let a = 0; a <= n; a++) for (let b = 0; b <= n - a; b++) out.push([a, b, n - a - b]);
     return out;
   }
+  // Distanzschuss: Die Mitte ist immer gehalten, es zählen nur links und rechts
+  function distributionsLR(n) { const out = []; for (let a = 0; a <= n; a++) out.push([a, 0, n - a]); return out; }
+  const corners = sh => sh && sh.fern ? [0, 2] : [0, 1, 2];
+  // Torwart zieht vor dem Schützen Punkte von seinen Feldern ab (nicht unter 0), seit 12.12. bei jedem Schuss:
+  // Distanzschuss: Distanz, nur links/rechts (Mitte gehalten); Schuss aus ZO und Direktschuss: 1 gegen 1, alle drei Felder
+  const cutFree = sh => [0, 1, 2].filter(i => !(sh.fern && i === 1));
+  const cutMaxOf = sh => Math.min(sh.gkDist, cutFree(sh).reduce((a, i) => a + sh.gkOrig[i], 0));
+  function gkCuts(sh) {
+    const f = sh.gkOrig, n = cutMaxOf(sh), out = [];
+    for (let a = 0; a <= n; a++) for (let b = 0; b <= n - a; b++) {
+      const c = [a, b, n - a - b];
+      if (sh.fern && c[1]) continue;
+      if (c.every((x, i) => x <= f[i])) out.push(c);
+    }
+    return out;
+  }
   function legal(st, s) {
     // Mannschaft und Halbzeit: beide Seiten handeln unabhängig voneinander, jede einmal
     if (st.phase === 'setup' || st.phase === 'half') return st.ready[s] ? [] : [{ type: st.phase === 'setup' ? 'team' : 'ready' }];
@@ -294,6 +317,7 @@
     if (st.phase === 'tsteal') { const T = st.tour; return T.steal.by === s ? [...T.col[T.steal.from].f, ...T.col[T.steal.from].g].map(id => ({ type: 'tsteal', id })) : []; }
     if (st.phase === 'over' && st.tour) return [{ type: 'tnext' }];
     if (st.phase === 'mmarket') return mwtLegal(st, s);
+    if (st.phase === 'mcoach') return st.mwt.coachTurn === s ? st.mwt.coachPool.map(id => ({ type: 'mcoach', id })) : [];
     if (st.phase === 'mfinal') return st.mwt.ready[s] ? [] : [{ type: 'mfinal' }];
     if (st.phase === 'over' && st.mwt) return [{ type: 'mnext' }];
     if (actor(st) !== s) return [];
@@ -332,19 +356,20 @@
     }
     if (ph === 'def_pick2') { acts.push({ type: 'keep', id: st.cur.def.id }, { type: 'keep', id: st.cur.def.alt }); return acts; }
     if (ph === 'move') { st.cur.targets.forEach(z => acts.push({ type: 'move', zone: z })); return acts; }
+    if (ph === 'gkdist') { gkCuts(st.cur.shot).forEach(cut => acts.push({ type: 'gkdist', cut })); return acts; }
     if (ph === 'dist') {
-      const sh = st.cur.shot;
-      distributions(sh.points).forEach(add => acts.push({ type: 'dist', add, boost: false }));
-      if (st.teams[s].tok.R && !st.cur.att.usedRed) distributions(sh.points + 1).forEach(add => acts.push({ type: 'dist', add, boost: true }));
+      const sh = st.cur.shot, dl = sh.fern ? distributionsLR : distributions;
+      dl(sh.points).forEach(add => acts.push({ type: 'dist', add, boost: false }));
+      if (st.teams[s].tok.R && !st.cur.att.usedRed) dl(sh.points + 1).forEach(add => acts.push({ type: 'dist', add, boost: true }));
       return acts;
     }
-    if (ph === 'gk') { [0, 1, 2].forEach(n => acts.push({ type: 'gk', n })); return acts; }
-    if (ph === 'shot') { [0, 1, 2].forEach(n => acts.push({ type: 'aim', n })); return acts; }
+    if (ph === 'gk') { corners(st.cur.shot).forEach(n => acts.push({ type: 'gk', n })); return acts; }
+    if (ph === 'shot') { corners(st.cur.shot).forEach(n => acts.push({ type: 'aim', n })); return acts; }
     return acts;
   }
   function sameAct(a, b) {
     return a.type === b.type && a.opt === b.opt && (a.pay || null) === (b.pay || null) && a.id === b.id && a.zone === b.zone && a.n === b.n &&
-      !!a.boost === !!b.boost && JSON.stringify(a.add || null) === JSON.stringify(b.add || null);
+      !!a.boost === !!b.boost && JSON.stringify(a.add || null) === JSON.stringify(b.add || null) && JSON.stringify(a.cut || null) === JSON.stringify(b.cut || null);
   }
 
   // Freie Eingaben (Name, Ersatzbank, Wechsel) werden einzeln geprüft
@@ -410,6 +435,7 @@
       case 'tnext': tourNext(st); break;
       case 'mstack': case 'mbuy': case 'msell': mwtApply(st, s, act); break;
       case 'mnext': mwtNext(st); break;
+      case 'mcoach': mwtCoachPick(st, s, act.id); break;
       case 'mfinal': mwtFinalPick(st, s, act); break;
       case 'squad': {
         // Vereinsduell: Heim hat seine 13 gewählt; Schalke steht schon
@@ -535,6 +561,15 @@
         endTurn(st, false);
         break;
       }
+      case 'gkdist': {
+        const sh = st.cur.shot;
+        sh.cut = act.cut.slice();
+        sh.gkBase = sh.gkOrig.map((v, i) => Math.max(0, v - sh.cut[i]));
+        log(st, sh.fern ? `${card(sh.gk).name} stellt sich gegen den Distanzschuss: ${sh.cut[0]} links, ${sh.cut[2]} rechts abgezogen. Torwartfelder jetzt ${sh.gkBase[0]} · gehalten · ${sh.gkBase[2]}.`
+          : `${card(sh.gk).name} stellt sich (1 gegen 1): ${sh.cut.join(' · ')} abgezogen. Torwartfelder jetzt ${sh.gkBase.join(' · ')}.`, 'shot');
+        st.phase = 'dist';
+        break;
+      }
       case 'dist': {
         const sh = st.cur.shot;
         sh.add = act.add.slice();
@@ -542,7 +577,7 @@
         if (act.boost) { st.teams[s].tok.R = false; st.cur.att.usedRed = true; }
         const f = sh.gkBase.map((v, i) => v + sh.add[i]);
         sh.fields = f;
-        sh.xg = shotGame(f).v;   // erwartetes Tor vor der Wahl der Ecken
+        sh.xg = shotGame(f, sh.fern).v;   // erwartetes Tor vor der Wahl der Ecken
         log(st, `${card(sh.shooter).name} verteilt ${sh.points + (act.boost ? 1 : 0)} Punkte: Torwartfelder jetzt ${f.join(' · ')}.`, 'shot');
         st.phase = 'gk';
         break;
@@ -561,6 +596,26 @@
     return st;
   }
 
+  // ---------- Trainer (Schalter im Marktwert-Turnier, seit 08.12.2026) ----------
+  // Jeder Trainer: ein Token zum Anpfiff jedes Spiels und eine dauerhafte Fähigkeit.
+  // duel: +1 auf diesen Wert in Duellen der eigenen Spieler (Angriff wie Abwehr)
+  const COACHES = [
+    { id: 'c-schweinsteiger', name: 'Tobias Schweinsteiger', tok: 'R', ability: 'Last-Minute', text: 'In Schlussphase und Nachspielzeit +1 Punkt auf jeden eigenen Abschluss.' },
+    { id: 'c-thioune', name: 'Daniel Thioune', tok: 'G', ability: 'Umschaltspiel', text: '+1 Tempo in jedem Tempo-Duell.', duel: 'tempo' },
+    { id: 'c-wollitz', name: 'Claus-Dieter Wollitz', tok: 'B', ability: 'Kampfgeist', text: '+1 Präsenz in jedem Präsenz-Duell.', duel: 'praesenz' },
+    { id: 'c-koschinat', name: 'Uwe Koschinat', tok: 'B', ability: 'Lufthoheit', text: '+1 Kopfball in jedem Kopfballduell.', duel: 'kopf' },
+    { id: 'c-schultz', name: 'Timo Schultz', tok: 'G', ability: 'Halbzeitansprache', text: 'Zur zweiten Halbzeit sind alle eigenen Spieler wieder frisch.' },
+  ];
+  const TOK_NAME = { R: 'roten', G: 'grünen', B: 'blauen' };
+  const coachOf = (st, s) => { const id = st.teams[s] && st.teams[s].coach; return id ? COACHES.find(c => c.id === id) : null; };
+  // Duell-Bonus aus Ausstrahlung des Torhüters (bonus) plus Trainer
+  function duelBonus(st, attS, first, bonus) {
+    const ca = coachOf(st, attS), cd = coachOf(st, other(attS));
+    const ta = ca && ca.duel === first ? 1 : 0, td = cd && cd.duel === first ? 1 : 0;
+    if (!ta && !td) return bonus || null;
+    return { a: ((bonus && bonus.a) || 0) + ta, d: ((bonus && bonus.d) || 0) + td, coachA: ta, coachD: td };
+  }
+
   // Duell: zuerst Wert a, bei Gleichstand Wert b
   function duel(attId, defId, first, second, bonus) {
     const A = card(attId), D = defId ? card(defId) : null;
@@ -568,7 +623,9 @@
     const ba = (bonus && bonus.a) || 0, bd = (bonus && bonus.d) || 0;
     const av = A[first] + ba, dv = (D ? D[first] : 0) + bd;
     const res = { kind: key[first], a: av, d: dv };
-    if (ba) res.auraA = ba; if (bd) res.auraD = bd;
+    const ca = (bonus && bonus.coachA) || 0, cd = (bonus && bonus.coachD) || 0;
+    if (ba - ca) res.auraA = ba - ca; if (bd - cd) res.auraD = bd - cd;
+    if (ca) res.coachA = ca; if (cd) res.coachD = cd;
     if (av !== dv) { res.win = av > dv ? 'att' : 'def'; return res; }
     const av2 = A[second], dv2 = D ? D[second] : 0;
     res.kind2 = key[second]; res.a2 = av2; res.d2 = dv2;
@@ -583,9 +640,31 @@
     if (st.ball === 'ZO' && gkD && card(gkD).aura) return { a: 0, d: card(gkD).aura };
     return null;
   }
+  // Kopfballduell nach Flanke (seit 11.12.2026): Kopfball + Assist des Flankengebers gegen
+  // Kopfball + Strafraumbeherrschung des Torhüters; Gleichstand wie bisher: dann Präsenz, ist auch die gleich, klärt die Abwehr
+  function headerDuel(st, attS, a, d) {
+    const defS = other(attS), h = st.holder;
+    const asId = h && h.s === attS && h.id !== a.id ? h.id : null;
+    const as = asId ? (card(asId).assist || 0) : 0;
+    const gkId = st.teams[defS].gk, box = gkId ? (card(gkId).box || 0) : 0;
+    const b = duelBonus(st, attS, 'kopf');
+    const ca = (b && b.coachA) || 0, cd = (b && b.coachD) || 0;
+    const A = card(a.id), D = d && d.id ? card(d.id) : null;
+    const res = { kind: 'Kopfball', a: A.kopf + as + ca, d: (D ? D.kopf : 0) + box + cd };
+    if (as) { res.assistA = as; res.assistId = asId; }
+    if (box) { res.boxD = box; res.gkId = gkId; }
+    if (ca) res.coachA = ca; if (cd) res.coachD = cd;
+    if (res.a !== res.d) { res.win = res.a > res.d ? 'att' : 'def'; return res; }
+    res.kind2 = 'Präsenz'; res.a2 = A.praesenz; res.d2 = D ? D.praesenz : 0;
+    res.win = res.a2 === res.d2 ? 'tie' : res.a2 > res.d2 ? 'att' : 'def';
+    return res;
+  }
   function duelText(r) {
     let t = `${r.kind} ${r.a}:${r.d}`;
+    if (r.assistA) t += ` (inkl. +${r.assistA} Assist von ${card(r.assistId).name})`;
+    if (r.boxD) t += ` (inkl. +${r.boxD} Strafraumbeherrschung von ${card(r.gkId).name})`;
     if (r.auraA || r.auraD) t += ` (inkl. +${r.auraA || r.auraD} Ausstrahlung des Torhüters)`;
+    if (r.coachA || r.coachD) t += ` (inkl. +1 Trainer${r.coachA && r.coachD ? ' auf beiden Seiten' : r.coachA ? ' Angriff' : ' Abwehr'})`;
     if (r.kind2) t += `, dann ${r.kind2} ${r.a2}:${r.d2}`;
     return t;
   }
@@ -597,7 +676,7 @@
     // Tempo-Duell nach Steilpass: die nächsten beiden Karten laufen, ihre Aktionen entfallen
     if (st.cur.through && !st.cur.chase) {
       const to = st.cur.through.to;
-      const r = duel(a.id, d.id, 'tempo', 'praesenz');
+      const r = duel(a.id, d.id, 'tempo', 'praesenz', duelBonus(st, attS, 'tempo'));
       st.cur.duel = r; st.stats[r.win === 'def' ? defS : attS].duels++;
       log(st, `Tempo-Duell nach Steilpass: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') { st.ball = to; st.stats[attS].passes++; log(st, `Steilpass kommt an. Ball nach ${ZONE_NAME[to]}.`, 'ok'); setOut(st, 'ok', 'Steilpass kommt an'); return endTurn(st, false); }
@@ -606,7 +685,7 @@
     }
     // Kopfballduell nach Flanke: nur die Kopfballwerte zählen, die Abwehraktion entfällt
     if (st.cur.header) {
-      const r = duel(a.id, d.id, 'kopf', 'praesenz');
+      const r = headerDuel(st, attS, a, d);
       st.cur.duel = r; st.stats[r.win === 'att' ? attS : defS].duels++;
       log(st, `Kopfballduell: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') return startShot(st, 'Kopfball');
@@ -636,11 +715,13 @@
         log(st, `Gelbe Karte für ${card(d.id).name}. Foul, ${st.names[attS]} bleibt am Ball.`, 'card');
         setOut(st, 'yellow', `Foul: Gelbe Karte für ${card(d.id).name}`);
       }
+      // Foul = neue Spielsituation: kein Ballführer, der nächste Schuss bekommt keinen Assist
+      st.cur.foul = true;
       return endTurn(st, false);
     }
     // Direktschuss nach Vorlage: wie ein Schuss zu verteidigen (Block, Schuss blocken, Ballgewinn; Gelb s. o.)
     if (act === 'Direktschuss') {
-      if (da === 'Block' || da === 'Schuss blocken') return change(st, 'Direktschuss geblockt');
+      if (da === 'Block' || da === 'Schuss blocken') return change(st, 'Direktschuss geblockt');   // Block: nur noch für alte Karten
       if (da === 'Ballgewinn') return change(st, 'Ballgewinn');
       return startShot(st, 'Schuss');
     }
@@ -651,7 +732,7 @@
     if (act === 'Steilpass') {
       if (da === 'Passabfangen' && !a.green) return change(st, 'Pass abgefangen');
       if (da === 'Ballgewinn' && !a.green) return change(st, 'Ballgewinn');
-      st.flank = false; st.through = { to: FORWARD[z] || z };
+      st.flank = false; st.through = { to: STEIL[z] || z };
       log(st, 'Steilpass gespielt. Im nächsten Zug entscheidet das Tempo der nächsten beiden Karten.', 'ok');
       setOut(st, 'ok', 'Steilpass gespielt – jetzt zählt das Tempo der nächsten Karten');
       return endTurn(st, false);
@@ -664,9 +745,10 @@
       return endTurn(st, false);
     }
     // Befreiungsschlag: aus der Abwehr gerade nach vorn, danach hat immer der Gegner den Ball (tief in seiner Hälfte).
-    // Grün kommt er sicher an; sonst kann Passabfangen ihn direkt vor dem eigenen Tor abfangen.
+    // Grün ist er vor Passabfangen sicher; Schuss blocken stoppt ihn immer (seit 11.12.2026).
     if (act === 'Befreiungsschlag') {
       if (da === 'Passabfangen' && !a.green) return change(st, 'Befreiungsschlag abgefangen');
+      if (da === 'Schuss blocken') return change(st, 'Befreiungsschlag geblockt');
       st.ball = ({ LD: 'LO', ZD: 'ZO', RD: 'RO' })[z] || FORWARD[z] || z;
       st.stats[attS].passes++;
       log(st, `Befreiungsschlag nach ${ZONE_NAME[st.ball]}.`, 'ok');
@@ -677,7 +759,7 @@
     if (act === 'Slapstick') {
       const targets = [...(FORWARD[z] ? [FORWARD[z]] : []), ...LATERAL[z]];
       if (da === null || !d || !d.id) return offerMove(st, targets, 'Slapstick');
-      const r = duel(a.id, d.id, 'praesenz', 'tempo', auraBonus(st, attS));
+      const r = duel(a.id, d.id, 'praesenz', 'tempo', duelBonus(st, attS, 'praesenz', auraBonus(st, attS)));
       st.cur.duel = r; st.stats[r.win === 'def' ? defS : attS].duels++;
       log(st, `Slapstick, Präsenz-Duell: ${duelText(r)}.`, 'duel');
       if (r.win === 'def') return change(st, 'Slapstick misslungen', r);
@@ -685,12 +767,12 @@
       return offerMove(st, targets, 'Slapstick');
     }
     if (act === 'Sprint' && da !== null) {
-      const r = duel(a.id, d.id, 'tempo', 'praesenz');
+      const r = duel(a.id, d.id, 'tempo', 'praesenz', duelBonus(st, attS, 'tempo'));
       st.cur.duel = r; st.stats[r.win === 'def' ? defS : attS].duels++;
       log(st, `Tempo-Duell: ${duelText(r)}.`, 'duel');
       if (r.win === 'def') return change(st, `${act === 'Sprint' ? 'Sprint' : 'Steilpass'} abgelaufen`, r);
       if (r.win === 'tie') { setOut(st, 'keep', 'Gleichstand im Tempo-Duell – Ball bleibt', { duel: r }); return endTurn(st, false); }
-      if (act === 'Steilpass') return offerMove(st, FORWARD[z] ? [FORWARD[z]] : [z], 'Steilpass');
+      if (act === 'Steilpass') return offerMove(st, STEIL[z] ? [STEIL[z]] : [z], 'Steilpass');
       return offerMove(st, [z, ...(FORWARD[z] ? [FORWARD[z]] : []), ...LATERAL[z]], 'Sprint');
     }
     // 5. „--“ gegen „--“: im nächsten Zug entscheidet die Präsenz der nächsten beiden Karten
@@ -716,6 +798,7 @@
       case 'Sprint': return offerMove(st, [z, ...(FORWARD[z] ? [FORWARD[z]] : []), ...LATERAL[z]], 'Sprint');
       case 'Rückpass': return offerMove(st, BACKWARD[z] ? [BACKWARD[z]] : [z], 'Rückpass');
       case 'Diagonalball': return offerMove(st, DIAG[z] || [z], 'Diagonalball');
+      case 'Seitenwechsel': return offerMove(st, SEITE[z] ? [SEITE[z]] : [z], 'Seitenwechsel');
       case 'Flanke': st.flank = true; st.ball = 'ZO'; st.stats[attS].passes++; log(st, 'Flanke kommt an. Nächster Zug: Kopfball.', 'ok'); setOut(st, 'ok', 'Flanke kommt an – nächster Zug ist ein Kopfball'); return endTurn(st, false);
       case 'Vorlage': st.ball = 'ZO'; st.volley = true; st.stats[attS].passes++; log(st, 'Vorlage. Im nächsten Zug folgt der Direktschuss.', 'ok'); setOut(st, 'ok', 'Vorlage – jetzt folgt der Direktschuss'); return endTurn(st, false);
       case 'Schuss': return startShot(st, act);   // Kopfball gibt es nur im Kopfballduell nach einer Flanke
@@ -730,8 +813,9 @@
   // Wert v = Torchance, wenn beide optimal mischen (Nash-Gleichgewicht). Der Keeper springt in Ecke i
   // mit q_i = 1 − v/p_i, der Schütze zielt auf Ecke i mit x_i ∝ 1/p_i – jeweils nur auf den stärksten Ecken.
   function shotProb(v) { return Math.max(0, Math.min(1, (v - 1) / 6)); }
-  function shotGame(fields) {
-    const p = fields.map(shotProb);
+  // fern: Distanzschuss, die Mitte ist gehalten (Trefferchance 0)
+  function shotGame(fields, fern) {
+    const p = fields.map((v, i) => fern && i === 1 ? 0 : shotProb(v));
     const order = [0, 1, 2].sort((i, j) => p[j] - p[i]);
     let best = { v: 0, k: 1 };
     for (let k = 2; k <= 3; k++) {
@@ -749,7 +833,7 @@
     return { v: best.v, p, x, q };
   }
   // Bot-Regel: ein Feld nur über 7, wenn alle anderen schon mindestens 7 haben (ab 7 trifft der Wurf sicher)
-  function distOk(fields) { return fields.every((v, i) => v <= 7 || fields.every((w, j) => j === i || w >= 7)); }
+  function distOk(fields, fern) { return fields.every((v, i) => (fern && i === 1) || v <= 7 || fields.every((w, j) => j === i || (fern && j === 1) || w >= 7)); }
   function pickMix(w) { let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < w.length; i++) { r -= w[i]; if (r <= 0 && w[i] > 0) return i; } return w.indexOf(Math.max(...w)); }
 
   function startShot(st, kind) {
@@ -757,18 +841,21 @@
     const sh = card(a.id);
     const base = kind === 'Kopfball' ? sh.kopf : sh.schuss;
     const h = st.holder;
-    const assistId = h && h.s === attS && h.id !== a.id ? h.id : null;
-    const assist = assistId ? card(assistId).assist : 0;
     const fern = kind === 'Schuss' && st.ball !== 'ZO';
+    // Assist nur beim Schuss aus der Mitte vorne (auch Direktschuss); beim Kopfball zählt er schon im Kopfballduell
+    const assistId = !fern && kind !== 'Kopfball' && h && h.s === attS && h.id !== a.id ? h.id : null;
+    const assist = assistId ? card(assistId).assist : 0;
     const gk = card(st.teams[defS].gk);
-    // Torhüter: Distanz (Fernschuss), 1 gegen 1 (Schuss aus der Mitte vorne, auch Direktschuss), Strafraumbeherrschung (Kopfball)
-    const ded = kind === 'Kopfball' ? { k: 'box', name: 'Strafraumbeherrschung', v: gk.box || 0 }
-      : fern ? { k: 'dist', name: 'Distanz', v: gk.dist == null ? 1 : gk.dist } : { k: 'ovo', name: '1 gegen 1', v: gk.ovo || 0 };
-    const points = Math.max(0, base + assist - ded.v);
-    st.cur.shot = { shooter: a.id, kind, base, assist, assistId, fern, ded, points, gkBase: gk.fields.slice(), gk: gk.id, add: [0, 0, 0] };
+    // Torhüter: Strafraumbeherrschung zählt im Kopfballduell. Distanz (Distanzschuss) bzw. 1 gegen 1 (Schuss aus ZO,
+    // Direktschuss) zieht er vor dem Schützen von seinen Feldern ab (Phase gkdist, seit 12.12. auch 1 gegen 1).
+    const ded = null;
+    const lateC = coachOf(st, attS), late = lateC && lateC.id === 'c-schweinsteiger' && (st.finalPhase || st.stoppage) ? 1 : 0;
+    const points = Math.max(0, base + assist + late);
+    const gkDist = kind === 'Kopfball' ? 0 : fern ? (gk.dist == null ? 1 : gk.dist) : (gk.ovo || 0);
+    st.cur.shot = { shooter: a.id, kind, base, assist, assistId, fern, ded, points, late, gkOrig: gk.fields.slice(), gkBase: gk.fields.slice(), gkDist, cut: [0, 0, 0], gk: gk.id, add: [0, 0, 0] };
     st.stats[attS].shots++;
-    log(st, `${kind}! ${sh.name} kommt zum Abschluss: ${kind === 'Kopfball' ? 'Kopfball' : 'Schuss'}wert ${base}${assist ? ` + Assist ${assist} (${card(assistId).name})` : ''}${ded.v ? ` − ${ded.name} ${ded.v} (${gk.name})` : ''} = ${points} Punkte.`, 'shot');
-    st.phase = 'dist';
+    log(st, `${fern ? 'Distanzschuss' : kind}! ${sh.name} kommt zum Abschluss: ${kind === 'Kopfball' ? 'Kopfball' : 'Schuss'}wert ${base}${assist ? ` + Assist ${assist} (${card(assistId).name})` : ''}${late ? ' + 1 Last-Minute (Trainer)' : ''}${ded && ded.v ? ` − ${ded.name} ${ded.v} (${gk.name})` : ''} = ${points} Punkte.${fern ? ' Die Mitte ist gehalten.' : ''}${gkDist ? ` Zuerst zieht ${gk.name} ${fern ? 'seine Distanz' : 'sein 1 gegen 1'} ${gkDist} ab.` : ''}`, 'shot');
+    st.phase = cutMaxOf(st.cur.shot) > 0 ? 'gkdist' : 'dist';
   }
 
   function shoot(st, aim) {
@@ -777,10 +864,10 @@
     sh.aim = aim;
     const shooter = card(sh.shooter), gk = card(sh.gk);
     st.cur.shotDone = true;
-    if (sh.xg == null) sh.xg = shotGame(sh.fields).v;
+    if (sh.xg == null) sh.xg = shotGame(sh.fields, sh.fern).v;
     st.stats[attS].xg = (st.stats[attS].xg || 0) + sh.xg;
     log(st, `Schuss nach ${CORNERS[aim]}, Torwart springt nach ${CORNERS[sh.gkN]}.`, 'shot');
-    if (aim === sh.gkN) {
+    if (aim === sh.gkN || (sh.fern && aim === 1)) {
       sh.outcome = 'parade';
       st.stats[attS].onTarget++;
       log(st, `Richtige Ecke: Parade von ${gk.name}! Abstoß.`, 'change');
@@ -881,6 +968,8 @@
       const t = st.teams[s];
       t.pile = shuffle(t.lineup.filter(id => !t.out.includes(id)));
       t.discard = [];
+      const c = coachOf(st, s);
+      if (c && c.id === 'c-schultz' && t.exhausted.length) { t.exhausted = []; log(st, `Halbzeitansprache von ${c.name}: Bei ${st.names[s]} sind alle Spieler wieder frisch.`, 'token'); }
     }
     log(st, `Anpfiff zweite Halbzeit. ${st.names[st.poss]} hat Anstoß.`, 'whistle');
     beginTurn(st);
@@ -895,7 +984,8 @@
     const turnover = c && c.possOrig ? st.poss !== c.possOrig : changed;
     if (c) {
       st.stats[c.possStart].turns++;
-      if (!changed && c.att && c.att.id) st.holder = { s: c.possStart, id: c.att.id };
+      if (c.foul) st.holder = null;
+      else if (!changed && c.att && c.att.id) st.holder = { s: c.possStart, id: c.att.id };
       st.prev = {
         turn: c.turn, minute: c.minute, possStart: c.possStart, ballStart: c.ballStart, possEnd: st.poss, ballEnd: st.ball,
         def: snapSide(c.def), att: snapSide(c.att), out: c.out || { k: 'keep', t: 'Ball bleibt' },
@@ -947,8 +1037,8 @@
   }
 
   // ---------- Turnier (zwei Spielende, vier Spiele, Draft dazwischen) ----------
-  // Stufen: 5. Liga (Union Flutlicht, SV Ascheplatz), VfL, Nationalmannschaften (Männer und Frauen gemischt)
-  const tierOfClub = c => (c === 'flu' || c === 'asche') ? 't5' : (c === 'dfb' || c === 'dfbf') ? 'nat' : (!c || c === 'vfl') ? 'vfl' : 'x';
+  // Stufen: 5. Liga (alle Vereine mit Stufe t5: Union Flutlicht, SV Ascheplatz, Lokomotive Leibniz), VfL, Nationalmannschaften (Männer und Frauen gemischt)
+  const tierOfClub = c => { const t = CLUB_TIER[c || 'vfl']; return t === 't5' || t === 'nat' || t === 'vfl' ? t : 'x'; };
   const tierOf = id => tierOfClub(byId[id] && byId[id].club);
   const isGk = id => !!(byId[id] && byId[id].fields);
   const tierIds = (tier, kind) => (kind === 'g' ? DATA.gks : DATA.players).filter(p => tierOfClub(p.club) === tier).map(p => p.id);
@@ -1078,21 +1168,50 @@
     { group: 'nat', field: 8, budget: 800, bonus: 20 },
   ];
   const MWT_FINAL = { field: 10, budget: 850 };
+  // Varianten: std = 5/7/9 gegen 5/7/9, v777 = dreimal 7 gegen 7 mit wachsendem Budget (Lukas, 08.12.2026).
+  // Herleitung der v777-Budgets in TURNIER-MW.md.
+  const MWT_VARIANTS = {
+    std: { name: '5 · 7 · 9 · 11', rounds: MWT_ROUNDS, final: MWT_FINAL },
+    v777: { name: '7 · 7 · 7 · 11', rounds: [
+      { group: 't5', field: 6, budget: 250, bonus: 15 },
+      { group: 'ver', field: 6, budget: 480, bonus: 19 },
+      { group: 'nat', field: 6, budget: 620, bonus: 20 },
+    ], final: { field: 10, budget: 810 } },
+  };
+  const mwtCfg = st => MWT_VARIANTS[(st && st.mwt && st.mwt.v) || 'std'] || MWT_VARIANTS.std;
   const MWT_OPEN = 3, MWT_REVEAL = 3;
-  const mwtGroupOf = id => { const c = (byId[id] && byId[id].club) || 'vfl'; return Object.keys(MWT_GROUPS).find(g => MWT_GROUPS[g].includes(c)) || null; };
+  // Gruppe je Verein: Stufe t5 → Fünftligisten (auch neue Vereine aus dem Editor), sonst wie in MWT_GROUPS
+  const mwtGroupOf = id => { const c = (byId[id] && byId[id].club) || 'vfl'; return CLUB_TIER[c] === 't5' ? 't5' : Object.keys(MWT_GROUPS).find(g => MWT_GROUPS[g].includes(c)) || null; };
   const mwtIds = (g, kind) => (kind === 'g' ? DATA.gks : DATA.players).filter(p => mwtGroupOf(p.id) === g).map(p => p.id);
   const mwtOwned = M => new Set(M.teams.flatMap(t => [...t.A.f, ...t.B.f, t.A.g, t.B.g].filter(Boolean)));
   function mwtNew(st, opts) {
-    st.mode = 'mwt'; st.opts = { mode: 'mwt', chaseRule: normChase(opts.chaseRule), botLevel: opts.botLevel || 'normal' };
-    st.mwt = { round: 0, final: false, names: { A: st.names.A, B: st.names.B }, teams: [], results: [], budget: { A: 0, B: 0 }, bonus: { A: 0, B: 0 },
+    const v = MWT_VARIANTS[opts.mwtVar] ? opts.mwtVar : 'std';
+    st.mode = 'mwt'; st.opts = { mode: 'mwt', mwtVar: v, coaches: !!opts.coaches, chaseRule: normChase(opts.chaseRule), botLevel: opts.botLevel || 'normal' };
+    st.mwt = { v, coach: { A: null, B: null }, coachPool: [], coachTurn: null, round: 0, final: false, names: { A: st.names.A, B: st.names.B }, teams: [], results: [], budget: { A: 0, B: 0 }, bonus: { A: 0, B: 0 },
       decks: { t5: [], ver: [], nat: [] }, display: [], gkDisplay: [], active: 'A', start: 'A', step: 'name', buyer: 'A', need: 1, noRebuy: [], sellK: 0,
       pick: { A: null, B: null }, ready: { A: false, B: false }, last: null, winner: null };
     st.teams.A.gk = st.teams.B.gk = null;
-    mwtRound(st, 0, Math.random() < .5 ? 'A' : 'B');
+    const start = Math.random() < .5 ? 'A' : 'B';
+    if (opts.coaches) {
+      // Trainer-Draft vor allem anderen: Wer in Runde 1 nicht zuerst einen Stapel nennt, wählt zuerst
+      const M = st.mwt; M.start = start; M.coachPool = COACHES.map(c => c.id); M.coachTurn = other(start);
+      st.phase = 'mcoach';
+      log(st, `Marktwert-Turnier mit Trainern: ${st.names[M.coachTurn]} wählt zuerst einen Trainer, danach ${st.names[start]}.`, 'info');
+      return st;
+    }
+    mwtRound(st, 0, start);
     return st;
   }
+  function mwtCoachPick(st, s, id) {
+    const M = st.mwt, c = COACHES.find(x => x.id === id);
+    M.coach[s] = id; M.coachPool = M.coachPool.filter(x => x !== id); M.last = { kind: 'coach', s, id };
+    log(st, `${st.names[s]} holt ${c.name} als Trainer (${c.ability}).`, 'info');
+    if (!M.coach[other(s)]) { M.coachTurn = other(s); return; }
+    M.coachTurn = null;
+    mwtRound(st, 0, M.start);
+  }
   function mwtRound(st, r, start) {
-    const M = st.mwt, R = MWT_ROUNDS[r];
+    const M = st.mwt, R = mwtCfg(st).rounds[r];
     M.round = r; M.start = M.active = start; M.teams[r] = { A: { f: [], g: null }, B: { f: [], g: null } };
     // Restgeld verfällt, Schulden (nur nach einem Notkauf) werden abgezogen
     for (const s of ['A', 'B']) { M.budget[s] = R.budget + (M.bonus[s] || 0) + (r > 0 ? Math.min(0, M.budget[s]) : 0); M.bonus[s] = 0; }
@@ -1108,7 +1227,7 @@
   function mwtClearBoard(st) { st.goals = { A: 0, B: 0 }; st.minute = 0; st.half = 1; st.stoppage = false; st.finalPhase = false; st.prev = null; }
   const mwtFmt = v => (v / 10).toFixed(1).replace('.', ',') + ' Mio.';
   const mwtTeam = (st, s) => st.mwt.teams[st.mwt.round][s];
-  const mwtSlots = (st, s) => { const t = mwtTeam(st, s); return { f: MWT_ROUNDS[st.mwt.round].field - t.f.length, g: t.g ? 0 : 1 }; };
+  const mwtSlots = (st, s) => { const t = mwtTeam(st, s); return { f: mwtCfg(st).rounds[st.mwt.round].field - t.f.length, g: t.g ? 0 : 1 }; };
   // Kann s noch m Käufe machen (billigste Kombination, Platz im Kader beachtet)? excl: Karten, die s gerade verkauft hat
   function mwtCheapest(st, s, m, budget, extra) {
     const M = st.mwt, sl = mwtSlots(st, s);
@@ -1219,7 +1338,7 @@
     }
   }
   function mwtStartMatch(st) {
-    const M = st.mwt, fin = M.final, n = fin ? MWT_FINAL.field : MWT_ROUNDS[M.round].field;
+    const M = st.mwt, fin = M.final, n = fin ? mwtCfg(st).final.field : mwtCfg(st).rounds[M.round].field;
     st.phase = 'setup'; st.ready = { A: false, B: false };
     st.lineupSize = n; st.halfLen = n * 9 / 2;
     st.goals = { A: 0, B: 0 }; st.minute = 0; st.half = 1; st.turn = 0; st.cur = null; st.prev = null; st.scorers = []; st.result = null;
@@ -1229,6 +1348,8 @@
     for (const s of ['A', 'B']) {
       const t = st.teams[s] = emptyTeam(), src = fin ? M.pick[s] : { f: M.teams[M.round][s].f, g: M.teams[M.round][s].g };
       t.squad = src.f.slice(); t.gks = [src.g]; t.gk = src.g;
+      const c = M.coach && M.coach[s] && COACHES.find(x => x.id === M.coach[s]);
+      if (c) { t.coach = c.id; t.tok[c.tok] = true; }
       t.name = M.names[s] || ''; st.names[s] = M.names[s] || st.names[s];
     }
     st.squadSize = n;
@@ -1237,8 +1358,8 @@
   function mwtMatchOver(st) {
     const M = st.mwt, g = st.goals, w = g.A === g.B ? null : g.A > g.B ? 'A' : 'B';
     M.results.push({ round: M.final ? 3 : M.round, goals: [g.A, g.B], winner: w });
-    if (!M.final && w) M.bonus[w] = MWT_ROUNDS[M.round].bonus;
-    log(st, `${M.final ? 'Finale' : 'Spiel ' + (M.round + 1)}: ${w ? st.names[w] + ' gewinnt' + (M.final ? '' : ' und bekommt ' + mwtFmt(MWT_ROUNDS[M.round].bonus) + ' Siegerbonus') : 'Unentschieden'}.`, 'info');
+    if (!M.final && w) M.bonus[w] = mwtCfg(st).rounds[M.round].bonus;
+    log(st, `${M.final ? 'Finale' : 'Spiel ' + (M.round + 1)}: ${w ? st.names[w] + ' gewinnt' + (M.final ? '' : ' und bekommt ' + mwtFmt(mwtCfg(st).rounds[M.round].bonus) + ' Siegerbonus') : 'Unentschieden'}.`, 'info');
   }
   function mwtNext(st) {
     const M = st.mwt, last = M.results[M.results.length - 1];
@@ -1251,15 +1372,15 @@
       return;
     }
     const start = last && last.winner ? other(last.winner) : other(M.start);
-    if (M.round < MWT_ROUNDS.length - 1) { mwtRound(st, M.round + 1, start); return; }
+    if (M.round < mwtCfg(st).rounds.length - 1) { mwtRound(st, M.round + 1, start); return; }
     M.final = true; M.pick = { A: null, B: null }; M.ready = { A: false, B: false };
-    for (const s of ['A', 'B']) { M.budget[s] = MWT_FINAL.budget + (M.bonus[s] || 0) + Math.min(0, M.budget[s]); M.bonus[s] = 0; }
+    for (const s of ['A', 'B']) { M.budget[s] = mwtCfg(st).final.budget + (M.bonus[s] || 0) + Math.min(0, M.budget[s]); M.bonus[s] = 0; }
     st.phase = 'mfinal'; st.cur = null; mwtClearBoard(st);
     log(st, `Finale: Jeder wählt 10 Feldspieler (mindestens einen aus jeder Runde) und einen Torhüter aus seinen drei Kadern. Budget ${mwtFmt(M.budget.A)} / ${mwtFmt(M.budget.B)}.`, 'info');
   }
   function mwtFinalOk(st, s, act) {
     const M = st.mwt, ids = act.ids, own = M.teams.map(t => t[s]);
-    if (!Array.isArray(ids) || ids.length !== MWT_FINAL.field || new Set(ids).size !== ids.length) return false;
+    if (!Array.isArray(ids) || ids.length !== mwtCfg(st).final.field || new Set(ids).size !== ids.length) return false;
     if (!ids.every(id => own.some(t => t.f.includes(id))) || !own.every(t => t.f.some(id => ids.includes(id)))) return false;
     if (!own.some(t => t.g === act.gk)) return false;
     return ids.reduce((a, id) => a + mwOf(id), 0) + mwOf(act.gk) <= M.budget[s];
@@ -1281,8 +1402,8 @@
       const rest = all.filter(id => !pick.includes(id)).sort((x, y) => mwOf(y) - mwOf(x));
       const cost = arr => arr.reduce((a, id) => a + mwOf(id), 0) + mwOf(gk);
       for (const id of rest) {
-        if (pick.length >= MWT_FINAL.field) break;
-        const need = MWT_FINAL.field - pick.length - 1, cheap = rest.filter(x => x !== id && !pick.includes(x)).map(mwOf).sort((a, b) => a - b).slice(0, need).reduce((a, b) => a + b, 0);
+        if (pick.length >= mwtCfg(st).final.field) break;
+        const need = mwtCfg(st).final.field - pick.length - 1, cheap = rest.filter(x => x !== id && !pick.includes(x)).map(mwOf).sort((a, b) => a - b).slice(0, need).reduce((a, b) => a + b, 0);
         if (cost([...pick, id]) + cheap <= B) pick.push(id);
       }
       return { type: 'mfinal', ids: pick, gk };
@@ -1308,7 +1429,7 @@
     if (da === 'Gelb') return true;
     if (aa === 'Steilpass') return (da === 'Passabfangen' || da === 'Ballgewinn') && !green;
     if (aa === 'Sprint' || aa === 'Kerze' || aa === 'Slapstick') return false;
-    if (aa === 'Befreiungsschlag') return da === 'Passabfangen' && !green;
+    if (aa === 'Befreiungsschlag') return (da === 'Passabfangen' && !green) || da === 'Schuss blocken';
     if (da === 'Ballgewinn') return !green;
     if (da === 'Passabfangen') return (PASSES.includes(aa) && !green) || NOTHING(aa);
     if (da === 'Tackling') return aa === 'Dribbling' || NOTHING(aa);
@@ -1331,6 +1452,7 @@
     if (ph === 'tsteal') return acts.slice().sort((x, y) => (isGk(y.id) ? 0 : power(y.id)) - (isGk(x.id) ? 0 : power(x.id)))[0];
     if (ph === 'over') return st.mwt ? { type: 'mnext' } : { type: 'tnext' };
     if (ph === 'mmarket' || ph === 'mfinal') return mwtBot(st, s, acts);
+    if (ph === 'mcoach') return pick(acts);
     if (ph === 'scout') return { type: 'squad', ids: st.vflPool.slice().sort((x, y) => power(y) - power(x)).slice(0, squadOf(st)) };
     if (ph === 'setup') {
       const t = st.teams[s];
@@ -1355,7 +1477,7 @@
         const o = row.opts[a.opt];
         let val;
         if (ph === 'def') val = DEF_BEATS(o.a, st.cur.att.action, st.cur.att.green) ? 6 : 0;
-        else val = ({ 'Schuss': 5, 'Kopfball': 4, 'Vorlage': 4, 'Flanke': 3, 'Steilpass': 3, 'Sprint': 3, 'Dribbling': 3, 'Diagonalball': 3, 'Querpass': 2, 'Ball sichern': 2, 'Rückpass': 1, 'Slapstick': 1.5, 'Kerze': 1, 'Befreiungsschlag': .5, 'Fehlpass': -3, 'Ballverlust': -3 })[o.a] ?? 0;
+        else val = ({ 'Schuss': 5, 'Kopfball': 4, 'Vorlage': 4, 'Flanke': 3, 'Steilpass': 3, 'Sprint': 3, 'Dribbling': 3, 'Diagonalball': 3, 'Seitenwechsel': 2.5, 'Querpass': 2, 'Ball sichern': 2, 'Rückpass': 1, 'Slapstick': 1.5, 'Kerze': 1, 'Befreiungsschlag': .5, 'Fehlpass': -3, 'Ballverlust': -3 })[o.a] ?? 0;
         const cost = a.pay === 'exhaust' ? 1.5 : a.pay === 'token' ? 1 : a.pay === 'both' ? 2.5 : 0;
         return val + (o.g ? 1 : 0) - cost + Math.random();
       };
@@ -1378,20 +1500,33 @@
       const n = st.cur.shot.points + (boost ? 1 : 0);
       // Verteilung mit der besten Torchance (Spielwert), kein Feld über 7 (ab 7 trifft der Wurf sicher);
       // bei fast gleich guten Verteilungen zufällig wählen
-      const base = st.cur.shot.gkBase;
-      const cand = distributions(n).map(add => ({ add, f: base.map((v, i) => v + add[i]) })).filter(c => distOk(c.f));
-      cand.forEach(c => { c.v = shotGame(c.f).v; });
+      const sh = st.cur.shot, base = sh.gkBase;
+      const cand = (sh.fern ? distributionsLR : distributions)(n).map(add => ({ add, f: base.map((v, i) => v + add[i]) })).filter(c => distOk(c.f, sh.fern));
+      if (!cand.length) (sh.fern ? distributionsLR : distributions)(n).forEach(add => cand.push({ add, f: base.map((v, i) => v + add[i]) }));
+      cand.forEach(c => { c.v = shotGame(c.f, sh.fern).v; });
       const top = Math.max(...cand.map(c => c.v));
       const good = cand.filter(c => c.v >= top - 0.005);
       return { type: 'dist', add: pick(good).add, boost };
     }
+    if (ph === 'gkdist') {
+      // Abzug so verteilen, dass die beste Antwort des Schützen die kleinste Torchance hat
+      const sh = st.cur.shot, n = sh.points + (st.teams[st.poss].tok.R && !st.cur.att.usedRed ? 1 : 0);
+      const cand = gkCuts(sh).map(cut => {
+        const b = sh.gkOrig.map((v, i) => Math.max(0, v - cut[i]));
+        const all = (sh.fern ? distributionsLR : distributions)(n).map(add => b.map((x, i) => x + add[i])), ok = all.filter(f => distOk(f, sh.fern));
+        const v = Math.max(...(ok.length ? ok : all).map(f => shotGame(f, sh.fern).v));
+        return { cut, v };
+      });
+      const low = Math.min(...cand.map(c => c.v));
+      return { type: 'gkdist', cut: pick(cand.filter(c => c.v <= low + 0.005)).cut };
+    }
     if (ph === 'gk') {
-      return { type: 'gk', n: pickMix(shotGame(st.cur.shot.fields).q) };
+      return { type: 'gk', n: pickMix(shotGame(st.cur.shot.fields, st.cur.shot.fern).q) };
     }
     if (ph === 'shot') {
       // Gleichgewicht als Grundlage, pro Schuss mit „Bauchgefühl“ vermischt, damit der Bot nicht ablesbar ist:
       // Anteil λ zwischen 15 und 45 %, Bauchgefühl = zufällige Gewichte auf alle Ecken mit Trefferchance
-      const g = shotGame(st.cur.shot.fields);
+      const g = shotGame(st.cur.shot.fields, st.cur.shot.fern);
       const lam = 0.15 + 0.3 * Math.random();
       const gut = g.p.map(p => p > 0 ? -Math.log(1 - Math.random()) : 0);
       const gs = gut.reduce((a, b) => a + b, 0) || 1;
@@ -1400,6 +1535,6 @@
     return pick(acts);
   }
 
-  const api = { MWT_ROUNDS, MWT_FINAL, MWT_GROUPS, MWT_GROUP_NAME, setMarketValues, mwOf, mwtGroupOf, mwtFmt, TOUR_STATIONS, TOUR_POINTS, tierOf, isGk, lineupOf, halfOf, CLUB_NAMES, ZONES, MIRROR, LATERAL, QUER, FORWARD, BACKWARD, DIAG, ZONE_NAME, CORNERS, SQUAD, LINEUP, MAX_SUBS, MARKET, squadOf, benchOf, setData, card, other, newGame, legal, apply, actor, zoneRow, canPay, botAct, shotGame, distOk, DEF_BEATS, duelText, grades };
+  const api = { STEIL, gkCuts, cutMaxOf, corners, MWT_ROUNDS, MWT_FINAL, MWT_VARIANTS, mwtCfg, COACHES, coachOf, TOK_NAME, MWT_GROUPS, MWT_GROUP_NAME, setMarketValues, mwOf, mwtGroupOf, mwtFmt, TOUR_STATIONS, TOUR_POINTS, tierOf, isGk, lineupOf, halfOf, CLUB_NAMES, ZONES, MIRROR, LATERAL, QUER, FORWARD, BACKWARD, DIAG, ZONE_NAME, CORNERS, SQUAD, LINEUP, MAX_SUBS, MARKET, squadOf, benchOf, setData, card, other, newGame, legal, apply, actor, zoneRow, canPay, botAct, shotGame, distOk, DEF_BEATS, duelText, grades };
   if (typeof module !== 'undefined') module.exports = api; else root.FC = api;
 })(typeof window !== 'undefined' ? window : globalThis);

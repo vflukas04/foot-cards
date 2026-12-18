@@ -245,3 +245,82 @@ Wer im Beutezug eine Karte abgeben muss, bekommt zusätzlich zur zufälligen Ers
 Entscheidung Simon auf Lukas' Frage: Nach einer Vorlage deckt die Abwehr wie gewohnt eine Karte auf. Der Direktschuss wird wie ein Schuss verteidigt: Block und Schuss blocken blocken ihn, Ballgewinn erobert den Ball, Gelb ist ein Foul (Angriff bleibt am Ball). Bisher (seit Iteration 2) deckte die Abwehr keine Karte auf.
 
 Simulation Draft, 300 Spiele: etwa 3,7 Direktschüsse pro Spiel, davon werden rund 16 % gestoppt. Tore pro Spiel bleiben bei etwa 5,6.
+
+## 01.12.2026: Fünftligisten schwächer (Issue #46, Vorschlag Lukas, angenommen von Simon)
+
+Ziel von Lukas: kein Fünftligist über etwa 5–5,5 Mio. Marktwert (Marktwert-Turnier). Übernommen über den Karten-Editor.
+
+| Karte | Änderung | Marktwert vorher → geschätzt |
+|---|---|---|
+| Lothar Lattenknaller (Ascheplatz) | LO mit Ball: Schuss → --; RO mit Ball: Schuss → -- / Schuss; Schusswert 5 → 4 | 8,3 → ca. 5,3 |
+| Willi Wimpel (Flutlicht) | RO mit Ball: Flanke → --; ZD mit Ball: Querpass → --; ZD ohne Ball: Passabfangen → -- | 7,2 → ca. 3,8 |
+| Kalle Kämpfer (Ascheplatz) | ZD mit Ball: Querpass → --; ZD ohne Ball: Tackling → -- | 7,0 → ca. 5,5 |
+| Pfosten-Paul (Flutlicht) | LO mit Ball: Schuss → -- / Schuss; RO mit Ball: Schuss → -- | 6,3 → ca. 4,4 |
+| Spielertrainer Schorsch (Flutlicht) | ZM ohne Ball: Tackling → -- | 5,6 → ca. 4,4 |
+
+Vereinsduell VfL gegen 5. Liga (200 Spiele, Bot): VfL gewinnt 98,5 % (vorher 93,5 %). Die Marktwerte in `tools/bewertung/ergebnisse` und `src/marktwerte.json` sind für diese fünf Karten noch nicht neu gerechnet.
+
+## 04.12.2026: Neue Angriffsaktion Seitenwechsel (Wunsch Simon)
+
+Seitenwechsel gibt es nur auf den Außenbahnen und bringt den Ball auf gleicher Höhe auf die andere Seite: LO ↔ RO, LD ↔ RD. Er zählt als Pass: Passabfangen und Ballgewinn stoppen ihn, außer er ist grün; Gelb ist wie immer ein Foul. Bisher hat noch keine Karte die Aktion; sie ist für neue Karten im Editor gedacht (Editor warnt, wenn sie in ZO, ZM oder ZD eingetragen wird).
+Test: 150 Bot-Spiele mit Seitenwechsel bei allen Flutlicht-Spielern auf den Flügeln, über 6.000 Seitenwechsel, Ball landet immer auf der anderen Außenbahn oder wird abgefangen; keine Fehler, keine hängenden Spiele.
+Offen: Das Bewertungssystem (tools/bewertung) kennt die Aktion noch nicht, im Editor zählt sie für den Marktwert deshalb 0.
+
+## 05.12.2026: Nach Gelb kein Assist (Lukas, PR #55, von Simon bestätigt)
+
+Gelb ist ein Foul und damit eine neue Spielsituation. Der gefoulte Angreifer bleibt am Ball, wird aber nicht mehr Ballführer: Der nächste Schuss bekommt keinen Assist-Wert. Das gilt auch für Gelb-Rot.
+Test (Lukas): 2.000 Bot-Spiele ohne Fehler; Tore pro Spiel 2,83 statt 2,94, im Rauschen. Gelb gegen „Ball sichern“ ist damit nicht mehr wirkungslos, weil es den Assist nimmt.
+Offen: Marktwerte der 11 Karten mit Gelb nicht neu gerechnet.
+
+## 08.12.2026: Lokomotive Leibniz im Spiel (Wunsch Simon, aus dem Karten-Editor)
+
+Simons neue Fünftliga-Mannschaft **Lokomotive Leibniz** (Kürzel `lokl`, Stufe t5) ist im Spiel: 17 Feldspieler und 2 Torhüter, alle so übernommen, wie Simon sie im Editor gebaut hat.
+
+- **Turnier (Station 1, 7 gegen 7)** und **Transfermarkt-Turnier (Runde 1, Fünftligisten):** Die Lok-Karten sind in den Fünftliga-Stapel eingemischt, ebenso die beiden Torhüter in den Keeper-Markt bzw. die Torhüter-Auslage. Sonst bleibt alles gleich.
+- **Vereinsduell:** Lok ist als Gegner wählbar (VfL gewinnt im Bot-Test 93 %, gegen Flutlicht 92 %; 4,97 Tore pro Spiel).
+- **Kartenpool im normalen Spiel:** Lok steht in der Vereinsliste, ist wie Schalke oder Flutlicht anfangs nicht dabei.
+- Technik: Die Turnier-Stufe und die Transfermarkt-Gruppe kommen jetzt aus der Stufe des Vereins in `cards.json` (`tier`), statt fest Flutlicht und Ascheplatz. Neue t5-Vereine aus dem Editor landen so automatisch bei den Fünftligisten.
+
+Torhüter:
+
+| Torhüter | Felder L/M/R | Distanz | 1 gegen 1 | Strafraum | Ausstrahlung | Marktwert |
+|---|---|---|---|---|---|---|
+| Olli Endstation | 5/5/5 | 4 | 3 | 1 | 2 | 1,2 Mio. |
+| Leibchen Butterhand | 5/5/5 | 4 | 2 | 3 | 1 | 0,6 Mio. |
+
+Marktwerte: Feldspieler mit der Editor-Formel (Gewichte aus `tools/bewertung`), im Schnitt 1,8 Mio. (Flutlicht/Ascheplatz 2,9 Mio.); Torhüter über die xG-Rechnung (`schuesse.js`, `torhueter.js`) und dieselbe Umrechnung wie die übrigen Torhüter. Kein Tauschtest; Ausreißer der Formel möglich (z. B. Rolf Fuß 0,5 Mio. trotz Schuss 6).
+Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle gegen Lok, 60 gegen Flutlicht, 30 Zufallsspiele mit allen Karten: keine Fehler, keine hängenden Spiele, alle 19 Lok-Karten kommen vor.
+
+## 08.12.2026: Marktwert-Turnier – Variante 7 · 7 · 7 · 11 und Trainer (Lukas)
+
+- **Variante 7 · 7 · 7 · 11:** drei Vorrunden 7 gegen 7 mit 25 / 48 / 62 Mio., Finale 81 Mio. Herleitung in `TURNIER-MW.md`. Die Standardvariante 5 · 7 · 9 · 11 bleibt unverändert und ist voreingestellt.
+- **Trainer als Schalter:** Trainer-Draft vor der ersten Runde, fünf Trainer mit Start-Token und Fähigkeit (Tabelle in `TURNIER-MW.md`). Nur im Marktwert-Turnier; in allen anderen Modi ändert sich nichts.
+- **Kartendesign:** Schalter „Karten: alt/neu“ (Übersicht und oben im Spiel) zeigt Feldspieler im neuen Design (Runde 9). Torhüter bleiben im alten Design. Fotos lädt man lokal; sie bleiben im Browser (IndexedDB) und kommen nicht ins Repository.
+
+## 11.12.2026: Neue Trikots (Wunsch Lukas)
+
+- **Lokomotive Leibniz** spielt jetzt **schwarz-weiß gestreift** (vorher ziegelrot wie Ascheplatz). Wappen im neuen Kartendesign passend schwarz.
+- Neue Trikotfarbe **rot-weiß gestreift** für SpVgg Rot-Weiß Roth (noch nicht im Spiel, nur im Editor als Vorschlag).
+- Im Editor sind beide Farben auswählbar. Nur Darstellung, keine Regeländerung.
+
+## 11.12.2026: Regeln aus der Absprache Lukas/Simon (eingebaut 12.12.)
+
+- **Kopfballduell nach Flanke:** Angreifer Kopfball + Assist des Flankengebers gegen Verteidiger Kopfball + Strafraumbeherrschung des eigenen Torhüters (Trainer Koschinat weiter +1). Gleichstand: Die Abwehr klärt (keine Präsenz mehr als zweiter Vergleich). Der Kopfball aufs Tor zählt danach nur den Kopfballwert: kein Assist, kein Abzug.
+- **Distanzschuss** (jeder Schuss nicht aus ZO): kein Assist. Die Mitte ist immer gehalten, Schütze und Torhüter wählen nur links oder rechts. Neuer Schritt vor dem Verteilen: Der Torhüter zieht seine Distanzpunkte offen von seinen Feldern links und rechts ab (nicht unter 0). Danach verteilt der Schütze seinen Schusswert. Die Torhüterwerte bleiben, wie sie sind.
+- **Schuss blocken** stoppt jetzt auch den Befreiungsschlag (auch grün) und ist überall erlaubt. **Block** wird im Editor nicht mehr angeboten; auf alten Karten wirkt er noch wie bisher.
+- **Steilpass** geht jetzt auch von links oder rechts vorne in die Mitte vorne.
+- **Slapstick** bleibt im Spiel, wird im Editor aber nicht mehr angeboten. Die betroffenen Karten stehen im Editor unter ToDo.
+- **Editor:** Warnungen für Flanke aus LD/RD, Rückpass in ZD, Diagonalball außerhalb der Abwehr, Vorlage aus der Abwehr, Steilpass aus ZO, Befreiungsschlag jetzt auch im Mittelfeld erlaubt. „-- und erschöpft“ und „-- und Regeneriert“ mit und ohne Ball. Neuer Reiter **Regelfragen**; ToDo-Einträge öffnen per Klick die Karte, den Vorschlag oder eine neue Karte.
+- **Nicht geändert:** Höchstwert für Spielerwerte (Vorschlag 8) ist noch offen.
+- Test (400 Spiele Bot gegen Bot, gleiche Karten, alt → neu): Tore pro Spiel 5,1 → 5,0; Abschlüsse pro Spiel: Schuss aus ZO 9,2 → 7,2 (vorher inkl. Fernschüsse), Distanzschuss 1,7, Kopfball 1,3 → 2,1. 50 Marktwert-Turniere ohne Fehler.
+
+## 12.12.2026: Nachtrag zu den Regeln vom 11.12. (Lukas)
+
+- **Kopfballduell bei Gleichstand wie bisher:** Gleichstand nach Kopfball + Assist gegen Kopfball + Strafraumbeherrschung → Präsenz entscheidet, ist auch die gleich, klärt die Abwehr (wird noch mit Simon geklärt).
+- **Schuss aus ZO und Direktschuss:** Der Torhüter zieht seinen Wert 1 gegen 1 jetzt ebenfalls vorher offen von seinen drei Feldern ab (nicht unter 0), statt ihn von den Schusspunkten abzuziehen. Danach verteilt der Schütze Schusswert + Assist.
+- Test (400 Spiele Bot gegen Bot): Tore pro Spiel 5,0 → 5,4. Grund: Abzüge auf Felder, die schon niedrig sind, verpuffen teilweise (Feld nicht unter 0), der Abzug von den Schusspunkten wirkte immer voll.
+## 12.12.2026: Höchstwert 8 für Spielerwerte (Absprache Lukas/Simon)
+
+- Tempo, Präsenz, Assist, Kopfball und Schuss höchstens 8. Der Editor bietet nur noch 0–8 an und warnt bei höheren Werten.
+- Torhüter laut Absprache vom 11.12.: Felder 0–7, Eigenschaften 0–4, Distanz darf 0 sein. Der Editor warnt entsprechend (vorher: Felder 1–6 „üblich“, Distanz mindestens 1).
+- Betroffen heute: Simakala (Schuss 10), Karim Adeyemi (Tempo 9), Nicole Anyomi (Tempo 9). Sie stehen im Editor unter ToDo › Karten überarbeiten; die Kartenwerte selbst sind noch unverändert.

@@ -74,16 +74,30 @@ def features(c):
 
 
 # Eichung: Formelwert (Spalte 5) ≈ a · Σ Gewicht × Merkmal + b
-xs, ys = [], []
+# Karten, die sich seit der Bewertung geändert haben, passen nicht zur Formelspalte: erst grob eichen,
+# dann diese Ausreißer weglassen und neu eichen.
 formel = {r[1]: num(r[4]) for r in rows('marktwerte.csv')}
-for p in cards['players']:
-    if p['name'] in formel:
-        xs.append(sum(weights.get(k, 0) * v for k, v in features(p).items()))
-        ys.append(formel[p['name']])
-n = len(xs)
-mx, my = sum(xs) / n, sum(ys) / n
-a = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
-b = my - a * mx
+raw = {p['id']: sum(weights.get(k, 0) * v for k, v in features(p).items()) for p in cards['players']}
+
+
+def fit(ids):
+    xs = [raw[i] for i in ids]
+    ys = [formel[byid[i]['name']] for i in ids]
+    n = len(xs)
+    mx, my = sum(xs) / n, sum(ys) / n
+    a = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+    return a, my - a * mx
+
+
+byid = {p['id']: p for p in cards['players']}
+known = [p['id'] for p in cards['players'] if p['name'] in formel]
+a, b = fit(known)
+changed = {i for i in known if abs(a * raw[i] + b - formel[byid[i]['name']]) > 0.05}
+a, b = fit([i for i in known if i not in changed])
+changed = {i for i in known if abs(a * raw[i] + b - formel[byid[i]['name']]) > 0.05}
+# Geänderte Karten: Wert aus der Formel statt aus dem (veralteten) Tauschtest
+for i in changed:
+    players[i] = a * raw[i] + b
 # Euro je Tor: Mio. = 0,5 + perGoal · Wert (über Ersatzniveau)
 pg = [(num(r[6]) - 0.5) / num(r[3]) for r in rows('marktwerte.csv') if num(r[6]) > 0.6]
 per_goal = sum(pg) / len(pg)
@@ -95,4 +109,4 @@ html = (src.replace('/*DATA*/null', json.dumps(cards, ensure_ascii=False, separa
            .replace('/*STAND*/null', json.dumps(stand))
            .replace('/*POS*/null', (Path(__file__).parent / 'positionen.json').read_text(encoding='utf-8')))
 out.write_text(html, encoding='utf-8')
-print(f'gebaut: {out} (Stand {stand}, {len(cards["players"])} Feldspieler, {len(cards["gks"])} Torhüter, Eichung a={a:.5f} b={b:.3f}, {per_goal:.2f} Mio./Tor)')
+print(f'gebaut: {out} (Stand {stand}, seit der Bewertung geändert: {sorted(byid[i]["name"] for i in changed) or "keine"}, {len(cards["players"])} Feldspieler, {len(cards["gks"])} Torhüter, Eichung a={a:.5f} b={b:.3f}, {per_goal:.2f} Mio./Tor)')

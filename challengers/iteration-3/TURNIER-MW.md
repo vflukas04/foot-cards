@@ -29,6 +29,40 @@ Stand 19.11.2026. Eigener Modus in Iteration 3, neben dem Turnier mit Draft. In 
 - Torhüter werden nicht verkauft.
 - Reicht auch kein Verkauf (sehr selten), kauft man die billigste passende Karte trotzdem. Das Minus wird vom nächsten Budget abgezogen.
 
+## Variante 7 · 7 · 7 · 11 (seit 08.12.2026)
+Auswahl in der Übersicht unter „Vorrunden“. Drei Vorrunden 7 gegen 7 (6 Feldspieler + Torhüter) mit wachsendem Budget, Finale wie gehabt 11 gegen 11. Alles andere (Markt, Stapel, offene Karten je Runde, Zwangsverkauf, Torhüter) bleibt gleich.
+
+| Runde | Spiel | offen zu Beginn | Budget | Siegerbonus |
+|---|---|---|---|---|
+| 1 | 7 gegen 7 | 3 Fünftligisten | 25 Mio. | 1,5 Mio. für Runde 2 |
+| 2 | 7 gegen 7 | 3 aus dem Vereinsstapel | 48 Mio. | 1,9 Mio. für Runde 3 |
+| 3 | 7 gegen 7 | 3 Nationalspieler | 62 Mio. | 2,0 Mio. fürs Finale |
+| Finale | 11 gegen 11 | aus allen drei Kadern | 81 Mio. | |
+
+Herleitung (Startwerte, nach den ersten Partien anpassen):
+- **Vorrunden:** gleiches Geld pro Kaderplatz wie in der Standardvariante (3,6 / 6,9 / 8,9 Mio. je Karte, also 25 / 48 / 62 Mio. für 7 Karten). Damit kann man in jeder Runde ungefähr so stark einkaufen wie bisher in derselben Runde.
+- **Finale:** Im Finale stehen wieder 18 Feldspieler zur Wahl, aber mehr billige aus Runde 1 und weniger teure aus Runde 3 als bisher. Das Finalbudget ist so gesetzt, dass es zwischen der billigsten und der teuersten erlaubten Final-Elf an derselben Stelle liegt wie in der Standardvariante (etwa 76 % des Wegs). Bot-Test (120 Turniere): billigste Elf 46 Mio., teuerste 93 Mio., Budget samt Bonus 82 Mio.
+- **Siegerbonus:** etwa 3 % des nächsten Budgets, fürs Finale wie bisher 2 Mio.
+- Bot gegen Bot (je 40–120 Turniere): keine Fehler; Zwangsverkäufe 0,45 pro Turnier (Standard 0,3–0,4), Restgeld wie bisher 1–2 Mio. pro Runde.
+- Im Code: `MWT_VARIANTS.v777` in `engine.js`.
+
+## Trainer (Schalter, seit 08.12.2026)
+Häkchen „mit Trainern“ in der Übersicht. Vor allem anderen wird gedraftet: Wer in Runde 1 nicht zuerst einen Stapel nennt, wählt zuerst einen von fünf Trainern, danach der andere. Der Trainer gilt das ganze Turnier.
+
+Jeder Trainer bringt **zum Anpfiff jedes Spiels einen Token** und hat **eine Fähigkeit**:
+
+| Trainer | Token | Fähigkeit |
+|---|---|---|
+| Tobias Schweinsteiger | rot | Last-Minute: in Schlussphase und Nachspielzeit +1 Punkt auf jeden eigenen Abschluss |
+| Daniel Thioune | grün | Umschaltspiel: +1 Tempo in jedem Tempo-Duell |
+| Claus-Dieter Wollitz | blau | Kampfgeist: +1 Präsenz in jedem Präsenz-Duell |
+| Uwe Koschinat | blau | Lufthoheit: +1 Kopfball in jedem Kopfballduell |
+| Timo Schultz | grün | Halbzeitansprache: zur zweiten Halbzeit sind alle eigenen Spieler wieder frisch |
+
+- Die Duell-Boni gelten für Angriff und Abwehr. Sie stehen im Spielbericht beim Duell („inkl. +1 Trainer“).
+- Bot-Test (je 400 Spiele 11 gegen 11, eine Seite mit Trainer, eine ohne): Tordifferenz pro Spiel für die Seite mit Trainer etwa +0,3 bis +0,4 bei Thioune, Wollitz, Koschinat und Schultz, bei Schweinsteiger nur etwa +0,2. Der Vergleichslauf ohne Trainer ergab −0,1, das ist die Streuung. Schweinsteiger ist damit wahrscheinlich etwas schwächer.
+- Im Code: `COACHES` in `engine.js`. Gespeichert wird der Trainer im Turnier (`mwt.coach`) und für jedes Spiel in der Mannschaft (`teams[s].coach`).
+
 ## Marktwerte
 `src/marktwerte.json`, erzeugt aus `tools/bewertung/ergebnisse` mit `python3 tools/turnier/marktwerte-export.py`. Danach `python3 build.py`. Karten ohne Wert kosten 5 Mio. Ändern sich Karten, die Marktwerte in `tools/bewertung` neu berechnen und exportieren.
 
