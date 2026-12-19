@@ -340,3 +340,9 @@ Test: je 40 Turniere und Transfermarkt-Turniere Bot gegen Bot, 60 Vereinsduelle 
 - Schuss blocken als Standardaktion in ZD statt „--“ bei 9 Spielern mit eher niedrigem Marktwert für ihre Gruppe: Kleinhansl, Agu, Brown, Baku, Linder, Kett, Wamser, Becker, Präsident Pröll. Danach 5,6 je 100 hintere Zonen.
 - Marktwerte dieser 9: +1,5 Mio. (Formelgewicht Schuss blocken in ZD vor „/“). Kleinhansl stand am Mindestwert 0,5; sein Wert vorher lag darunter, die 2,0 sind eher zu hoch. Genauer erst mit neuem Tauschtest.
 - Test (1500 Spiele Bot gegen Bot, gleiche Seeds, alte → neue Karten): Tore pro Spiel 5,25 → 4,91, Schüsse 11,2 → 10,5.
+
+## 19.12.2026: Bot foult nicht mehr in harmlosen Zonen (Bewertung 2)
+
+- Bei der Neubewertung fiel auf: Mannschaften mit Gelb als Einsatzaktion in ZO waren schwächer, als hätten sie die Option gar nicht. Ursache: Der Bot bezahlte, um im eigenen Angriffsdrittel zu foulen, wo der Gegner nur aus seiner Abwehr heraus spielt.
+- Neu: Der Bot bewertet Gelb nach der Zone des Angreifers (ZO 6, LO/RO 5, ZM 3, sonst 0,5 statt immer 6).
+- Test (je 1500 Mannschaften aus dem Bewertungs-Pool, Gelb in ZO als Einsatzaktion ergänzt): Wirkung der Option −0,13 → −0,04 Tore pro Spiel (Rest im Rauschen). Mit echten Karten (2000 Kaderpaare 7 gegen 7) kein messbarer Unterschied, weil Gelb dort selten so steht.
