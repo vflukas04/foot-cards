@@ -1,0 +1,30 @@
+Runde 5: 80000 Paare (60064 gleich teuer, 19936 frei). Maßstab 0.0100 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz -0.002, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.083 Tore (≈ 8.3 Wertpunkte)
+Merkmale mit |z| > 2: 50 von 186
+Merkmal                                   alt     Änderung   z
+D|ZO|1|Gelb                                0.00   -7.24  -18.6
+A|ZM|1|Steilpass                           0.00   -2.64  -13.7
+A|DA|1|Steilpass                           0.00   -2.33  -11.9
+Zusammenspiel|schuss×Schuss-Optionen       1.42 +   0.22   11.2
+A|ZO|1|Schuss                              0.00   -1.74  -10.6
+A|OA|1|Schuss                              0.00   -3.04  -10.2
+A|OA|1|Sprint                              0.00   -2.49   -8.2
+A|ZD|1|Steilpass                           0.00   -2.18   -7.2
+D|ZM|0|Tackling                            6.50 +   1.09    6.3
+A|DA|0|Querpass                            3.52 +   0.58    5.7
+Wert|schuss                                0.50   -0.18   -5.2
+Zusammenspiel|tempo×Tempo-Optionen         0.82 +   0.08    5.2
+D|DA|0|Tackling                            3.79   -0.48   -5.1
+D|ZM|1|Passabfangen                        5.09 +   0.88    4.5
+Wert|kopf                                  0.77 +   0.16    4.3
+A|ZD|0|Dribbling                          12.24 +   1.60    4.0
+D|DA|0|-- und erschöpft                    0.30   -3.26   -3.8
+A|ZD|1|Querpass                            0.20   -1.07   -3.7
+A|ZM|1|Sprint                              0.00   -3.09   -3.7
+A|DA|0|Kerze                               0.20 +   0.73    3.6
+A|DA|0|Dribbling                           3.79 +   0.42    3.6
+D|ZM|0|Passabfangen                       13.69 +   0.66    3.4
+A|DA|0|Seitenwechsel                      -0.53 +   2.81    3.4
+A|ZM|1|Ball sichern                        0.00   -2.58   -3.3
+D|ZD|0|Schuss blocken                     14.91 +   0.67    3.2
