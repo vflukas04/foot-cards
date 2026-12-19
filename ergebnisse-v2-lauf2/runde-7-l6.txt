@@ -1,0 +1,30 @@
+Runde 7: 80000 Paare (59991 gleich teuer, 20009 frei). Maßstab 0.0097 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.004, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.093 Tore (≈ 9.6 Wertpunkte)
+Merkmale mit |z| > 2: 51 von 186
+Merkmal                                   alt     Änderung   z
+D|ZO|1|Gelb                                0.00   -9.08  -22.3
+A|ZM|1|Steilpass                           0.00   -2.62  -13.0
+A|DA|1|Steilpass                           0.00   -2.09  -10.2
+A|ZM|0|Steilpass                          12.06 +   2.10    9.2
+A|ZM|0|Ball sichern                       14.42 +   1.95    7.8
+A|ZM|0|Dribbling                          18.42 +   1.44    7.0
+A|ZM|0|Schuss                             31.34 +   2.74    6.9
+A|ZO|1|Schuss                              0.00   -1.15   -6.7
+Zusammenspiel|tempo×Tempo-Optionen         0.97   -0.11   -6.6
+Wert|schuss                                0.27 +   0.24    6.6
+Zusammenspiel|schuss×Schuss-Optionen       1.66   -0.13   -6.3
+A|OA|1|Sprint                              0.00   -1.92   -6.1
+A|OA|1|Schuss                              0.00   -1.83   -5.9
+A|ZM|0|Querpass                           10.53 +   0.90    5.7
+A|ZD|1|Steilpass                           0.00   -1.45   -4.6
+D|DA|1|Gelb                                0.00   -0.85   -3.9
+D|ZM|0|-- und Regeneriert                  4.32   -3.12   -3.7
+Wert|praesenz                              2.43 +   0.15    3.6
+A|ZM|0|Sprint                              8.86 +   1.28    3.6
+A|ZM|1|Schuss                              4.55 +   1.31    3.6
+D|ZM|0|Gelb                                7.13   -3.09   -3.5
+Wert|tempo                                 1.47 +   0.13    3.5
+A|ZO|1|Dribbling                           0.54 +   2.97    3.5
+D|ZD|0|Schuss blocken                     16.10 +   0.74    3.4
+D|ZD|0|Passabfangen                        7.08 +   0.62    3.1
