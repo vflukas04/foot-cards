@@ -7,6 +7,7 @@ on:
       runde: { type: number, required: true }
       paare: { type: number, required: true }
       lineup: { type: number, default: 6 }
+      ordner: { type: string, default: ergebnisse-v2 }
 permissions:
   contents: write
 jobs:
@@ -84,7 +85,7 @@ jobs:
           else
             git worktree add -q --detach /tmp/erg && cd /tmp/erg && git checkout -q --orphan neu && git rm -rqf . && cd -
           fi
-          cd /tmp/erg && mkdir -p ergebnisse-v2 && cp "$D"/* ergebnisse-v2/ && git add ergebnisse-v2
+          cd /tmp/erg && mkdir -p ${{ inputs.ordner }} && cp "$D"/* ${{ inputs.ordner }}/ && git add ${{ inputs.ordner }}
           git commit -qm "Bewertung 2: Runde ${{ inputs.runde }} (${{ inputs.lineup }} Feldspieler)"
           for t in 1 2 3 4 5; do
             git push -q origin HEAD:refs/heads/bewertung-ergebnisse && break
