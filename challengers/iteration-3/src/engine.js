@@ -1476,7 +1476,11 @@
         if (!row || a.type !== 'choose') return a.type === 'choose' ? 0 : -9;
         const o = row.opts[a.opt];
         let val;
-        if (ph === 'def') val = DEF_BEATS(o.a, st.cur.att.action, st.cur.att.green) ? 6 : 0;
+        if (ph === 'def') {
+          val = DEF_BEATS(o.a, st.cur.att.action, st.cur.att.green) ? 6 : 0;
+          // Gelb lohnt nur, wo der Angriff gefährlich ist (Zone aus Sicht des Angreifers); sonst kostet das Foul nur die Karte
+          if (val && o.a === 'Gelb') val = ({ ZO: 6, LO: 5, RO: 5, ZM: 3 })[st.cur.att.zone] ?? 0.5;
+        }
         else val = ({ 'Schuss': 5, 'Kopfball': 4, 'Vorlage': 4, 'Flanke': 3, 'Steilpass': 3, 'Sprint': 3, 'Dribbling': 3, 'Diagonalball': 3, 'Seitenwechsel': 2.5, 'Querpass': 2, 'Ball sichern': 2, 'Rückpass': 1, 'Slapstick': 1.5, 'Kerze': 1, 'Befreiungsschlag': .5, 'Fehlpass': -3, 'Ballverlust': -3 })[o.a] ?? 0;
         const cost = a.pay === 'exhaust' ? 1.5 : a.pay === 'token' ? 1 : a.pay === 'both' ? 2.5 : 0;
         return val + (o.g ? 1 : 0) - cost + Math.random();
