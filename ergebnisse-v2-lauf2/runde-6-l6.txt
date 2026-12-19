@@ -1,0 +1,30 @@
+Runde 6: 80000 Paare (60228 gleich teuer, 19772 frei). Maßstab 0.0096 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.004, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.085 Tore (≈ 8.8 Wertpunkte)
+Merkmale mit |z| > 2: 56 von 186
+Merkmal                                   alt     Änderung   z
+D|ZO|1|Gelb                                0.00   -8.82  -21.7
+A|ZM|1|Steilpass                           0.00   -3.17  -15.7
+A|DA|1|Steilpass                           0.00   -2.62  -12.8
+A|OA|1|Sprint                              0.00   -2.98   -9.3
+A|OA|1|Schuss                              0.00   -2.57   -8.2
+D|ZO|0|Passabfangen                       10.48 +   1.53    7.2
+A|ZD|1|Steilpass                           0.00   -2.00   -6.3
+A|ZO|1|Schuss                              0.00   -0.94   -5.4
+A|ZM|0|Flanke                             21.69 +   2.73    4.9
+Zusammenspiel|tempo×Tempo-Optionen         0.90 +   0.07    4.3
+A|DA|0|Kerze                               0.93 +   0.88    4.2
+A|ZO|0|Schuss                             11.74 +   0.73    4.2
+D|ZM|1|Gelb                                0.00   -1.16   -4.2
+A|DA|1|Sprint                              0.00   -3.44   -3.9
+D|DA|1|Passabfangen                        0.02 +   0.65    3.9
+A|OA|1|Querpass                            0.00   -1.06   -3.7
+D|ZM|0|Passabfangen                       14.35 +   0.71    3.5
+A|DA|0|Steilpass                           0.56   -1.67   -3.5
+A|ZM|0|-- und Regeneriert                  1.65 +   2.98    3.4
+A|ZM|1|Querpass                            1.15   -0.77   -3.2
+D|DA|1|Gelb                                0.00   -0.71   -3.2
+A|DA|1|Querpass                            0.27 +   0.80    3.1
+D|ZM|0|-- und Regeneriert                  1.73 +   2.59    3.1
+A|ZO|1|Querpass                            0.00   -1.68   -3.0
+Wert|kopf                                  0.92 +   0.11    3.0
