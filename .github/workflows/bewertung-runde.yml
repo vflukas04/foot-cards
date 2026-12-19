@@ -61,8 +61,10 @@ jobs:
           path: tools/bewertung/daten
           merge-multiple: true
       - name: Auswerten
+        id: aus
         working-directory: tools/bewertung
         run: |
+          echo "next=$(( ${{ inputs.runde }} + 1 ))" >> "$GITHUB_OUTPUT"
           [ -f daten/g2-r${{ inputs.runde }}.json ] || node v2/kalib.js start
           mkdir -p bericht
           LINEUP=${{ inputs.lineup }} node --max-old-space-size=6000 v2/kalib.js auswerten ${{ inputs.runde }} | tee bericht/runde-${{ inputs.runde }}-l${{ inputs.lineup }}.txt
@@ -70,8 +72,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ inputs.lineup == 6 }}
         with:
-          name: 'gewichte-r${{ inputs.runde + 1 }}'
-          path: tools/bewertung/daten/g2-r${{ inputs.runde + 1 }}.json
+          name: 'gewichte-r${{ steps.aus.outputs.next }}'
+          path: tools/bewertung/daten/g2-r${{ steps.aus.outputs.next }}.json
           retention-days: 7
       - name: Bericht auf den Branch bewertung-ergebnisse
         run: |
