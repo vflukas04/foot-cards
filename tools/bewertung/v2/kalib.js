@@ -7,7 +7,8 @@
 const fs = require('fs'), path = require('path');
 const S = require('../sim'), M = require('../merkmale'), E = require('./erlaubt');
 const D = path.join(__dirname, '../daten');
-const LINEUP = 6, TOL = 0.01, ANTEIL_FREI = 0.25;
+// LINEUP=10 (11 gegen 11) für den Übertragungs-Check; Dateien bekommen dann das Kürzel „-11“
+const LINEUP = +(process.env.LINEUP || 6), TAG = LINEUP === 6 ? '' : `-${LINEUP + 1}`, TOL = 0.01, ANTEIL_FREI = 0.25;
 const cmd = process.argv[2];
 
 // Merkmale, die nicht negativ werden dürfen: Einsatzaktionen (freiwillig), Grün, Token
@@ -34,7 +35,7 @@ if (cmd === 'lauf') {
   const W = JSON.parse(fs.readFileSync(path.join(D, `g2-r${runde}.json`), 'utf8')).w;
   const F = pool.map(c => M.features(c)), V = F.map(f => wert(f, W));
   const gks = S.CARDS.gks.map(g => g.id);
-  const out = fs.createWriteStream(path.join(D, `k2-r${runde}-${von}.jsonl`));
+  const out = fs.createWriteStream(path.join(D, `k2${TAG}-r${runde}-${von}.jsonl`));
   for (let i = von; i < von + n; i++) {
     const r = S.seeded(runde * 1000003 + i * 7 + 11), pick = () => Math.floor(r() * pool.length);
     const A = new Set(); while (A.size < LINEUP) A.add(pick());
@@ -65,7 +66,7 @@ if (cmd === 'lauf') {
 if (cmd === 'auswerten') {
   const runde = +process.argv[3];
   const W = JSON.parse(fs.readFileSync(path.join(D, `g2-r${runde}.json`), 'utf8')).w;
-  const rows = fs.readdirSync(D).filter(f => f.startsWith(`k2-r${runde}-`)).flatMap(f => fs.readFileSync(path.join(D, f), 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)));
+  const rows = fs.readdirSync(D).filter(f => f.startsWith(`k2${TAG}-r${runde}-`)).flatMap(f => fs.readFileSync(path.join(D, f), 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)));
   const gleich = rows.filter(x => !x.frei), frei = rows.filter(x => x.frei);
   // Maßstab: Tore je Wertpunkt aus den freien Paaren
   const mx = frei.reduce((s, x) => s + x.dV, 0) / frei.length, my = frei.reduce((s, x) => s + x.d, 0) / frei.length;
@@ -87,7 +88,7 @@ if (cmd === 'auswerten') {
   // Neue Gewichte (Wertpunkte): w + β/g, gedämpft; Nebenbedingungen
   const ETA = 0.7, Wn = { ...W };
   for (let a = 0; a < K; a++) { const k = keys[a]; const alt = k in W ? W[k] : M.prior(k); let neu = alt + ETA * beta[a] / g; if (nieNegativ(k)) neu = Math.max(0, neu); Wn[k] = +neu.toFixed(3); }
-  fs.writeFileSync(path.join(D, `g2-r${runde + 1}.json`), JSON.stringify({ runde: runde + 1, g, paare: rows.length, w: Wn }, null, 1));
+  if (!TAG) fs.writeFileSync(path.join(D, `g2-r${runde + 1}.json`), JSON.stringify({ runde: runde + 1, g, paare: rows.length, w: Wn }, null, 1));
   // Bericht
   const sdG = Math.sqrt(gleich.reduce((s, x) => s + x.d * x.d, 0) / gleich.length);
   console.log(`Runde ${runde}: ${rows.length} Paare (${gleich.length} gleich teuer, ${frei.length} frei). Maßstab ${(g).toFixed(4)} Tore je Wertpunkt.`);

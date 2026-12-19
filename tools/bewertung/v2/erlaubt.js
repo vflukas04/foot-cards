@@ -12,8 +12,8 @@ const ANGRIFF = {
   'Vorlage': ['OA', 'ZO', 'ZM'],
   'Diagonalball': ['ZD'],
   'Befreiungsschlag': ['ZM', 'DA', 'ZD'],
-  'Kerze': ['ZO', 'ZM', 'DA', 'ZD'],          // OA offen
-  'Seitenwechsel': ['OA', 'DA'],              // ZO, ZM, ZD offen
+  'Kerze': ALLE,
+  'Seitenwechsel': ['OA', 'DA'],              // nur auf Außenfeldern (19.12.)
   'Ballverlust': ALLE, 'Fehlpass': ALLE,      // nur als Standardaktion
   '--': ALLE, '-- und erschöpft': ALLE, '-- und Regeneriert': ALLE,
 };

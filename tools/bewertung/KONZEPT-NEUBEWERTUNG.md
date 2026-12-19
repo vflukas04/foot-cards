@@ -4,7 +4,7 @@ Stand 18.12.2026, Entwurf zur Abstimmung (Lukas, Simon). Grundlage ist das Verfa
 
 ## Voraussetzungen
 Vor dem Rechnen muss der Regelstand fest sein, sonst stimmen die Werte nach der nächsten Änderung nicht mehr:
-- „Grüne Aktionen stoppt nur Gelb“ (PR #78, gemergt 18.12.).
+- „Grüne Aktionen stoppt nur Gelb“ (PR #78, gemergt 18.12.), Block ersetzt und mehr Schuss blocken (PR #79, gemergt 19.12.).
 - Aktionsregeln vom 11.12. (siehe unten), Höchstwert 8, Torhüter-Regeln vom 12.12.
 - Empfehlung: Rechnen ja, aber neue Marktwerte erst **nach dem ersten Echttest** einspielen. Bis dahin ändern sich keine Karten.
 
@@ -42,7 +42,7 @@ Grob 100.000 Spiele je Runde, 6–10 Runden, dazu Tauschtest: auf den 2 Kernen h
 - **Streuung**: Ein Spiel streut um etwa 2,3 Tore. Für 0,05 Tore Unterschied braucht es rund 10.000 Spiele je Vergleich; daher die großen Zahlen.
 - **Regelstand einfrieren**: Jede Regeländerung während der Rechnung macht sie ungültig. Der Lauf merkt sich den Stand (Build).
 
-## Aktionsliste je Zonenklasse (Lesart der Beschlüsse vom 11.12., bitte prüfen)
+## Aktionsliste je Zonenklasse (Beschlüsse 11.12., ergänzt 19.12.)
 | Aktion | OA | ZO | ZM | DA | ZD | Bemerkung |
 |---|---|---|---|---|---|---|
 | Querpass, Dribbling, Ball sichern, „--“ | ja | ja | ja | ja | ja | |
@@ -54,8 +54,8 @@ Grob 100.000 Spiele je Runde, 6–10 Runden, dazu Tauschtest: auf den 2 Kernen h
 | Vorlage | ja | ja | ja | nein | nein | immer nach ZO mit Schuss |
 | Diagonalball | nein | nein | nein | nein | ja | nur noch aus ZD |
 | Befreiungsschlag | nein | nein | ja | ja | ja | |
-| Kerze | ? | ja | ja | ja | ja | OA offen |
-| Seitenwechsel | ja | ? | ? | ja | ? | offen |
+| Kerze | ja | ja | ja | ja | ja | |
+| Seitenwechsel | ja | nein | nein | ja | nein | nur auf Außenfeldern |
 | „-- und erschöpft“ / „-- und regeneriert“ | ja | ja | ja | ja | ja | Angriff und Abwehr |
 | Ballverlust / Fehlpass | ja | ja | ja | ja | ja | negativ |
 | Slapstick, Block | nein | nein | nein | nein | nein | raus |
@@ -71,7 +71,7 @@ Grob 100.000 Spiele je Runde, 6–10 Runden, dazu Tauschtest: auf den 2 Kernen h
 ## Offen
 - Gewicht der Einsatzaktionen bei den Häufigkeiten: ⅓ (Annahme).
 - Rechnen per GitHub-Action?
-- Hauptgröße 7 gegen 7 (Turnier) mit Stichprobe 11 gegen 11?
+- Hauptgröße 7 gegen 7 (Absprache 19.12.); Prüfung, ob sich die Werte 1:1 auf 11 gegen 11 übertragen (11 gegen 11 bleibt Standard).
 
 ## Stand 19.12. (erste Schritte)
 - **Bots (Schritt 3):** Kosten fürs Erschöpfen und für Token getestet (je 1500 Kaderpaare 7 gegen 7, Seiten getauscht). Die heutigen Werte (1,5 / 1) sind am besten; mehr wie weniger Zahlen ist schlechter (−0,03 bis −0,17 Tore pro Spiel). Kein Nachtrainieren nötig. Spielarchiv (6 Partien): Im Angriff wählt ihr die Einsatzaktion in 36 % der Fälle mit zwei Optionen, der Bot in 16 %; in der Abwehr 22 % gegen 27 %. Kleine Stichprobe (±9 Prozentpunkte).
