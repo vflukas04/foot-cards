@@ -1,0 +1,30 @@
+Runde 4: 80000 Paare (59920 gleich teuer, 20080 frei). Maßstab 0.0105 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.004, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.083 Tore (≈ 7.9 Wertpunkte)
+Merkmale mit |z| > 2: 49 von 186
+Merkmal                                   alt     Änderung   z
+D|ZO|1|Gelb                                0.00   -7.65  -20.6
+A|ZM|1|Steilpass                           0.00   -2.04  -11.1
+A|DA|1|Steilpass                           0.00   -2.02  -10.7
+A|ZO|1|Schuss                              0.00   -1.44   -9.2
+A|OA|1|Sprint                              0.00   -2.31   -8.0
+D|DA|0|Tackling                            3.09 +   0.70    7.9
+Wert|schuss                                0.27 +   0.23    7.1
+A|ZM|0|Schuss                             28.64 +   2.50    6.9
+A|OA|1|Schuss                              0.00   -1.94   -6.8
+D|DA|1|Gelb                                1.06   -1.31   -6.5
+A|ZM|0|Querpass                            9.90 +   0.92    6.3
+A|ZD|1|Steilpass                           0.00   -1.84   -6.3
+A|ZM|0|Steilpass                          11.92 +   1.27    6.1
+A|DA|1|Sprint                              0.00   -3.23   -4.1
+Zusammenspiel|schuss×Schuss-Optionen       1.49   -0.07   -3.8
+A|ZM|0|Vorlage                            24.33 +   2.95    3.7
+A|ZO|0|-- und Regeneriert                  1.48 +   2.82    3.5
+A|ZM|0|Dribbling                          17.40 +   0.61    3.3
+A|ZM|1|Schuss                              4.45 +   1.06    3.2
+Zusammenspiel|tempo×Tempo-Optionen         0.78 +   0.05    3.1
+D|ZM|0|-- und Regeneriert                  1.18 +   2.21    2.8
+A|ZM|1|Vorlage                             1.98 +   0.90    2.8
+A|ZM|1|Flanke                              0.15   -1.03   -2.8
+A|ZO|0|Schuss                             10.95 +   0.43    2.7
+D|ZM|0|Tackling                            6.95   -0.45   -2.7
