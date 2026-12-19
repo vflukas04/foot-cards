@@ -27,10 +27,9 @@ Sehr viele hypothetische Spieler werden nach den Ziel-Häufigkeiten gebaut. Dann
    - Auswertung: Tordifferenz gegen den Unterschied der Merkmalssummen. Jedes Merkmal mit Wirkung ist falsch bepreist; Gewicht entsprechend anpassen (gedämpft, mit Unsicherheit).
    - Abbruch, wenn kein Merkmal mehr deutlich wirkt und gleich teure Mannschaften im Prüfpool innerhalb von 8 % liegen. Erwartet: 6–10 Runden.
 6. **Nebenbedingungen**: Einsatzaktionen nie negativ (sie sind freiwillig). Negativ dürfen nur Standardaktionen sein, die schaden: Ballverlust, Fehlpass, „-- und erschöpft“. Keine Untergrenze für Marktwerte (vorerst offen).
-7. **Zusammensetzung prüfen**: Sind Mannschaften aus Stars und Lückenfüllern gleich stark wie ausgeglichene? Am 25.11. schnitten sie schlechter ab. Wenn ja, die Umrechnung in Euro nicht linear machen (Stars teurer).
-8. **Torhüter**: xG mit neuem Schussmix und den Regeln vom 12.12., Ausstrahlung neu. Im Mannschaftstest mitlaufen lassen (verschiedene Torhüter), damit Torhüter- und Feldspieler-Euro zusammenpassen.
-9. **Prüfung an echten Karten**: Tauschtest aller echten Karten gegen die Formel; gleich teure echte Mannschaften; Stichprobe 11 gegen 11.
-10. **Euro**: durchschnittliche VfL-Karte = 5 Mio. Danach Marktwert-Bereiche je Stufe und Nachholbedarf (Editor-Todos, Häufigkeits-Warnung je Vereinsdeck).
+7. **Torhüter**: xG mit neuem Schussmix und den Regeln vom 12.12., Ausstrahlung neu. Im Mannschaftstest mitlaufen lassen (verschiedene Torhüter), damit Torhüter- und Feldspieler-Euro zusammenpassen.
+8. **Prüfung an echten Karten**: Tauschtest aller echten Karten gegen die Formel; gleich teure echte Mannschaften; Stichprobe 11 gegen 11.
+9. **Euro**: durchschnittliche VfL-Karte = 5 Mio. Danach Marktwert-Bereiche je Stufe und Nachholbedarf (Editor-Todos, Häufigkeits-Warnung je Vereinsdeck).
 
 ## Rechenzeit
 Grob 100.000 Spiele je Runde, 6–10 Runden, dazu Tauschtest: auf den 2 Kernen hier 6–10 Stunden. Vorschlag: als GitHub-Action im Repo laufen lassen (für öffentliche Repos kostenlos, bis 6 Stunden je Lauf, mehrere Läufe parallel). Ergebnisse landen als Datei im Repo, Simon kann es selbst wieder anstoßen.
@@ -67,6 +66,7 @@ Grob 100.000 Spiele je Runde, 6–10 Runden, dazu Tauschtest: auf den 2 Kernen h
 - Positionen bleiben wie bisher.
 - Einsatzaktionen nie negativ.
 - Keine Untergrenze für Marktwerte, vorerst offen.
+- Grundsatz: gleich teuer = gleich stark. Kein eigener Schritt für Star-/Lückenfüller-Mannschaften; das mittelt sich über die gelosten Mannschaften (19.12.).
 
 ## Offen
 - Gewicht der Einsatzaktionen bei den Häufigkeiten: ⅓ (Annahme).
