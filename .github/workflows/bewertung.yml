@@ -1,0 +1,52 @@
+# Kalibrierung der Marktwerte (Bewertung 2, tools/bewertung/KONZEPT-NEUBEWERTUNG.md).
+# Start: Push auf den Branch bewertung-lauf oder „Run workflow“ im Reiter Actions.
+# 8 Runden 7 gegen 7 mit je 80.000 Paaren, danach Prüfrunde 7 gegen 7 und Übertragungs-Check 11 gegen 11 mit den fertigen Gewichten.
+# Berichte und Gewichte landen auf dem Branch bewertung-ergebnisse (Ordner ergebnisse-v2).
+name: Bewertung – Kalibrierung
+on:
+  push:
+    branches: [bewertung-lauf]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: bewertung, cancel-in-progress: false }
+jobs:
+  r0:
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 0, paare: 80000 }
+  r1:
+    needs: r0
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 1, paare: 80000 }
+  r2:
+    needs: r1
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 2, paare: 80000 }
+  r3:
+    needs: r2
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 3, paare: 80000 }
+  r4:
+    needs: r3
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 4, paare: 80000 }
+  r5:
+    needs: r4
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 5, paare: 80000 }
+  r6:
+    needs: r5
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 6, paare: 80000 }
+  r7:
+    needs: r6
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 7, paare: 80000 }
+  pruef7:
+    needs: r7
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 8, paare: 80000 }
+  pruef11:
+    needs: r7
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 8, paare: 16000, lineup: 10 }
