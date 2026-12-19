@@ -83,3 +83,15 @@ Grob 100.000 Spiele je Runde, 6–10 Runden, dazu Tauschtest: auf den 2 Kernen h
 - Restliche Fehlbewertung je Mannschaft: 0,15 → 0,075 Tore nach Runde 1, danach Plateau (0,07–0,085). Weitere Runden bringen nichts mehr.
 - Ursache des Plateaus: 34 Einsatzaktionen hängen an der Untergrenze 0 und wollen negativ werden. Direkte Tauschtests: Steilpass als Einsatzaktion in ZM ist neutral (+0,01 ± 0,06); der negative Wert im Pool kommt daher, dass sich alle Einsatzaktionen einer Mannschaft dieselben Erschöpfungen und Token teilen (abnehmender Zusatznutzen, linear nicht abbildbar). Gelb als Einsatzaktion in ZO war echt schädlich (−0,13), weil der Bot dort foulte: Bot-Fix PR #81 (−0,04 danach).
 - 11 gegen 11 mit den Gewichten aus 7 gegen 7: Restfehlbewertung 0,13 Tore je Mannschaft, also etwa doppelt so viel wie im 7 gegen 7 bei 10 statt 6 Feldspielern. Auffällig: Tackling in ZM ist im 11 gegen 11 weniger wert, Schusswert ebenfalls.
+
+## Lauf 3 (20.12.2026)
+Befund aus Lauf 2, per direktem Gegentest bestätigt (gleiche Mannschaft mit/ohne Merkmal, je 1.500 Paare):
+- Token hatten einen festen Wert, egal an welcher Aktion sie hängen. Man bekommt sie aber nur, wenn man genau diese Aktion spielt. Köhlers Zeile „– / Gelb“ vorne mit B, G, R: Modell 12,7 WP, gemessen −0,5 ± 1,7 WP.
+- Alle Pool-Karten mit Gelb vorne als Einsatz waren Kopien dieser einen Zeile (Typ 6er, immer B, G, R); Gelb und Token ließen sich nicht trennen.
+- Der Schusswert-Bonus galt für Standard- und Einsatz-Schuss gleich; deshalb wollte der Grundwert des Einsatz-Schusses unter 0. In der Summe stimmte der Wert (Einsatz-Schuss vorne: Modell 5,8 WP, gemessen 7,3 ± 1,8 WP).
+
+Änderungen:
+1. Token je Farbe getrennt nach Standard- und Einsatzaktion (`v2/merkmale2.js`).
+2. Zusammenspiel Schuss-/Tempowert × Optionen ebenso getrennt.
+3. Pool: Token immer je Option ausgeschrieben; jede erlaubte Kombination in 150 zufällige Karten aller Typen eingesetzt, mit zufälligen Token, und jede Kombination auf mindestens 50 Karten mit Token aufgefüllt; Gewicht einer Vorlage höchstens 3.
+4. Start mit den Endgewichten von Lauf 2 (`v2/start-lauf3.json`), danach 8 Runden, Prüfrunden 7 gg 7 und 11 gg 11, dazu ein direkter Gegentest für 16 Merkmale (`v2/ab.js`).

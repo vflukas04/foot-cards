@@ -1,11 +1,11 @@
 // Kalibrierung mit gleich teuren Mannschaften (Bewertung 2, Konzept Schritt 5).
-//   node v2/kalib.js start                         → daten/g2-r0.json (Startwerte: gelernt 25.11., sonst Bauchgefühl)
+//   node v2/kalib.js start                         → daten/g2-r0.json (Startwerte: Endgewichte Lauf 2, sonst gelernt 25.11./Bauchgefühl)
 //   node v2/kalib.js lauf <runde> <von> <anzahl>    → daten/k2-r<runde>-<von>.jsonl (Spielpaare)
 //   node v2/kalib.js auswerten <runde>              → Bericht, daten/g2-r<runde+1>.json
 // Ein Paar: Mannschaft A (6 Feldspieler aus dem Pool), Mannschaft B mit gleichem Gesamtwert (±1 %), gleicher Torhüter,
 // beide Seiten gespielt (gleiche Zufallszahlen). 25 % der Paare ohne Angleichen, um den Maßstab (Tore je Wertpunkt) zu messen.
 const fs = require('fs'), path = require('path');
-const S = require('../sim'), M = require('../merkmale'), E = require('./erlaubt');
+const S = require('../sim'), M = require('./merkmale2'), E = require('./erlaubt');
 const D = path.join(__dirname, '../daten');
 // LINEUP=10 (11 gegen 11) für den Übertragungs-Check; Dateien bekommen dann das Kürzel „-11“
 const LINEUP = +(process.env.LINEUP || 6), TAG = LINEUP === 6 ? '' : `-${LINEUP + 1}`, TOL = 0.01, ANTEIL_FREI = 0.25;
@@ -14,6 +14,9 @@ const cmd = process.argv[2];
 // Merkmale, die nicht negativ werden dürfen: Einsatzaktionen (freiwillig), Grün, Token
 const nieNegativ = k => /^[AD]\|[A-Z]+\|1\|/.test(k) || k.startsWith('grün') || k.startsWith('Token');
 function startwerte() {
+  // Lauf 3: Start mit den Endgewichten von Lauf 2 (v2/start-lauf3.json), auf die neuen Merkmale übertragen
+  const f = path.join(__dirname, 'start-lauf3.json');
+  if (fs.existsSync(f)) { const w = M.uebertrage(JSON.parse(fs.readFileSync(f, 'utf8')).w); for (const k in w) if (nieNegativ(k) && w[k] < 0) w[k] = 0; return w; }
   const w = {};
   const csv = fs.readFileSync(path.join(__dirname, '../ergebnisse/gewichte.csv'), 'utf8').trim().split('\n').slice(1);
   for (const l of csv) { const [k, , g] = l.split(';'); w[k] = +g.replace(',', '.'); }
