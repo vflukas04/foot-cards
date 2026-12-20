@@ -51,7 +51,7 @@ Grob 100.000 Spiele je Runde, 6–10 Runden, dazu Tauschtest: auf den 2 Kernen h
 | Flanke | ja | nein | ja | nein | nein | aus DA raus |
 | Schuss | sehr selten | ja | ja | nein | nein | |
 | Vorlage | ja | ja | ja | nein | nein | immer nach ZO mit Schuss |
-| Diagonalball | nein | nein | nein | nein | ja | nur noch aus ZD |
+| Diagonalball | nein | nein | nein | ja | ja | aus der Abwehr: LD, ZD, RD (Klarstellung 20.12.; Bewertung 2 hatte DA nicht im Pool, Gegentest 20.12.: aus LD als Standard 0,0 ± 1,2 WP gegenüber Querpass, als Einsatz 0,1 ± 1,3 WP, passt zu den Gewichten) |
 | Befreiungsschlag | nein | nein | ja | ja | ja | |
 | Kerze | ja | ja | ja | ja | ja | |
 | Seitenwechsel | ja | nein | nein | ja | nein | nur auf Außenfeldern |
