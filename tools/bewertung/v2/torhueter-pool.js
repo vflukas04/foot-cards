@@ -10,10 +10,12 @@ const VON = +process.argv[2] || 0, SCHRITT = +process.argv[3] || 1, ANZ = +proce
 const LINEUP = +(process.env.LINEUP || 6);
 const { pool } = JSON.parse(fs.readFileSync(path.join(D, 'pool2.json'), 'utf8'));
 const REF = { id: 'KREF', name: 'Referenz', pos: 'TW', nr: 1, col: 'grau', club: 'dfb', fields: [3, 3, 3], dist: 1, ovo: 1, box: 1, aura: 1 };
-// Zufallstorhüter: Felder 2–5, Distanz 0–4, 1 gegen 1 0–3, Strafraum 0–3, Ausstrahlung 0–2 (Bereich der echten Karten)
+// Zufallstorhüter (20.12.): Felder 1–7, meist 2–5 (1: 4 %, 2–5: je 20 %, 6: 10 %, 7: 6 %); Distanz, 1 gegen 1, Strafraum,
+// Ausstrahlung je 0–4 gleichverteilt
 const rz = S.seeded(4711), int = (a, b) => a + Math.floor(rz() * (b - a + 1));
+const feld = () => { const u = rz(); return u < 0.04 ? 1 : u < 0.84 ? 2 + Math.floor((u - 0.04) / 0.2) : u < 0.94 ? 6 : 7; };
 const KS = [];
-for (let i = 0; i < ANZ; i++) KS.push({ id: 'KZ' + i, name: 'Zufall ' + i, pos: 'TW', nr: 1, col: 'grau', club: 'dfb', fields: [int(2, 5), int(2, 5), int(2, 5)], dist: int(0, 4), ovo: int(0, 3), box: int(0, 3), aura: int(0, 2) });
+for (let i = 0; i < ANZ; i++) KS.push({ id: 'KZ' + i, name: 'Zufall ' + i, pos: 'TW', nr: 1, col: 'grau', club: 'dfb', fields: [feld(), feld(), feld()], dist: int(0, 4), ovo: int(0, 4), box: int(0, 4), aura: int(0, 4) });
 S.setExtra(pool, [REF, ...KS]);
 const echte = S.CARDS.gks.filter(g => !g.id.startsWith('K')).map(g => g.id);
 for (let i = VON; i < ANZ; i += SCHRITT) {
