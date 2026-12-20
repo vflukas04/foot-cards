@@ -570,7 +570,9 @@ function werteHtml(){
 function todoHtml(regeln){
   const all = Object.entries(app.todos).filter(([, t]) => !t.hidden && isRegel(t) === !!regeln);
   const ord = ([, a], [, b]) => (a.done - b.done) || ((a.order ?? a.at) - (b.order ?? b.at));
-  const cats = [...new Set(all.map(([, t]) => t.cat || 'Allgemein'))];
+  // Reihenfolge der Kategorien: was vor dem Druck erledigt sein muss zuerst, „Nach dem Druck“ zuletzt (20.12.)
+  const CAT_ORD = c => c === 'Vor dem Druck' ? 0 : c === 'Neue VfL-Spieler' ? 1 : c.startsWith('Nach dem Druck') ? 9 : 5;
+  const cats = [...new Set(all.map(([, t]) => t.cat || 'Allgemein'))].sort((a, b) => CAT_ORD(a) - CAT_ORD(b));
   const row = ([id, t]) => { const hp = todoProp(t);
     const go = todoTarget(t), goTxt = !go ? '' : go.kind === 'new' ? 'Karte anlegen' : go.kind === 'prop' ? 'Vorschlag öffnen' : 'Karte öffnen';
     return `<article class="item td${t.done ? ' done' : ''}"><div class="tdl"><input type="checkbox" data-tdcheck="${esc(id)}"${t.done ? ' checked' : ''}${app.canWrite ? '' : ' disabled'} aria-label="${esc(t.text)} erledigt"><span>${go ? `<button type="button" class="tdgo" data-tdopen="${esc(id)}" title="${goTxt}"><b>${esc(t.text)}</b></button>` : `<b>${esc(t.text)}</b>`}${t.note ? `<small>${esc(t.note)}</small>` : ''}<small>${t.done ? `erledigt von ${PEOPLE[t.doneBy] || 'Claude'} · ${ago(t.doneAt)}` : `angelegt von ${PEOPLE[t.by] || 'Claude'}`}</small></span></div>
