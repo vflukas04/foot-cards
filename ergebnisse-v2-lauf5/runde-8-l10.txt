@@ -1,0 +1,30 @@
+Runde 8: 48000 Paare (36048 gleich teuer, 11952 frei). Maßstab 0.0085 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.027, Streuung 1.31
+Restliche Fehlbewertung je Mannschaft: 0.082 Tore (≈ 9.6 Wertpunkte)
+Merkmale mit |z| > 2: 51 von 199
+Merkmal                                   alt     Änderung   z
+Wert|assist                                0.45   -0.37   -6.2
+Zusammenspiel|assist×Flanke-Optionen       0.96 +   0.33    5.3
+D|ZO|1|Gelb                                0.00   -3.49   -4.9
+A|OA|0|Flanke                              6.03   -1.17   -4.7
+A|OA|1|Schuss                              0.00   -1.94   -4.6
+D|ZM|0|Tackling                            8.91   -1.20   -4.5
+A|DA|0|Dribbling                           4.50 +   0.78    4.4
+A|ZM|0|Dribbling                          20.89   -1.26   -4.2
+A|ZM|0|Schuss                             31.72   -2.27   -4.2
+A|OA|1|Flanke                              0.45   -0.75   -4.1
+Zusammenspiel|assist×Vorlage-Einsatz       0.14 +   0.33    4.0
+D|DA|0|Tackling                            3.60 +   0.57    4.0
+Zusammenspiel|assist×ZO-Halten-Optionen   -0.04 +   0.30    3.9
+A|ZO|0|Vorlage                             7.91 +   1.02    3.9
+A|ZM|0|Querpass                           10.77   -0.88   -3.8
+A|ZO|0|Querpass                            1.22 +   1.55    3.6
+A|ZM|0|Flanke                             22.04   -2.19   -3.5
+A|ZM|1|Flanke                              0.00   -1.96   -3.5
+D|ZO|1|Tackling                            1.40   -2.12   -3.4
+D|OA|0|Passabfangen                        4.13 +   0.84    3.4
+A|OA|0|Dribbling                           3.54 +   0.52    3.4
+A|ZO|1|Schuss                              0.11   -0.83   -3.4
+D|ZM|0|Passabfangen                       17.38   -0.95   -3.3
+D|ZM|1|Schuss blocken                      4.40   -4.03   -3.3
+Zusammenspiel|assist×Flanke-Einsatz        0.31 +   0.14    3.1
