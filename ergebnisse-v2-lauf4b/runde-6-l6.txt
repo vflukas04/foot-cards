@@ -1,0 +1,30 @@
+Runde 6: 80000 Paare (60228 gleich teuer, 19772 frei). Maßstab 0.0087 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz -0.000, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.047 Tore (≈ 5.4 Wertpunkte)
+Merkmale mit |z| > 2: 37 von 191
+Merkmal                                   alt     Änderung   z
+A|OA|1|Schuss                              0.00   -1.72   -5.3
+D|ZO|1|Gelb                                0.00   -2.52   -4.9
+A|OA|1|Sprint                              0.00   -1.66   -4.8
+Zusammenspiel|tempo×Tempo-Einsatz          0.28 +   0.23    4.1
+A|ZO|1|Schuss                              0.42   -0.77   -4.0
+Zusammenspiel|schuss×Schuss-Einsatz        1.30 +   0.12    3.9
+D|DA|0|Tackling                            3.82 +   0.42    3.9
+A|DA|1|Sprint                              0.00   -3.38   -3.6
+A|DA|0|Rückpass                            2.66   -1.98   -3.2
+A|ZO|0|Fehlpass                           -3.13 +   2.89    3.1
+D|DA|0|-- und Regeneriert                  1.25 +   1.37    3.0
+A|ZM|0|Querpass                           10.22 +   0.52    2.9
+D|ZD|1|Ballgewinn                          7.56   -0.71   -2.9
+A|ZO|0|-- und Regeneriert                  0.84 +   2.76    2.8
+A|DA|0|Ball sichern                       -0.08   -0.79   -2.8
+D|OA|0|Schuss blocken                     -0.94 +   2.51    2.6
+A|ZD|1|Querpass                            1.11   -0.95   -2.6
+D|OA|1|Schuss blocken                      1.59   -2.46   -2.5
+D|OA|0|-- und erschöpft                   -0.07   -2.48   -2.5
+Wert|assist                                1.10 +   0.12    2.5
+A|ZD|0|Dribbling                          16.18   -1.03   -2.5
+A|ZM|0|Ball sichern                       15.23 +   0.68    2.4
+D|ZD|1|Gelb                                2.16 +   1.56    2.4
+D|ZO|1|Tackling                            0.83   -1.16   -2.4
+D|OA|0|Ballgewinn                          2.73 +   2.29    2.3
