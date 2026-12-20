@@ -1,6 +1,6 @@
 // Direkter Gegentest (Lauf 3): dieselbe Mannschaft einmal mit, einmal ohne ein Merkmal, gleiche Zufallszahlen, beide Seitenwahlen.
 // Vergleicht die gemessene Wirkung mit dem, was die Gewichte dafür ansetzen.
-//   node v2/ab.js <A|D> <Zone> <0|1> <Aktion> [Paare=1500] [Gewichte=daten/g2-r8.json]
+//   node v2/ab.js <A|D> <Zone (LO, ZO, RO, ZM, LD, ZD, RD; keine Klasse wie OA)> <0|1> <Aktion> [Paare=1500] [Gewichte=daten/g2-r8.json]
 //   Aktion „Token-B“ usw.: dieselbe Zeile, in der Variante liegt Token B auf Option <0|1>.
 // pos 1: Basis ohne Einsatzaktion, Variante mit; pos 0: Basis Querpass bzw. „--“, Variante mit der Aktion als Standard.
 const fs = require('fs'), path = require('path');

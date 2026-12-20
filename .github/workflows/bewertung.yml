@@ -61,11 +61,11 @@ jobs:
         test:
           - A ZO 0 Schuss
           - A ZO 1 Schuss
-          - A OA 1 Schuss
+          - A LO 1 Schuss
           - A ZM 0 Steilpass
           - A ZM 1 Steilpass
-          - A DA 1 Steilpass
-          - A OA 1 Sprint
+          - A LD 1 Steilpass
+          - A LO 1 Sprint
           - A ZM 0 Dribbling
           - D ZO 1 Gelb
           - D ZD 1 Gelb

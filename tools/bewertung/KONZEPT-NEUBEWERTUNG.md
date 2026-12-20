@@ -95,3 +95,9 @@ Befund aus Lauf 2, per direktem Gegentest bestätigt (gleiche Mannschaft mit/ohn
 2. Zusammenspiel Schuss-/Tempowert × Optionen ebenso getrennt.
 3. Pool: Token immer je Option ausgeschrieben; jede erlaubte Kombination in 150 zufällige Karten aller Typen eingesetzt, mit zufälligen Token, und jede Kombination auf mindestens 50 Karten mit Token aufgefüllt; Gewicht einer Vorlage höchstens 3.
 4. Start mit den Endgewichten von Lauf 2 (`v2/start-lauf3.json`), danach 8 Runden, Prüfrunden 7 gg 7 und 11 gg 11, dazu ein direkter Gegentest für 16 Merkmale (`v2/ab.js`).
+
+### Ergebnis Lauf 3 (20.12.2026, Ordner `ergebnisse-v2-lauf3`)
+- Restliche Fehlbewertung je Mannschaft 7 gg 7: 0,051 Tore ≈ 5,8 WP (Lauf 2: 0,084 ≈ 9,2 WP); 11 gg 11: 0,085 ≈ 9,8 WP (Lauf 2: 0,113 ≈ 12,5 WP).
+- Direkter Gegentest, 17 Merkmale je 3.000 Paare: alle innerhalb 2,5 σ (größte Abweichung Dribbling ZM Standard, gemessen 14,2 ± 1,9, Modell 9,8 WP). Drei Tests der Action liefen nicht, weil OA/DA Zonenklassen sind, keine Zonen; lokal nachgeholt (LO/LD) und in der Action korrigiert.
+- Token an Einsatzaktionen: 0,9–1,5 WP, an Standardaktionen 3,6–4,3 WP. Gelb vorne als Einsatz: gemessen 0,6 ± 1,4, Modell 0.
+- Torhüter (`v2/torhueter2.js`, 7 gg 7, je 1.500 Paare gegen einen Referenz-Torhüter 3-3-3, alle Eigenschaften 1): Spannweite etwa 75 WP von Hechtsprung/Paule (−50) bis Berger (+25). Ein gleicher Aufschlag auf alle Torhüter ändert das Gleichgewicht nicht, weil jede Mannschaft genau einen hat; der Bezugspunkt ist also frei wählbar.
