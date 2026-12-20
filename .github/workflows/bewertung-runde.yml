@@ -8,6 +8,7 @@ on:
       paare: { type: number, required: true }
       lineup: { type: number, default: 6 }
       ordner: { type: string, default: ergebnisse-v2 }
+      poolseed: { type: number, default: 1 }
 permissions:
   contents: write
 jobs:
@@ -31,7 +32,7 @@ jobs:
         run: |
           mkdir -p daten
           [ -f daten/g2-r${{ inputs.runde }}.json ] || node v2/kalib.js start
-          node v2/pool.js 20000 4000 1 > /dev/null
+          node v2/pool.js 20000 4000 ${{ inputs.poolseed }} > /dev/null
           PRO=$(( ${{ inputs.paare }} / 80 ))
           for p in 0 1 2 3; do
             VON=$(( (${{ matrix.teil }} * 4 + p) * PRO ))
