@@ -106,3 +106,10 @@ Befund aus Lauf 2, per direktem Gegentest bestätigt (gleiche Mannschaft mit/ohn
 - Lauf 3b (anderer Zufalls-Pool, Seed 2): Restfehler 5,7 WP (7 gg 7) und 9,3 WP (11 gg 11), Gegentest alle Merkmale innerhalb 2 σ. Kartenwerte weichen im Mittel 1,8 WP von Lauf 3 ab; verwendet wird das Mittel beider Läufe.
 - Torhüter-Formel aus 400 Zufallstorhütern (Felder 1–7, Eigenschaften 0–4): `v2/torhueter-formel.json`. Nullpunkt: Torhüter 7-7-7, alle Eigenschaften 0. In 11 gg 11 sind Torhüter rund 1,6-mal so viel wert; Preise gelten für 7 gg 7 (Absprache 20.12.).
 - Marktwert (Variante B, Absprache 20.12.): Feldspieler (WP − 30) × 0,15 Mio., Torhüter (WP − 35) × 0,15 Mio. (WP-Nullpunkt 7-7-7/0000; Paule ≈ 4 Mio., ter Stegen ≈ 14 Mio., Spanne mittig in der Feldspieler-Spanne 1,5–16,5) Zielbereiche der Decks: 5. Liga 40–80, VfL 70–110, Natio 100–140 WP → 1,5–7,5 / 6–12 / 10,5–16,5 Mio.
+
+## Lauf 4 und 4b (20.12. abends)
+- Korrektur am Modell (Hinweis Lukas): Beim Steilpass entscheidet das Tempo der nächsten beiden Karten, nicht das des Passgebers. Das Zusammenspiel „Tempo × Optionen“ zählt deshalb nur noch Sprint. In Lauf 3/3b hatte Steilpass dadurch ein zu niedriges Eigengewicht (außen sogar negativ) und war hinter dem „/“ teils mehr wert als davor.
+- Ballverlust, Fehlpass und „--“-Varianten hinter dem „/“ zählen 0 (kommen im Pool nicht vor, ergeben spielerisch keinen Sinn).
+- Regel (Absprache 20.12.): In der Abwehr außer Gelb ist eine Einsatzaktion höchstens so viel wert wie dieselbe Aktion als Standard. Gekappt: Schuss blocken hinter dem „/“ außen vorne und außen hinten.
+- Restfehlbewertung je Mannschaft: 6,0 WP (7 gg 7), 9,1 bzw. 8,9 WP (11 gg 11); Merkmale Lauf 4 gegen 4b: SD 1,2 WP. `v2/gewichte-final.json` ist jetzt das Mittel aus Lauf 4 und 4b.
+- Kartenwerte im Mittel +2,1 WP (SD 2,8); Zielbereiche und Überlappungen der Druckstapel praktisch unverändert.
