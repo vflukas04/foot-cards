@@ -1,0 +1,30 @@
+Runde 6: 80000 Paare (60228 gleich teuer, 19772 frei). Maßstab 0.0087 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.002, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.045 Tore (≈ 5.1 Wertpunkte)
+Merkmale mit |z| > 2: 35 von 191
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-Optionen       2.48   -0.28   -8.7
+A|ZO|0|Schuss                              9.15 +   1.56    8.1
+Wert|schuss                                0.16 +   0.20    5.0
+Zusammenspiel|tempo×Tempo-Optionen         1.52 +   0.13    5.0
+A|OA|1|Schuss                              0.00   -1.56   -4.8
+A|ZM|0|Querpass                           10.35 +   0.81    4.5
+D|ZM|1|Passabfangen                        7.62   -1.02   -4.5
+A|ZM|1|Steilpass                           0.00   -0.97   -4.3
+A|OA|0|Flanke                              8.12 +   0.81    4.2
+Wert|kopf                                  1.43   -0.18   -4.1
+A|ZM|0|Ball sichern                       15.40 +   1.08    3.9
+D|ZD|0|Schuss blocken                     16.51 +   0.94    3.8
+D|ZM|0|Passabfangen                       16.80   -0.82   -3.7
+D|ZD|0|Tackling                            1.87 +   0.81    3.7
+A|ZM|0|Schuss                             30.78 +   1.50    3.7
+A|ZD|0|Querpass                            8.83   -0.58   -3.3
+A|ZM|1|Vorlage                             3.79   -1.14   -3.0
+Wert|tempo                                 1.98   -0.12   -3.0
+Wert|praesenz                              2.41 +   0.13    2.9
+D|DA|0|-- und Regeneriert                  0.47 +   1.28    2.8
+A|ZD|0|Kerze                               0.86   -2.18   -2.8
+A|ZO|0|Fehlpass                           -3.24 +   2.63    2.8
+A|ZD|0|Fehlpass                           -6.54   -1.53   -2.8
+A|OA|0|Dribbling                           3.01 +   0.33    2.8
+A|ZM|0|Befreiungsschlag                    5.42 +   2.49    2.6
