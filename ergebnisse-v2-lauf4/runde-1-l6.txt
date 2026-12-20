@@ -1,0 +1,30 @@
+Runde 1: 80000 Paare (60158 gleich teuer, 19842 frei). Maßstab 0.0089 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz -0.006, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.049 Tore (≈ 5.5 Wertpunkte)
+Merkmale mit |z| > 2: 47 von 191
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|tempo×Tempo-Optionen         2.20 +   0.35   11.0
+A|OA|0|Sprint                             -8.26   -1.55   -4.9
+D|ZD|0|Tackling                            2.38 +   0.96    4.4
+A|ZM|0|Sprint                              4.69   -1.62   -4.4
+D|ZO|1|Gelb                                0.00   -2.23   -4.1
+A|OA|1|Sprint                              0.00   -1.32   -3.9
+D|DA|1|Tackling                            1.21 +   0.67    3.8
+A|OA|1|Schuss                              0.00   -1.16   -3.5
+A|DA|0|Sprint                             -8.38   -1.04   -3.3
+Token|G|E                                  2.04   -0.89   -3.2
+Token|R|E                                  0.55 +   0.77    3.1
+D|DA|1|Ballgewinn                          1.09   -0.57   -3.0
+A|OA|1|Steilpass                           2.24   -2.82   -2.9
+A|ZM|1|Sprint                              0.00   -2.79   -2.9
+A|ZD|0|Befreiungsschlag                    9.91 +   1.56    2.9
+A|ZO|1|Schuss                              0.00   -0.54   -2.9
+A|DA|1|Querpass                            1.28   -0.77   -2.8
+D|ZO|0|-- und erschöpft                   -1.22   -2.64   -2.7
+A|ZD|0|Sprint                             -0.79   -2.53   -2.7
+D|ZM|1|Passabfangen                        7.28   -0.60   -2.7
+A|ZD|1|Diagonalball                        1.39   -0.91   -2.7
+A|OA|1|Flanke                              1.41   -0.37   -2.7
+A|ZM|0|Steilpass                          16.43 +   0.66    2.6
+A|ZD|1|Befreiungsschlag                    1.29   -1.81   -2.6
+D|ZM|1|Schuss blocken                      4.92   -2.42   -2.5
