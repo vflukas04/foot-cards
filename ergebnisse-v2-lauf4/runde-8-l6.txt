@@ -1,0 +1,30 @@
+Runde 8: 80000 Paare (59968 gleich teuer, 20032 frei). Maßstab 0.0087 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.000, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.052 Tore (≈ 6.0 Wertpunkte)
+Merkmale mit |z| > 2: 48 von 191
+Merkmal                                   alt     Änderung   z
+A|ZO|0|Schuss                             10.13 +   1.75    9.1
+A|ZM|0|Schuss                             30.34 +   3.50    8.4
+Zusammenspiel|schuss×Schuss-Optionen       2.46   -0.26   -8.3
+Wert|schuss                                0.06 +   0.33    8.2
+A|ZM|0|Dribbling                          19.57 +   1.44    6.3
+Zusammenspiel|tempo×Tempo-Optionen         2.87   -0.17   -5.3
+A|ZM|0|Querpass                           10.11 +   0.87    4.9
+A|ZM|0|Ball sichern                       15.29 +   1.30    4.7
+A|ZM|0|Steilpass                          16.55 +   1.20    4.7
+A|OA|1|Schuss                              0.00   -1.54   -4.6
+A|OA|0|Sprint                            -11.06 +   1.46    4.6
+A|ZM|0|Sprint                              0.77 +   1.39    3.8
+A|OA|0|Fehlpass                            0.53   -3.46   -3.6
+D|ZO|1|Gelb                                0.00   -1.91   -3.5
+A|DA|0|Seitenwechsel                       1.32 +   3.30    3.4
+grün|0                                     4.51 +   0.42    3.4
+D|ZM|1|Gelb                                0.58   -1.26   -3.1
+D|ZM|0|-- und Regeneriert                  4.20   -2.12   -3.1
+D|DA|0|Ballgewinn                          5.72   -1.63   -3.1
+A|ZD|0|Ball sichern                        6.67   -1.83   -3.1
+Wert|assist                                1.38   -0.14   -3.0
+A|ZO|0|-- und erschöpft                   -1.86 +   2.80    2.9
+A|ZM|0|Fehlpass                           -4.41 +   2.73    2.9
+A|OA|1|Rückpass                            0.00   -2.73   -2.8
+D|ZD|0|Passabfangen                        6.14   -0.60   -2.8
