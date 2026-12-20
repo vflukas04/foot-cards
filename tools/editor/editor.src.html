@@ -71,6 +71,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pill.offen{color:var(--chg)}.pill.bestaetigt{color:var(--grn)}.pill.abgelehnt{color:var(--red)}.pill.zurueckgezogen{color:var(--muted)}
 .pill.angefordert{color:var(--def)}.pill.exportiert{color:var(--grn);background:color-mix(in srgb,var(--grn) 12%,transparent)}
 .mio{font-family:var(--font-d);font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.wp{font-family:var(--font-d);font-weight:600;color:var(--muted,#57534E);font-variant-numeric:tabular-nums;margin-right:6px}.wp.out{color:#B42318}
+.wtab{border-collapse:collapse;font-size:13px;margin:6px 0 18px}.wtab th,.wtab td{border-bottom:1px solid rgba(0,0,0,.08);padding:4px 8px;text-align:right;font-variant-numeric:tabular-nums}.wtab th:first-child,.wtab td:first-child{text-align:left}.wtab td.na{color:rgba(0,0,0,.25)}
 .slot .pcard{cursor:pointer;transition:transform .12s}
 .slot .pcard:hover{transform:translateY(-2px)}
 
@@ -243,32 +245,37 @@ const BASE_CLUBS = DATA.clubs.slice();
 const clubOf = c => c.club || 'vfl';
 const isGkCard = c => !!c.fields;
 
-// ---------- Marktwert (wie tools/bewertung) ----------
+// ---------- Bewertung 2 (wie tools/bewertung/v2, Stand 20.12.2026) ----------
+// Wertpunkte (WP): Feldspieler = Summe der Merkmalsgewichte (Mittel aus Lauf 3 und 3b), Torhüter = Torhüter-Formel
+// (Nullpunkt 7-7-7, alle Eigenschaften 0). Marktwert (Variante B): Feldspieler (WP − 30) × 0,15, Torhüter (WP − 55) × 0,15 Mio.
 const CLS = { LO:'OA', RO:'OA', ZO:'ZO', ZM:'ZM', LD:'DA', RD:'DA', ZD:'ZD' };
 function optTok(list, per, rowTok, i){ if (Array.isArray(per)) return per[i] || ''; if (!rowTok) return ''; return i === list.length - 1 ? rowTok : ''; }
 function features(c){
-  const f = {}, add = (k, v = 1) => { f[k] = (f[k] || 0) + v; };
-  let nShot = 0, nSpeed = 0;
+  const f = {}, add = (k, v = 1) => { f[k] = (f[k] || 0) + v; }, SE = i => i ? 'E' : 'S';
+  const nShot = [0, 0], nSpeed = [0, 0];
   for (const [z, r] of Object.entries(c.z)) {
     const k = CLS[z];
-    r.a.forEach(([a, g], i) => { if (a !== '--') add(`A|${k}|${i}|${a}`); if (g) add(`grün|${i}`); if (a === 'Schuss') nShot++; if (a === 'Steilpass' || a === 'Sprint') nSpeed++; for (const t of optTok(r.a, r.ato, r.at, i)) add(`Token|${t}`); });
-    r.d.forEach((a, i) => { if (a !== '--') add(`D|${k}|${i}|${a}`); for (const t of optTok(r.d, r.dto, r.dt, i)) add(`Token|${t}`); });
+    r.a.forEach(([a, g], i) => { if (a !== '--') add(`A|${k}|${i}|${a}`); if (g) add(`grün|${i}`); if (a === 'Schuss') nShot[i ? 1 : 0]++; if (a === 'Steilpass' || a === 'Sprint') nSpeed[i ? 1 : 0]++; for (const t of optTok(r.a, r.ato, r.at, i)) add(`Token|${t}|${SE(i)}`); });
+    r.d.forEach((a, i) => { if (a !== '--') add(`D|${k}|${i}|${a}`); for (const t of optTok(r.d, r.dto, r.dt, i)) add(`Token|${t}|${SE(i)}`); });
   }
   for (const s of ['tempo','praesenz','assist','kopf','schuss']) add(`Wert|${s}`, c[s]);
-  add('Zusammenspiel|schuss×Schuss-Optionen', c.schuss * nShot);
-  add('Zusammenspiel|tempo×Tempo-Optionen', c.tempo * nSpeed);
+  add('Zusammenspiel|schuss×Schuss-Optionen', c.schuss * nShot[0]); add('Zusammenspiel|schuss×Schuss-Einsatz', c.schuss * nShot[1]);
+  add('Zusammenspiel|tempo×Tempo-Optionen', c.tempo * nSpeed[0]); add('Zusammenspiel|tempo×Tempo-Einsatz', c.tempo * nSpeed[1]);
   return f;
 }
-const rawVal = c => Object.entries(features(c)).reduce((s, [k, v]) => s + (VALUE.w[k] || 0) * v, 0);
-const toMio = t => Math.max(0.5, 0.5 + VALUE.perGoal * t);
-// Marktwert in Mio. €; null, wenn er sich nicht berechnen lässt (geänderter oder neuer Torhüter)
-function mio(c){
-  if (!c) return null;
-  if (isGkCard(c)) { const b = BASE[c.id]; return b && VALUE.gks[c.id] != null && sameCard(b, c) ? VALUE.gks[c.id] : null; }
-  const b = BASE[c.id];
-  if (b && VALUE.players[c.id] != null) return toMio(VALUE.players[c.id] + VALUE.a * (rawVal(c) - rawVal(b)));
-  return toMio(VALUE.a * rawVal(c) + VALUE.b);
-}
+const GKF = VALUE.gk;
+const gkWp = c => { const fv = v => Math.min(7, Math.max(1, v)); return GKF.seite[fv(c.fields[0])] + GKF.seite[fv(c.fields[2])] + GKF.mitte[fv(c.fields[1])]
+  + GK_TRAITS.reduce((s, [k, , d]) => s + GKF.je_punkt[k] * (c[k] == null ? d : c[k]), 0); };
+// Wertpunkte einer Karte
+function wp(c){ if (!c) return null; return isGkCard(c) ? gkWp(c) : Object.entries(features(c)).reduce((s, [k, v]) => s + (VALUE.w[k] || 0) * v, 0); }
+// Marktwert in Mio. € (Variante B)
+function mio(c){ const w = wp(c); if (w == null) return null; return Math.max(0.1, (w - (isGkCard(c) ? 55 : 30)) * 0.15); }
+// Zielbereich der Wertpunkte je Deck (Absprache 20.12.): 5. Liga 40–80, VfL/Verein 70–110, Natio 100–140; Torhüter ohne Zielbereich
+const ZIEL = { t5: [40, 80, '5. Liga'], vfl: [70, 110, 'VfL'], bl: [70, 110, 'Verein'], nat: [100, 140, 'Natio'] };
+function zielOf(c){ if (!c || isGkCard(c)) return null; const k = (allClubs().find(x => x.k === clubOf(c)) || {}).tier || 'vfl'; return ZIEL[k] || ZIEL.vfl; }
+const fmtWp = v => v == null ? '–' : Math.round(v) + ' WP';
+function wpHtml(c){ const w = wp(c), z = zielOf(c); if (w == null) return ''; const out = z && (w < z[0] || w > z[1]);
+  return `<span class="wp${out ? ' out' : ''}" title="${z ? `Wertpunkte; Zielbereich ${z[2]}: ${z[0]}–${z[1]} WP${out ? ' (außerhalb)' : ''}` : 'Wertpunkte (Torhüter-Formel)'}">${fmtWp(w)}</span>`; }
 const fmtMio = v => v == null ? '–' : v.toFixed(1).replace('.', ',') + ' Mio.';
 function sameCard(a, b){ return JSON.stringify(norm(a)) === JSON.stringify(norm(b)); }
 function norm(c){ const o = clone(c); if (o.z) for (const z of ZONES) { const r = o.z[z]; if (!r.ato || !r.ato.some(Boolean)) { delete r.ato; r.at = ''; } if (!r.dto || !r.dto.some(Boolean)) { delete r.dto; r.dt = ''; } }
@@ -536,6 +543,30 @@ function todoProp(t){
   const hit = Object.entries(app.props).find(([, p]) => { try { return p.kind !== 'club' && JSON.parse(p.json).name === t.name && !['abgelehnt', 'zurueckgezogen'].includes(p.status); } catch (e) { return false; } });
   return hit || null;
 }
+// ---------- Werte-Übersicht (Merkmalsliste der Bewertung 2) ----------
+function werteHtml(){
+  const W = VALUE.w, f1 = v => v == null ? '' : (Math.abs(v) < 0.05 ? '0' : v.toFixed(1).replace('.', ','));
+  const KL = [['OA','außen vorne'],['ZO','zentral vorne'],['ZM','Mitte'],['DA','außen hinten'],['ZD','zentral hinten']];
+  const tab = (side, title) => { const acts = [...new Set(Object.keys(W).filter(k => k.startsWith(side + '|')).map(k => k.split('|')[3]))].filter(a => a !== 'Block' && a !== 'Slapstick').sort();
+    const cell = (k, i, a) => { const v = W[`${side}|${k}|${i}|${a}`]; return v == null ? '<td class="na">–</td>' : `<td>${f1(v)}</td>`; };
+    return `<h3 class="label">${title}</h3><table class="wtab"><thead><tr><th>Aktion</th>${KL.map(([, n]) => `<th colspan="2">${n}</th>`).join('')}</tr><tr><th></th>${KL.map(() => '<th>Standard</th><th>Einsatz</th>').join('')}</tr></thead>
+      <tbody>${acts.map(a => `<tr><td>${esc(a)}</td>${KL.map(([k]) => cell(k, 0, a) + cell(k, 1, a)).join('')}</tr>`).join('')}</tbody></table>`; };
+  const row = (n, k) => `<tr><td>${n}</td><td>${f1(W[k])}</td></tr>`;
+  const g = VALUE.gk;
+  return `<div class="notice">Wertpunkte (WP) je Merkmal aus der Bewertung 2 (Mittel aus Lauf 3 und 3b, Stand 20.12.). Der Wert einer Karte ist die Summe. Einsatz = Aktion hinter dem „/“. „–“ = kein Wert (in dieser Zone nicht erlaubt oder nicht bewertet). Werte unter 0: schlechter als „–“ (nichts).<br>
+      Marktwert: Feldspieler (WP − 30) × 0,15 Mio., Torhüter (WP − 55) × 0,15 Mio. Zielbereiche: 5. Liga 40–80, VfL 70–110, Natio 100–140 WP.</div>
+    ${tab('A', 'Angriff')}${tab('D', 'Abwehr')}
+    <h3 class="label">Spielerwerte, Token, Zusammenspiel</h3><table class="wtab"><tbody>
+      ${row('Tempo je Punkt', 'Wert|tempo')}${row('Präsenz je Punkt', 'Wert|praesenz')}${row('Assist je Punkt', 'Wert|assist')}${row('Kopfball je Punkt', 'Wert|kopf')}${row('Schuss je Punkt', 'Wert|schuss')}
+      ${row('Schusswert × Schuss als Standard', 'Zusammenspiel|schuss×Schuss-Optionen')}${row('Schusswert × Schuss als Einsatz', 'Zusammenspiel|schuss×Schuss-Einsatz')}
+      ${row('Tempowert × Steilpass/Sprint als Standard', 'Zusammenspiel|tempo×Tempo-Optionen')}${row('Tempowert × Steilpass/Sprint als Einsatz', 'Zusammenspiel|tempo×Tempo-Einsatz')}
+      ${['R','G','B'].map(t => row(`Token ${t} an Standardaktion`, `Token|${t}|S`) + row(`Token ${t} an Einsatzaktion`, `Token|${t}|E`)).join('')}
+      ${row('Goldene Aktion (Standard)', 'grün|0')}${row('Goldene Aktion (Einsatz)', 'grün|1')}</tbody></table>
+    <h3 class="label">Torhüter</h3><table class="wtab"><thead><tr><th>Feldwert</th>${[1,2,3,4,5,6,7].map(v => `<th>${v}</th>`).join('')}</tr></thead><tbody>
+      <tr><td>Seitenfeld (je links/rechts)</td>${[1,2,3,4,5,6,7].map(v => `<td>${f1(g.seite[v])}</td>`).join('')}</tr>
+      <tr><td>Mitte</td>${[1,2,3,4,5,6,7].map(v => `<td>${f1(g.mitte[v])}</td>`).join('')}</tr></tbody></table>
+    <table class="wtab"><tbody>${GK_TRAITS.map(([k, n]) => `<tr><td>${n} je Punkt</td><td>${f1(g.je_punkt[k])}</td></tr>`).join('')}</tbody></table>`;
+}
 function todoHtml(regeln){
   const all = Object.entries(app.todos).filter(([, t]) => !t.hidden && isRegel(t) === !!regeln);
   const ord = ([, a], [, b]) => (a.done - b.done) || ((a.order ?? a.at) - (b.order ?? b.at));
@@ -558,9 +589,9 @@ function render(){
   const n = inbox().length, exp = Object.values(app.props).filter(p => p.exportState === 'angefordert').length;
   root.innerHTML = `<header class="top"><div class="toprow"><h1>Foot Cards Editor</h1><span class="stand">Iteration 3 · Kartenstand ${esc(STAND)}</span>
       <div class="who">Du bist <b>${PEOPLE[app.me]}</b> <button type="button" id="switchMe">wechseln</button></div></div>
-    <nav class="tabs" aria-label="Bereiche">${[['teams','Mannschaften'],['inbox',`Postfach<span class="badge${n ? '' : ' zero'}">${n}</span>`],['todo',`ToDo<span class="badge${todoOpen() ? '' : ' zero'}">${todoOpen()}</span>`],['regeln',`Regelfragen<span class="badge${regelOpen() ? '' : ' zero'}">${regelOpen()}</span>`],['all','Alle Vorschläge'],['export',`Export<span class="badge${exp ? '' : ' zero'}">${exp}</span>`]].map(([k, t]) => `<button type="button" data-tab="${k}" class="${app.tab === k ? 'on' : ''}">${t}</button>`).join('')}</nav></header>
+    <nav class="tabs" aria-label="Bereiche">${[['teams','Mannschaften'],['inbox',`Postfach<span class="badge${n ? '' : ' zero'}">${n}</span>`],['todo',`ToDo<span class="badge${todoOpen() ? '' : ' zero'}">${todoOpen()}</span>`],['regeln',`Regelfragen<span class="badge${regelOpen() ? '' : ' zero'}">${regelOpen()}</span>`],['all','Alle Vorschläge'],['werte','Werte'],['export',`Export<span class="badge${exp ? '' : ' zero'}">${exp}</span>`]].map(([k, t]) => `<button type="button" data-tab="${k}" class="${app.tab === k ? 'on' : ''}">${t}</button>`).join('')}</nav></header>
     ${dbNotice()}
-    <main>${app.tab === 'teams' ? teamsHtml() : app.tab === 'inbox' ? inboxHtml() : app.tab === 'todo' ? todoHtml() : app.tab === 'regeln' ? todoHtml(true) : app.tab === 'all' ? allHtml() : exportHtml()}</main>
+    <main>${app.tab === 'teams' ? teamsHtml() : app.tab === 'inbox' ? inboxHtml() : app.tab === 'todo' ? todoHtml() : app.tab === 'regeln' ? todoHtml(true) : app.tab === 'all' ? allHtml() : app.tab === 'werte' ? werteHtml() : exportHtml()}</main>
     ${app.open ? `<div class="scrim" data-close="1"></div><aside class="panel" role="dialog" aria-modal="true" aria-label="Karte bearbeiten">${app.open.kind === 'club' ? clubPanelHtml() : panelHtml()}</aside>` : ''}
     ${app.toast ? `<div class="notice" role="status" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:min(560px,calc(100% - 32px))">${esc(app.toast)}</div>` : ''}`;
   bind();
@@ -594,7 +625,7 @@ function teamsHtml(){
   const chips = clubs.map(k => { const all = cardsOfClub(k.k), open = all.filter(x => { const p = liveProp(pid(x.id)); return p && p.status === 'offen'; }).length;
     return `<button type="button" class="club${k.k === app.club ? ' on' : ''}" data-club="${esc(k.k)}"><span class="shirt ${esc(k.col)}">${all.filter(x => !isGkCard(x)).length}</span><span><b>${esc(k.short || k.name)}</b><small>${esc((TIERS.find(t => t[0] === k.tier) || ['', ''])[1])}${k.base ? '' : ' · neu'}${open ? ` · ${open} offen` : ''}</small></span></button>`; }).join('');
   const slot = p => { const pr = app.props[pid(p.id)], m = mio(p), bm = BASE[p.id] ? mio(BASE[p.id]) : null, dr = getDraft(p.id);
-    return `<div class="slot"><div class="meta"><span>${dr ? '<span class="pill entwurf" title="Ungesendete Änderungen, nur in diesem Browser gespeichert">Entwurf</span> ' : ''}${pr ? statusPill(pr) + ' ' + exportPill(pr) : ''}</span><span class="mio" title="Marktwert (Bewertungssystem)">${fmtMio(m)}${bm != null && m != null && Math.abs(m - bm) >= 0.05 ? ` <span class="muted" style="font-weight:500">(vorher ${fmtMio(bm)})</span>` : ''}</span></div>
+    return `<div class="slot"><div class="meta"><span>${dr ? '<span class="pill entwurf" title="Ungesendete Änderungen, nur in diesem Browser gespeichert">Entwurf</span> ' : ''}${pr ? statusPill(pr) + ' ' + exportPill(pr) : ''}</span><span class="mio" title="Marktwert (Bewertung 2, Variante B)">${wpHtml(p)}${fmtMio(m)}${bm != null && m != null && Math.abs(m - bm) >= 0.05 ? ` <span class="muted" style="font-weight:500">(vorher ${fmtMio(bm)})</span>` : ''}</span></div>
       ${cardHtml(p, { base: BASE[p.id], attrs: ` data-card="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.name)} bearbeiten"` })}</div>`; };
   const rd = c.base ? null : teamReady(c.k), cp = app.props[pidClub(c.k)];
   return `<div class="clubs" role="tablist" aria-label="Mannschaften">${chips}<button type="button" class="club" id="newClub"><span class="shirt lila">+</span><span><b>Neue Mannschaft</b><small>frei anlegen</small></span></button></div>
@@ -638,14 +669,13 @@ function panelHtml(){
   const thread = pr && pr.history ? `<ul class="thread">${pr.history.map(h => `<li><b>${PEOPLE[h.by] || 'Claude'}</b> ${ACTION_TXT[h.action] || h.action} <span class="when">${ago(h.at)}</span>${h.note ? `<div class="note">${esc(h.note)}</div>` : ''}</li>`).join('')}</ul>` : '';
   const cmp = o.compare && base ? `<div class="cmp"><div><div class="label" style="margin-bottom:4px">Original (Spielstand ${esc(STAND)})</div>${cardHtml(base, {})}</div><div><div class="label" style="margin-bottom:4px">Mit Änderungen</div>${cardHtml(c, { base })}</div></div>` : '';
   return `<div class="phead"><h2>${esc(c.name || (gk ? 'Neuer Torhüter' : 'Neuer Spieler'))}</h2><span class="muted">${esc(clubName(clubOf(c)))}</span>
-      <span class="mio" title="Marktwert aus dem Bewertungssystem">${base && bm != null && m != null && Math.abs(m - bm) >= 0.05 ? `${fmtMio(bm)} → ${fmtMio(m)}` : fmtMio(m)}</span>${pr ? statusPill(pr) + exportPill(pr) : ''}
+      ${wpHtml(c)}${zielOf(c) ? `<span class="muted" style="font-size:12.5px">Ziel ${zielOf(c)[0]}–${zielOf(c)[1]}</span> ` : ''}<span class="mio" title="Marktwert (Bewertung 2, Variante B)">${base && bm != null && m != null && Math.abs(m - bm) >= 0.05 ? `${fmtMio(bm)} → ${fmtMio(m)}` : fmtMio(m)}</span>${pr ? statusPill(pr) + exportPill(pr) : ''}
       ${base || app.props[pid(c.id)] ? `<button type="button" class="btn" id="copyCard" ${app.canWrite ? '' : 'disabled'} title="Neue Karte mit denselben Werten für ${esc(clubName(app.club))}">Als Kopie neu anlegen</button>` : ''}<button type="button" class="btn" data-close="1">Schließen</button></div>
     ${o.confirmClose ? `<div class="confirm" role="alertdialog" aria-label="Ungesendete Änderungen"><b>Du hast Änderungen an dieser Karte, die noch nicht an ${PEOPLE[otherOf(app.me)]} gesendet sind.</b>
       <div class="acts">${editable ? `<button type="button" class="btn pri" id="cSend">Als Vorschlag senden</button>` : ''}<button type="button" class="btn" id="cKeep">Als Entwurf behalten</button><button type="button" class="btn warn" id="cDrop">Verwerfen</button><button type="button" class="btn" id="cBack">Weiter bearbeiten</button></div>
       <span class="muted" style="font-size:13px">Ein Entwurf bleibt nur in diesem Browser auf diesem Gerät gespeichert.</span></div>` : ''}
     ${o.fromDraft ? `<div class="draftnote"><span>Ungesendeter Entwurf von ${ago(o.fromDraft)} geladen.</span><button type="button" class="btn sm warn" id="dropDraft">Entwurf verwerfen</button></div>` : ''}
     ${locked ? `<div class="lock"><span>VfL-Karten sind handgemacht und deshalb gesperrt.</span><button type="button" class="btn sm" id="unlock">Diese Karte entsperren</button></div>` : ''}
-    ${gk && m == null ? `<p class="muted" style="margin:0;font-size:13.5px">Den Marktwert geänderter oder neuer Torhüter berechnet das Bewertungssystem noch nicht.</p>` : ''}
     <div class="cols">
       <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
         ${cardHtml(c, { base, edit: editable && !gk, zone: o.zone, inline: o.inline ? o.zone : null })}
