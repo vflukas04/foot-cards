@@ -1,0 +1,30 @@
+Runde 4: 80000 Paare (59920 gleich teuer, 20080 frei). Maßstab 0.0088 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.001, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.048 Tore (≈ 5.4 Wertpunkte)
+Merkmale mit |z| > 2: 33 von 191
+Merkmal                                   alt     Änderung   z
+A|ZM|1|Steilpass                           0.00   -1.23   -5.6
+Zusammenspiel|tempo×Tempo-Optionen         1.46 +   0.14    5.1
+D|ZO|1|Gelb                                0.00   -2.23   -4.4
+A|OA|1|Schuss                              0.00   -1.37   -4.3
+A|OA|1|Sprint                              0.00   -1.37   -4.0
+D|DA|0|-- und Regeneriert                  1.23   -1.57   -3.5
+A|DA|0|Sprint                             -4.00   -1.05   -3.4
+A|DA|1|Steilpass                           0.00   -0.74   -3.4
+D|OA|0|Tackling                            2.35 +   0.54    3.3
+D|ZM|0|Tackling                            6.80 +   0.61    3.0
+A|ZO|0|Vorlage                            10.71 +   0.57    2.9
+A|ZM|0|Ball sichern                       15.86   -0.77   -2.8
+A|ZM|1|Befreiungsschlag                    0.00 +   2.56    2.7
+A|ZO|1|Vorlage                             0.83 +   1.06    2.7
+D|ZD|1|Tackling                            0.00 +   0.68    2.7
+Zusammenspiel|schuss×Schuss-Einsatz        1.46   -0.08   -2.7
+A|ZO|0|Querpass                            2.51   -0.85   -2.6
+A|OA|1|Steilpass                           0.00   -2.50   -2.6
+A|ZM|0|Querpass                           10.71   -0.44   -2.5
+A|ZM|1|Dribbling                           0.41   -0.56   -2.4
+A|OA|0|Ball sichern                        3.00   -0.63   -2.4
+A|ZD|0|Dribbling                          15.48 +   0.93    2.3
+A|ZM|0|Kerze                               7.37   -1.52   -2.2
+D|OA|0|-- und Regeneriert                 -0.72 +   0.87    2.2
+A|ZM|0|-- und Regeneriert                  4.72   -2.11   -2.2
