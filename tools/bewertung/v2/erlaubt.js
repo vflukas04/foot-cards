@@ -10,7 +10,7 @@ const ANGRIFF = {
   'Flanke': ['OA', 'ZM'],
   'Schuss': ['OA', 'ZO', 'ZM'],
   'Vorlage': ['OA', 'ZO', 'ZM'],
-  'Diagonalball': ['ZD'],
+  'Diagonalball': ['DA', 'ZD'],   // aus LD, ZD, RD (Klarstellung Lukas 20.12.)
   'Befreiungsschlag': ['ZM', 'DA', 'ZD'],
   'Kerze': ALLE,
   'Seitenwechsel': ['OA', 'DA'],              // nur auf Außenfeldern (19.12.)

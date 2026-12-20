@@ -3,7 +3,9 @@
 //    diese Aktion spielt; an einer selten gespielten Einsatzaktion ist er weniger wert (Lauf 2: Köhlers Gelb vorne).
 // 2. Zusammenspiel Schuss- bzw. Tempowert × Optionen getrennt nach Standard- und Einsatzaktion.
 const M = require('../merkmale');
-const SHOT = new Set(['Schuss']), SPEED = new Set(['Steilpass', 'Sprint']);
+// Lauf 4 (20.12.): nur Sprint hängt am eigenen Tempo. Beim Steilpass entscheidet das Tempo der nächsten Karten,
+// nicht das des Passgebers (Hinweis Lukas). Die Merkmalsnamen bleiben, damit alte Gewichte lesbar sind.
+const SHOT = new Set(['Schuss']), SPEED = new Set(['Sprint']);
 function optTok(list, per, rowTok, i) { if (Array.isArray(per)) return per[i] || ''; if (!rowTok) return ''; return i === list.length - 1 ? rowTok : ''; }
 const SE = i => (i === 0 ? 'S' : 'E');
 function features(c) {
