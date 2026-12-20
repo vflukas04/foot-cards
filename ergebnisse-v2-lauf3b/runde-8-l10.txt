@@ -1,0 +1,30 @@
+Runde 8: 48000 Paare (36048 gleich teuer, 11952 frei). Maßstab 0.0086 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz -0.013, Streuung 1.30
+Restliche Fehlbewertung je Mannschaft: 0.081 Tore (≈ 9.3 Wertpunkte)
+Merkmale mit |z| > 2: 41 von 191
+Merkmal                                   alt     Änderung   z
+A|ZM|0|Querpass                           11.04   -1.53   -6.7
+A|ZM|0|Schuss                             31.83   -3.36   -6.4
+D|ZO|1|Gelb                                0.00   -3.77   -5.7
+A|ZM|1|Steilpass                           0.00   -1.47   -5.2
+A|DA|0|Querpass                            4.23 +   0.77    5.1
+A|ZM|0|Steilpass                           9.97   -1.56   -4.9
+grün|0                                     4.28 +   0.75    4.9
+A|ZM|0|Ball sichern                       16.05   -1.69   -4.8
+A|ZM|0|Flanke                             26.08   -2.88   -4.7
+Zusammenspiel|schuss×Schuss-Optionen       2.31 +   0.18    4.6
+A|ZM|0|Dribbling                          19.96   -1.37   -4.6
+D|ZD|1|Ballgewinn                          8.29   -1.41   -4.5
+Zusammenspiel|schuss×Schuss-Einsatz        1.30 +   0.17    4.2
+A|OA|1|Schuss                              0.00   -1.52   -3.7
+Token|B|S                                  3.54 +   0.76    3.5
+A|ZM|1|Ball sichern                        0.00   -2.54   -3.1
+A|DA|0|Sprint                             -6.24 +   1.17    3.0
+A|ZO|1|Schuss                              0.35   -0.71   -2.9
+D|ZD|1|Schuss blocken                      7.92   -1.05   -2.9
+Zusammenspiel|tempo×Tempo-Optionen         1.73   -0.10   -2.9
+A|ZM|0|Kerze                               5.83   -2.48   -2.8
+A|DA|0|Ball sichern                       -0.40 +   0.98    2.8
+Zusammenspiel|tempo×Tempo-Einsatz          0.38   -0.08   -2.7
+A|OA|0|Kerze                               0.74   -3.19   -2.6
+D|ZO|0|-- und erschöpft                   -1.99   -3.16   -2.6
