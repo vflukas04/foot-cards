@@ -6,5 +6,5 @@
   "seitenfeld_links_und_rechts": {"1": 45.5, "2": 41.3, "3": 31.8, "4": 22.5, "5": 13.5, "6": 5.1, "7": 0},
   "mittelfeld": {"1": 35.8, "2": 32.8, "3": 26.8, "4": 20.4, "5": 13.1, "6": 6.7, "7": 0},
   "je_punkt": {"dist": 2.8, "ovo": 5.4, "box": 3.1, "aura": 2.4},
-  "marktwert": "Mio. € = 0,15 × WP (Variante B; Feldspieler: (WP − 30) × 0,15)"
+  "marktwert": "Mio. € = (WP − 55) × 0,15 (Variante B, Absprache 20.12.: WP-Nullpunkt bleibt 7-7-7/0000, Preise um 8,25 Mio. gesenkt, damit Paule etwa 1 Mio. kostet; Feldspieler: (WP − 30) × 0,15)"
 }
