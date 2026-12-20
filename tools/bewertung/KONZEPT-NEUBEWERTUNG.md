@@ -101,3 +101,8 @@ Befund aus Lauf 2, per direktem Gegentest bestätigt (gleiche Mannschaft mit/ohn
 - Direkter Gegentest, 17 Merkmale je 3.000 Paare: alle innerhalb 2,5 σ (größte Abweichung Dribbling ZM Standard, gemessen 14,2 ± 1,9, Modell 9,8 WP). Drei Tests der Action liefen nicht, weil OA/DA Zonenklassen sind, keine Zonen; lokal nachgeholt (LO/LD) und in der Action korrigiert.
 - Token an Einsatzaktionen: 0,9–1,5 WP, an Standardaktionen 3,6–4,3 WP. Gelb vorne als Einsatz: gemessen 0,6 ± 1,4, Modell 0.
 - Torhüter (`v2/torhueter2.js`, 7 gg 7, je 1.500 Paare gegen einen Referenz-Torhüter 3-3-3, alle Eigenschaften 1): Spannweite etwa 75 WP von Hechtsprung/Paule (−50) bis Berger (+25). Ein gleicher Aufschlag auf alle Torhüter ändert das Gleichgewicht nicht, weil jede Mannschaft genau einen hat; der Bezugspunkt ist also frei wählbar.
+
+### Lauf 3b und Torhüter-Formel (20.12.2026)
+- Lauf 3b (anderer Zufalls-Pool, Seed 2): Restfehler 5,7 WP (7 gg 7) und 9,3 WP (11 gg 11), Gegentest alle Merkmale innerhalb 2 σ. Kartenwerte weichen im Mittel 1,8 WP von Lauf 3 ab; verwendet wird das Mittel beider Läufe.
+- Torhüter-Formel aus 400 Zufallstorhütern (Felder 1–7, Eigenschaften 0–4): `v2/torhueter-formel.json`. Nullpunkt: Torhüter 7-7-7, alle Eigenschaften 0. In 11 gg 11 sind Torhüter rund 1,6-mal so viel wert; Preise gelten für 7 gg 7 (Absprache 20.12.).
+- Marktwert (Variante B, Absprache 20.12.): Feldspieler (WP − 30) × 0,15 Mio., Torhüter 0,15 × WP Mio. Zielbereiche der Decks: 5. Liga 40–80, VfL 70–110, Natio 100–140 WP → 1,5–7,5 / 6–12 / 10,5–16,5 Mio.
