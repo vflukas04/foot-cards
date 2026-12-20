@@ -3173,7 +3173,7 @@ const LS = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e
 // Fotos bleiben auf dem eigenen Gerät (IndexedDB), sie werden nicht hochgeladen und liegen nicht im Repository.
 const ND = { on: !!LS.get('fc3-design-a9'), photos: {} };
 const ND_COL = { weiss:'#1C1917', lila:'#5B2A86', blau:'#1E4FA0', s04:'#1E4FA0', dfb:'#1C1917', dfbf:'#1C1917', gelb:'#B08900', asche:'#B4502E', sw:'#2B2B2B', rw:'#C8102E' };
-const ND_WORD = { 'Passabfangen':'Abfangen', 'Ball sichern':'Sichern', 'Befreiungsschlag':'Befreiung', 'Diagonalball':'Diagonal', 'Schuss blocken':'Blocken', '-- und erschöpft':'erschöpft', '-- und Regeneriert':'frisch' };
+const ND_WORD = { 'Passabfangen':'Abfangen', 'Ball sichern':'Sichern', 'Befreiungsschlag':'Befreiung', 'Diagonalball':'Diagonal', 'Schuss blocken':'Schussblock', '-- und erschöpft':'erschöpft', '-- und Regeneriert':'frisch' };
 const ND_GRID = { LO:[1,'1 / span 3'], ZO:[2,'1 / span 2'], RO:[3,'1 / span 3'], ZM:[2,'3 / span 2'], LD:[1,'4 / span 3'], ZD:[2,'5 / span 2'], RD:[3,'4 / span 3'] };
 const ND_TOK = { R:'<svg viewBox="0 0 12 12"><polygon points="6,0.8 10.6,3.4 10.6,8.6 6,11.2 1.4,8.6 1.4,3.4" fill="#DC2626" stroke="#fff" stroke-width="1.2"/></svg>',
   G:'<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#15803D" stroke="#fff" stroke-width="1.2"/></svg>',
