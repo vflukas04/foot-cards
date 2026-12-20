@@ -1,0 +1,30 @@
+Runde 2: 80000 Paare (60081 gleich teuer, 19919 frei). Maßstab 0.0085 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz -0.002, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.051 Tore (≈ 6.0 Wertpunkte)
+Merkmale mit |z| > 2: 46 von 199
+Merkmal                                   alt     Änderung   z
+D|ZO|1|Gelb                                0.00   -3.34   -6.3
+A|ZO|0|Schuss                             10.31   -1.16   -5.8
+A|DA|0|Dribbling                           4.80   -0.58   -4.1
+Zusammenspiel|assist×Flanke-Optionen       1.08 +   0.20    4.0
+Zusammenspiel|tempo×Tempo-Optionen         2.67 +   0.14    4.0
+A|ZM|1|Ball sichern                        0.84   -2.46   -3.7
+D|ZO|1|Ballgewinn                          0.50 +   1.85    3.6
+A|OA|1|Schuss                              0.00   -1.19   -3.6
+D|ZD|0|Gelb                                5.97 +   3.57    3.6
+D|DA|0|-- und Regeneriert                  1.07 +   1.59    3.3
+A|DA|0|Sprint                             -9.79   -1.05   -3.3
+D|ZM|0|Schuss blocken                      3.48 +   3.33    3.3
+A|ZM|0|Sprint                              3.49   -1.26   -3.2
+D|ZO|0|Gelb                                1.90 +   3.18    3.2
+A|ZO|0|Vorlage                             8.52   -0.66   -3.2
+D|ZO|0|Passabfangen                       12.51   -0.78   -3.2
+D|ZD|0|Schuss blocken                     17.29 +   0.79    3.1
+D|ZD|0|Tackling                            2.30   -0.67   -2.9
+D|DA|1|Gelb                                0.00   -0.88   -2.9
+D|DA|1|Schuss blocken                      0.51 +   1.79    2.9
+grün|0                                     4.26 +   0.33    2.7
+A|ZO|1|Sprint                              0.00   -2.59   -2.6
+Token|G|S                                  4.18   -0.56   -2.6
+D|ZD|1|Schuss blocken                      7.18 +   0.76    2.6
+Zusammenspiel|tempo×Tempo-Einsatz          0.46   -0.15   -2.6
