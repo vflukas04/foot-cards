@@ -1,0 +1,30 @@
+Runde 5: 80000 Paare (60064 gleich teuer, 19936 frei). Maßstab 0.0088 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz -0.001, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.049 Tore (≈ 5.5 Wertpunkte)
+Merkmale mit |z| > 2: 44 von 191
+Merkmal                                   alt     Änderung   z
+D|DA|0|Tackling                            4.55   -0.72   -6.7
+A|ZM|0|Querpass                           11.24   -1.02   -5.8
+A|DA|0|Querpass                            3.77 +   0.67    5.7
+D|ZO|1|Gelb                                0.00   -2.59   -5.1
+A|ZO|0|Schuss                             10.04 +   0.90    4.7
+D|OA|0|Tackling                            2.34 +   0.69    4.2
+Zusammenspiel|schuss×Schuss-Optionen       2.38   -0.12   -4.0
+A|ZM|1|Sprint                              0.00   -3.17   -3.4
+A|ZM|0|Steilpass                          17.51   -0.82   -3.3
+A|OA|1|Schuss                              0.00   -1.06   -3.3
+D|ZD|1|Tackling                            0.06 +   0.83    3.2
+A|ZM|1|Vorlage                             3.80   -1.18   -3.1
+A|DA|0|Befreiungsschlag                   -2.76 +   1.18    2.8
+A|ZO|0|Vorlage                            10.66 +   0.54    2.8
+A|OA|0|Flanke                              8.66   -0.52   -2.7
+A|DA|0|Kerze                               0.17 +   0.68    2.7
+A|DA|1|Sprint                              0.00   -2.49   -2.7
+A|DA|0|-- und erschöpft                   -2.01   -2.50   -2.6
+A|ZO|0|Sprint                             -5.27   -2.50   -2.6
+A|OA|1|Vorlage                             1.74 +   1.11    2.5
+D|ZM|0|Schuss blocken                      6.28 +   2.31    2.5
+D|ZD|0|Tackling                            2.29 +   0.53    2.4
+Wert|schuss                                0.21 +   0.10    2.4
+A|ZO|1|Querpass                            0.00   -1.32   -2.4
+D|DA|1|Ballgewinn                          1.03 +   0.46    2.4
