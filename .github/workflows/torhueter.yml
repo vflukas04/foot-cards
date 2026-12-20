@@ -1,0 +1,54 @@
+name: Bewertung Torhüter-Pool
+# 400 zufällige Torhüter, je 300 Paare gegen den Referenz-Torhüter, in 7 gg 7 und 11 gg 11.
+# Start: Push auf den Branch torhueter-lauf oder von Hand. Ergebnis: Branch bewertung-ergebnisse, Ordner torhueter-pool.
+on:
+  push: { branches: [torhueter-lauf] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  lauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        lineup: [6, 10]
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Torhüter testen
+        working-directory: tools/bewertung
+        env: { LINEUP: '${{ matrix.lineup }}' }
+        run: |
+          node v2/pool.js 20000 4000 1 > /dev/null
+          for p in 0 1 2 3; do
+            node v2/torhueter-pool.js $(( ${{ matrix.job }} * 4 + p )) 40 400 300 > tw-${{ matrix.lineup }}-${{ matrix.job }}-$p.jsonl &
+          done
+          wait
+          cat tw-*.jsonl | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'tw-${{ matrix.lineup }}-${{ matrix.job }}'
+          path: tools/bewertung/tw-*.jsonl
+          retention-days: 3
+  bericht:
+    needs: lauf
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'tw-*', path: tw, merge-multiple: true }
+      - name: Ergebnis auf den Branch bewertung-ergebnisse
+        run: |
+          git config --global user.name "bewertung-bot"; git config --global user.email "bewertung-bot@users.noreply.github.com"
+          cat tw/tw-6-*.jsonl > /tmp/torhueter-pool-l6.jsonl; cat tw/tw-10-*.jsonl > /tmp/torhueter-pool-l10.jsonl
+          wc -l /tmp/torhueter-pool-*.jsonl
+          git fetch -q origin bewertung-ergebnisse && git worktree add -q --detach /tmp/erg FETCH_HEAD
+          cd /tmp/erg && mkdir -p torhueter-pool && cp /tmp/torhueter-pool-*.jsonl torhueter-pool/ && git add torhueter-pool
+          git commit -qm "Bewertung 2: Torhüter-Pool (400 zufällige Torhüter, 7 gg 7 und 11 gg 11)"
+          for t in 1 2 3 4 5; do
+            git push -q origin HEAD:refs/heads/bewertung-ergebnisse && break
+            sleep $((t * 5)); git fetch -q origin bewertung-ergebnisse && git rebase -q FETCH_HEAD
+          done

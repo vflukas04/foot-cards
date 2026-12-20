@@ -1,0 +1,94 @@
+# Eine Runde der Kalibrierung (Bewertung 2): 20 Rechner spielen Paare, danach werden die Gewichte neu berechnet.
+# Wird von bewertung.yml aufgerufen. Ergebnisse: Artefakte im Lauf und Bericht auf dem Branch bewertung-ergebnisse.
+name: Bewertung – Runde
+on:
+  workflow_call:
+    inputs:
+      runde: { type: number, required: true }
+      paare: { type: number, required: true }
+      lineup: { type: number, default: 6 }
+      ordner: { type: string, default: ergebnisse-v2 }
+      poolseed: { type: number, default: 1 }
+permissions:
+  contents: write
+jobs:
+  spielen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Gewichte holen
+        if: ${{ inputs.runde > 0 }}
+        uses: actions/download-artifact@v4
+        with: { name: 'gewichte-r${{ inputs.runde }}', path: tools/bewertung/daten }
+      - name: Spielen
+        working-directory: tools/bewertung
+        run: |
+          mkdir -p daten
+          [ -f daten/g2-r${{ inputs.runde }}.json ] || node v2/kalib.js start
+          node v2/pool.js 20000 4000 ${{ inputs.poolseed }} > /dev/null
+          PRO=$(( ${{ inputs.paare }} / 80 ))
+          for p in 0 1 2 3; do
+            VON=$(( (${{ matrix.teil }} * 4 + p) * PRO ))
+            LINEUP=${{ inputs.lineup }} node v2/kalib.js lauf ${{ inputs.runde }} $VON $PRO &
+          done
+          wait
+          ls -la daten
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'paare-r${{ inputs.runde }}-l${{ inputs.lineup }}-${{ matrix.teil }}'
+          path: tools/bewertung/daten/k2*.jsonl
+          retention-days: 3
+  auswerten:
+    needs: spielen
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Gewichte holen
+        if: ${{ inputs.runde > 0 }}
+        uses: actions/download-artifact@v4
+        with: { name: 'gewichte-r${{ inputs.runde }}', path: tools/bewertung/daten }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'paare-r${{ inputs.runde }}-l${{ inputs.lineup }}-*'
+          path: tools/bewertung/daten
+          merge-multiple: true
+      - name: Auswerten
+        id: aus
+        working-directory: tools/bewertung
+        run: |
+          echo "next=$(( ${{ inputs.runde }} + 1 ))" >> "$GITHUB_OUTPUT"
+          [ -f daten/g2-r${{ inputs.runde }}.json ] || node v2/kalib.js start
+          mkdir -p bericht
+          LINEUP=${{ inputs.lineup }} node --max-old-space-size=6000 v2/kalib.js auswerten ${{ inputs.runde }} | tee bericht/runde-${{ inputs.runde }}-l${{ inputs.lineup }}.txt
+          cp daten/g2-r*.json bericht/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.lineup == 6 }}
+        with:
+          name: 'gewichte-r${{ steps.aus.outputs.next }}'
+          path: tools/bewertung/daten/g2-r${{ steps.aus.outputs.next }}.json
+          retention-days: 7
+      - name: Bericht auf den Branch bewertung-ergebnisse
+        run: |
+          git config --global user.name "bewertung-bot"; git config --global user.email "bewertung-bot@users.noreply.github.com"
+          D=$(mktemp -d); cp tools/bewertung/bericht/* "$D"/
+          if git ls-remote --exit-code origin bewertung-ergebnisse >/dev/null; then
+            git fetch -q origin bewertung-ergebnisse && git worktree add -q --detach /tmp/erg FETCH_HEAD
+          else
+            git worktree add -q --detach /tmp/erg && cd /tmp/erg && git checkout -q --orphan neu && git rm -rqf . && cd -
+          fi
+          cd /tmp/erg && mkdir -p ${{ inputs.ordner }} && cp "$D"/* ${{ inputs.ordner }}/ && git add ${{ inputs.ordner }}
+          git commit -qm "Bewertung 2: Runde ${{ inputs.runde }} (${{ inputs.lineup }} Feldspieler)"
+          for t in 1 2 3 4 5; do
+            git push -q origin HEAD:refs/heads/bewertung-ergebnisse && break
+            sleep $((t * 5)); git fetch -q origin bewertung-ergebnisse && git rebase -q FETCH_HEAD
+          done

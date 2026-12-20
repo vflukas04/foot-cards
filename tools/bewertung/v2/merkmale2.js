@@ -1,0 +1,53 @@
+// Merkmale für Bewertung 2, Lauf 3 (20.12.2026). Wie merkmale.js, mit zwei Trennungen:
+// 1. Token je Farbe getrennt nach Standardaktion (S) und Einsatzaktion (E). Einen Token bekommt man nur, wenn man genau
+//    diese Aktion spielt; an einer selten gespielten Einsatzaktion ist er weniger wert (Lauf 2: Köhlers Gelb vorne).
+// 2. Zusammenspiel Schuss- bzw. Tempowert × Optionen getrennt nach Standard- und Einsatzaktion.
+const M = require('../merkmale');
+const SHOT = new Set(['Schuss']), SPEED = new Set(['Steilpass', 'Sprint']);
+function optTok(list, per, rowTok, i) { if (Array.isArray(per)) return per[i] || ''; if (!rowTok) return ''; return i === list.length - 1 ? rowTok : ''; }
+const SE = i => (i === 0 ? 'S' : 'E');
+function features(c) {
+  const f = {};
+  const add = (k, v = 1) => { f[k] = (f[k] || 0) + v; };
+  const nShot = [0, 0], nSpeed = [0, 0];
+  for (const [z, r] of Object.entries(c.z)) {
+    const k = M.CLS[z];
+    r.a.forEach(([a, g], i) => {
+      if (a !== '--') add(`A|${k}|${i}|${a}`);
+      if (g) add(`grün|${i}`);
+      if (SHOT.has(a)) nShot[i ? 1 : 0]++; if (SPEED.has(a)) nSpeed[i ? 1 : 0]++;
+      for (const t of optTok(r.a, r.ato, r.at, i)) add(`Token|${t}|${SE(i)}`);
+    });
+    r.d.forEach((a, i) => {
+      if (a !== '--') add(`D|${k}|${i}|${a}`);
+      for (const t of optTok(r.d, r.dto, r.dt, i)) add(`Token|${t}|${SE(i)}`);
+    });
+  }
+  for (const s of ['tempo', 'praesenz', 'assist', 'kopf', 'schuss']) add(`Wert|${s}`, c[s]);
+  add('Zusammenspiel|schuss×Schuss-Optionen', c.schuss * nShot[0]);
+  add('Zusammenspiel|schuss×Schuss-Einsatz', c.schuss * nShot[1]);
+  add('Zusammenspiel|tempo×Tempo-Optionen', c.tempo * nSpeed[0]);
+  add('Zusammenspiel|tempo×Tempo-Einsatz', c.tempo * nSpeed[1]);
+  return f;
+}
+// Startwerte für neue Merkmale: Token an Einsatzaktionen halb so viel wie an Standardaktionen, Zusammenspiel Einsatz halb so viel
+function prior(name) {
+  const p = name.split('|');
+  if (p[0] === 'Token' && p.length === 3) return M.prior(`Token|${p[1]}`) * (p[2] === 'E' ? 0.5 : 1);
+  if (name === 'Zusammenspiel|schuss×Schuss-Einsatz') return 0.5 * M.prior('Zusammenspiel|schuss×Schuss-Optionen');
+  if (name === 'Zusammenspiel|tempo×Tempo-Einsatz') return 0.5 * M.prior('Zusammenspiel|tempo×Tempo-Optionen');
+  return M.prior(name);
+}
+// Gewichte aus Lauf 1/2 (alte Merkmalsnamen) auf die neuen Namen übertragen
+function uebertrage(w) {
+  const n = {};
+  for (const [k, v] of Object.entries(w)) {
+    const p = k.split('|');
+    if (p[0] === 'Token' && p.length === 2) { n[`Token|${p[1]}|S`] = v; n[`Token|${p[1]}|E`] = +(0.5 * v).toFixed(3); }
+    else if (k === 'Zusammenspiel|schuss×Schuss-Optionen') { n[k] = v; n['Zusammenspiel|schuss×Schuss-Einsatz'] = +(0.5 * v).toFixed(3); }
+    else if (k === 'Zusammenspiel|tempo×Tempo-Optionen') { n[k] = v; n['Zusammenspiel|tempo×Tempo-Einsatz'] = +(0.5 * v).toFixed(3); }
+    else n[k] = v;
+  }
+  return n;
+}
+module.exports = { CLS: M.CLS, features, prior, uebertrage, optTok };

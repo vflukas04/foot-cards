@@ -1,0 +1,114 @@
+# Kalibrierung der Marktwerte (Bewertung 2, tools/bewertung/KONZEPT-NEUBEWERTUNG.md).
+# Start: Push auf den Branch bewertung-lauf oder „Run workflow“ im Reiter Actions.
+# 8 Runden 7 gegen 7 mit je 80.000 Paaren, danach Prüfrunde 7 gegen 7 und Übertragungs-Check 11 gegen 11 mit den fertigen Gewichten.
+# Berichte und Gewichte landen auf dem Branch bewertung-ergebnisse (Ordner ergebnisse-v2-lauf3; Lauf 1 in ergebnisse-v2, Lauf 2 in ergebnisse-v2-lauf2).
+# Lauf 3b (20.12.): wie Lauf 3, aber anderer Zufalls-Pool (Seed 2), um die Stabilität der Kartenwerte zu prüfen.
+# Lauf 3 (20.12.): Token und Zusammenspiel getrennt nach Standard/Einsatz, Pool mit allen Kombinationen auch mit Token, danach direkter Gegentest.
+name: Bewertung – Kalibrierung
+on:
+  push:
+    branches: [bewertung-lauf]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: bewertung, cancel-in-progress: false }
+jobs:
+  r0:
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 0, paare: 80000, ordner: ergebnisse-v2-lauf3b, poolseed: 2 }
+  r1:
+    needs: r0
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 1, paare: 80000, ordner: ergebnisse-v2-lauf3b, poolseed: 2 }
+  r2:
+    needs: r1
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 2, paare: 80000, ordner: ergebnisse-v2-lauf3b, poolseed: 2 }
+  r3:
+    needs: r2
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 3, paare: 80000, ordner: ergebnisse-v2-lauf3b, poolseed: 2 }
+  r4:
+    needs: r3
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 4, paare: 80000, ordner: ergebnisse-v2-lauf3b, poolseed: 2 }
+  r5:
+    needs: r4
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 5, paare: 80000, ordner: ergebnisse-v2-lauf3b, poolseed: 2 }
+  r6:
+    needs: r5
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 6, paare: 80000, ordner: ergebnisse-v2-lauf3b, poolseed: 2 }
+  r7:
+    needs: r6
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 7, paare: 80000, ordner: ergebnisse-v2-lauf3b, poolseed: 2 }
+  pruef7:
+    needs: r7
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 8, paare: 80000, ordner: ergebnisse-v2-lauf3b, poolseed: 2 }
+  pruef11:
+    needs: r7
+    uses: ./.github/workflows/bewertung-runde.yml
+    with: { runde: 8, paare: 48000, lineup: 10, ordner: ergebnisse-v2-lauf3b, poolseed: 2 }
+  abgleich:
+    needs: r7
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        test:
+          - A ZO 0 Schuss
+          - A ZO 1 Schuss
+          - A LO 1 Schuss
+          - A ZM 0 Steilpass
+          - A ZM 1 Steilpass
+          - A LD 1 Steilpass
+          - A LO 1 Sprint
+          - A ZM 0 Dribbling
+          - D ZO 1 Gelb
+          - D ZD 1 Gelb
+          - D ZD 0 Schuss blocken
+          - D ZM 0 Tackling
+          - A ZM 0 Token-B
+          - A ZM 1 Token-B
+          - D ZM 0 Token-R
+          - D ZM 1 Token-R
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: gewichte-r8, path: tools/bewertung/daten }
+      - name: Gegentest
+        working-directory: tools/bewertung
+        run: |
+          node v2/pool.js 20000 4000 2 > /dev/null
+          T="${{ matrix.test }}"; set -- $T
+          A="${*:4}"
+          node v2/ab.js "$1" "$2" "$3" "$A" 3000 daten/g2-r8.json | tee "ab-$1-$2-$3-${A// /_}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'ab-${{ strategy.job-index }}'
+          path: tools/bewertung/ab-*.txt
+          retention-days: 3
+  abgleich-bericht:
+    needs: abgleich
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'ab-*', path: ab, merge-multiple: true }
+      - name: Bericht auf den Branch bewertung-ergebnisse
+        run: |
+          git config --global user.name "bewertung-bot"; git config --global user.email "bewertung-bot@users.noreply.github.com"
+          { echo "Direkter Gegentest mit den Gewichten nach Runde 7 (g2-r8), je 3000 Paare. Abweichung in Standardfehlern; über 2,5 σ = Modell liegt daneben."; cat ab/*.txt; } > /tmp/abgleich.txt
+          git fetch -q origin bewertung-ergebnisse && git worktree add -q --detach /tmp/erg FETCH_HEAD
+          cd /tmp/erg && mkdir -p ergebnisse-v2-lauf3b && cp /tmp/abgleich.txt ergebnisse-v2-lauf3b/ && git add ergebnisse-v2-lauf3b
+          git commit -qm "Bewertung 2: direkter Gegentest Lauf 3"
+          for t in 1 2 3 4 5; do
+            git push -q origin HEAD:refs/heads/bewertung-ergebnisse && break
+            sleep $((t * 5)); git fetch -q origin bewertung-ergebnisse && git rebase -q FETCH_HEAD
+          done
