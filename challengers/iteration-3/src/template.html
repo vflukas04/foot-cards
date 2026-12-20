@@ -345,8 +345,7 @@ table.stats td:first-child{text-align:left;color:var(--muted)}
 .nd .a.g{background:#A97C0F}.nd .ao.g{color:#1C1917;background:repeating-linear-gradient(135deg,#EBD7A0 0 calc(1.6*var(--u)),#FFFFFF calc(1.6*var(--u)) calc(3.6*var(--u)));box-shadow:inset 0 0 0 calc(1.4*var(--u)) #A97C0F}
 .nd .yl{border-radius:calc(9*var(--u));background:#FACC15;color:#1C1917}.nd .ylo{border-radius:calc(9*var(--u));background:#fff;color:#1C1917;box-shadow:inset 0 0 0 calc(1.4*var(--u)) #CA8A04}
 .nd .bad.a,.nd .bad.ao{font-style:normal}
-.nd .tb{position:absolute;right:calc(2*var(--u));top:50%;transform:translateY(-50%);display:flex;gap:calc(0.8*var(--u));z-index:3}.nd .tb svg{width:calc(8*var(--u));height:calc(8*var(--u));display:block}
-.nd .c.tk1{padding-right:calc(11*var(--u))}.nd .c.tk2{padding-right:calc(19*var(--u))}.nd .c.tk3{padding-right:calc(27*var(--u))}
+.nd .tb{position:absolute;right:calc(2*var(--u));top:50%;transform:translateY(-50%);display:flex;z-index:3}.nd .tb svg{width:calc(8*var(--u));height:calc(8*var(--u));display:block;flex:none}.nd .tb svg+svg{margin-left:calc(-3*var(--u))}
 .ndpanel .row{flex-wrap:wrap}
 .nd .c.nil{background:#EAE6DD;color:#57534E;min-width:calc(22*var(--u));padding:0 calc(4*var(--u));display:inline-flex;align-items:center;justify-content:center}.nd .c.nil svg{width:calc(9*var(--u));height:calc(9*var(--u))}.nd .c.nil.nla{border-radius:calc(2*var(--u))}.nd .c.nil.nld{border-radius:calc(9*var(--u))}
 .nd .hf.ndd .ra,.nd .hf.ndd .rd{display:flex;flex-direction:column;align-items:center;gap:calc(2.5*var(--u));font-size:0;line-height:0}
@@ -3198,14 +3197,21 @@ function ndCrest(club, short){
   if (ND_CREST_SVG[club]) return `<span class="crest" title="${esc(short)}">${ND_CREST_SVG[club]}</span>`;
   return `<span class="crest txt">${esc(short)}</span>`;
 }
+// Wortbreite in em (Barlow Condensed 600): Schrift neben mehreren Token so weit verkleinern, dass das Wort passt
+const ND_EMW = {"Abfangen": 3.35, "Ballgewinn": 3.82, "Ballverlust": 3.75, "Befreiung": 3.43, "Diagonal": 3.06, "Dribbling": 3.16, "Fehlpass": 3.1, "Flanke": 2.33, "Gelb": 1.52, "Kerze": 2.01, "Querpass": 3.29, "Rückpass": 3.41, "Schuss": 2.51, "Schussblock": 4.44, "Seitenwechsel": 5.1, "Sichern": 2.69, "Slapstick": 3.26, "Sprint": 2.12, "Steilpass": 3.21, "Tackling": 2.98, "Vorlage": 2.66, "erschöpft": 3.44, "frisch": 2.08};
+const ndPad = tok => { const n = Math.min((tok || '').length, 3); return n ? 8 + 5 * (n - 1) + 3 : 0; };
+function ndFit(w, tok){
+  const pr = ndPad(tok); if (!pr) return '';
+  const base = w.length > 9 ? 10 : 10.5, em = ND_EMW[w] || w.length * 0.42, fs = Math.min(base, (68 - 2 - pr - 0.5) / em);
+  return ` style="padding-right:calc(${pr}*var(--u));font-size:calc(${fs.toFixed(2)}*var(--u))"`;
+}
 function ndChip(a, att, opt, green, tok){
   const badge = tok ? `<span class="tb">${tok.split('').map(k => ND_TOK[k] || '').join('')}</span>` : '';
-  const tkc = tok ? ' tk' + Math.min(tok.length, 3) : '';
-  if (a === 'Gelb') return `<span class="c ${opt ? 'ylo' : 'yl'}${tkc}">Gelb${badge}</span>`;
+  if (a === 'Gelb') return `<span class="c ${opt ? 'ylo' : 'yl'}"${ndFit('Gelb', tok)}>Gelb${badge}</span>`;
   // „--“ mit Token (z. B. Tesche ZO Abwehr): keine Aktion (symmetrisches X), aber den Token bekommen
-  if (a === '--') return `<span class="c nil ${att ? "nla" : "nld"}${tkc}" title="keine Aktion" aria-label="keine Aktion"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${badge}</span>`;
+  if (a === '--') return `<span class="c nil ${att ? "nla" : "nld"}"${tok ? ` style="padding-right:calc(${ndPad(tok)}*var(--u))"` : ''} title="keine Aktion" aria-label="keine Aktion"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${badge}</span>`;
   const w = ND_WORD[a] || a, cls = (att ? 'a' : 'd') + (opt ? 'o' : '') + (green ? ' g' : '') + (a === 'Fehlpass' || a === 'Ballverlust' ? ' bad' : '') + (w.length > 9 ? ' long' : '');
-  return `<span class="c ${cls}${tkc}">${esc(w)}${badge}</span>`;
+  return `<span class="c ${cls}"${ndFit(w, tok)}>${esc(w)}${badge}</span>`;
 }
 function ndCardHtml(id, o){
   const p = card(id), t = o.team, exh = t && t.exhausted.includes(id), yel = t && t.yellow[id];
