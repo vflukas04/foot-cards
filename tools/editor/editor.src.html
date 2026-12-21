@@ -255,16 +255,26 @@ const CLS = { LO:'OA', RO:'OA', ZO:'ZO', ZM:'ZM', LD:'DA', RD:'DA', ZD:'ZD' };
 function optTok(list, per, rowTok, i){ if (Array.isArray(per)) return per[i] || ''; if (!rowTok) return ''; return i === list.length - 1 ? rowTok : ''; }
 function features(c){
   const f = {}, add = (k, v = 1) => { f[k] = (f[k] || 0) + v; }, SE = i => i ? 'E' : 'S';
-  const nShot = [0, 0], nSpeed = [0, 0], nAs = { Vorlage: [0, 0], Flanke: [0, 0], 'ZO-Halten': [0, 0] };
+  const nShot = [0, 0], nSpeed = [0, 0], nAs = { Vorlage: [0, 0], Flanke: [0, 0], 'ZO-Halten': [0, 0] }, nGelb = [0, 0];
+  let nReg = 0, nErs = 0, nEin = 0, nVgr = 0;
+  const nShotZ = {};
+  const RE = a => a === '-- und Regeneriert' || a === '-- und erschöpft';
+  const zaehle = (a, i) => { if (a === '-- und Regeneriert') nReg++; else if (a === '-- und erschöpft') nErs++; else if (i === 1 && a !== '--') nEin++; };
   for (const [z, r] of Object.entries(c.z)) {
     const k = CLS[z];
-    r.a.forEach(([a, g], i) => { if (a !== '--') add(`A|${k}|${i}|${a}`); if (g) add(`grün|${i}`); if (a === 'Schuss') nShot[i ? 1 : 0]++; if (a === 'Sprint') nSpeed[i ? 1 : 0]++; if (a === 'Vorlage' || a === 'Flanke') nAs[a][i ? 1 : 0]++; else if (z === 'ZO' && ['Dribbling', 'Sprint', 'Ball sichern', '--'].includes(a)) nAs['ZO-Halten'][i ? 1 : 0]++; for (const t of optTok(r.a, r.ato, r.at, i)) add(`Token|${t}|${SE(i)}`); });
-    r.d.forEach((a, i) => { if (a !== '--') add(`D|${k}|${i}|${a}`); for (const t of optTok(r.d, r.dto, r.dt, i)) add(`Token|${t}|${SE(i)}`); });
+    r.a.forEach(([a, g], i) => { zaehle(a, i); if (a === 'Vorlage' && g) nVgr++; if (a !== '--' && !RE(a)) add(`A|${k}|${i}|${a}`); if (g) add(`grün|${i}`); if (a === 'Schuss') { nShot[i ? 1 : 0]++; (nShotZ[k] = nShotZ[k] || [0, 0])[i ? 1 : 0]++; } if (a === 'Sprint') nSpeed[i ? 1 : 0]++; if (a === 'Vorlage' || a === 'Flanke') nAs[a][i ? 1 : 0]++; else if (z === 'ZO' && ['Dribbling', 'Sprint', 'Ball sichern', '--'].includes(a)) nAs['ZO-Halten'][i ? 1 : 0]++; for (const t of optTok(r.a, r.ato, r.at, i)) add(`Token|${t}|${SE(i)}`); });
+    r.d.forEach((a, i) => { zaehle(a, i); if (a !== '--' && !RE(a)) add(`D|${k}|${i}|${a}`); if (a === 'Gelb') nGelb[i ? 1 : 0]++; for (const t of optTok(r.d, r.dto, r.dt, i)) add(`Token|${t}|${SE(i)}`); });
   }
   for (const s of ['tempo','praesenz','assist','kopf','schuss']) add(`Wert|${s}`, c[s]);
-  add('Zusammenspiel|schuss×Schuss-Optionen', c.schuss * nShot[0]); add('Zusammenspiel|schuss×Schuss-Einsatz', c.schuss * nShot[1]);
+  for (const z of ['ZO', 'ZM', 'OA']) { const n = nShotZ[z] || [0, 0]; add(`Zusammenspiel|schuss×Schuss-${z}-Optionen`, c.schuss * n[0]); add(`Zusammenspiel|schuss×Schuss-${z}-Einsatz`, c.schuss * n[1]); }
+  { const n = nShotZ.ZM || [0, 0]; add('Zusammenspiel|schuss-über-5×Schuss-ZM-Optionen', Math.max(0, c.schuss - 5) * n[0]); add('Zusammenspiel|schuss-über-5×Schuss-ZM-Einsatz', Math.max(0, c.schuss - 5) * n[1]); }
   add('Zusammenspiel|tempo×Tempo-Optionen', c.tempo * nSpeed[0]); add('Zusammenspiel|tempo×Tempo-Einsatz', c.tempo * nSpeed[1]);
   for (const [g, n] of Object.entries(nAs)) { add(`Zusammenspiel|assist×${g}-Optionen`, c.assist * n[0]); add(`Zusammenspiel|assist×${g}-Einsatz`, c.assist * n[1]); }
+  add('Zusammenspiel|assist×Vorlage-grün', c.assist * nVgr);
+  add('Zusammenspiel|Gelb-Paare-Standard', nGelb[0] * (nGelb[0] - 1) / 2);
+  add('Zusammenspiel|Gelb-Paare-Einsatz', nGelb[1] * nGelb[0] + nGelb[1] * (nGelb[1] - 1) / 2);
+  add('Zusammenspiel|Regeneriert×Einsatz', Math.sqrt(nReg) * nEin);
+  add('Zusammenspiel|erschöpft×Einsatz', Math.sqrt(nErs) * nEin);
   return f;
 }
 const GKF = VALUE.gk;
@@ -274,10 +284,10 @@ const gkWp = c => { const fv = v => Math.min(7, Math.max(1, v)); return GKF.seit
 function wp(c){ if (!c) return null; return isGkCard(c) ? gkWp(c) : Object.entries(features(c)).reduce((s, [k, v]) => s + (VALUE.w[k] || 0) * v, 0); }
 // Marktwert in Mio. € (Variante B)
 function mio(c){ const w = wp(c); if (w == null) return null; return Math.max(0.1, (w - (isGkCard(c) ? 35 : 30)) * 0.15); }
-// Zielbereich der Wertpunkte je Deck (Absprache 20.12.): 5. Liga 40–80, VfL/Verein 70–110, Natio 100–140; Torhüter ohne Zielbereich
-const ZIEL = { t5: [40, 80, '5. Liga'], vfl: [70, 110, 'VfL'], bl: [70, 110, 'Verein'], nat: [100, 140, 'Natio'] };
-function zielOf(c){ if (!c || isGkCard(c)) return null; const k = (allClubs().find(x => x.k === clubOf(c)) || {}).tier || 'vfl'; return ZIEL[k] || ZIEL.vfl; }
-const fmtWp = v => v == null ? '–' : Math.round(v) + ' WP';
+// Zielbereich der Wertpunkte je Deck (Absprache 20.12.): 5. Liga 40–80, VfL/Verein 70–110, Natio 100–140; Torhüter 55–135 WP = 3–15 Mio. (Absprache 21.12.), Grenzen exakt
+const ZIEL = { t5: [40, 80, '5. Liga'], vfl: [70, 110, 'VfL'], bl: [70, 110, 'Verein'], nat: [100, 140, 'Natio'] }, ZIEL_TW = [55, 135, 'Torhüter (3–15 Mio.)'];
+function zielOf(c){ if (!c) return null; if (isGkCard(c)) return ZIEL_TW; const k = (allClubs().find(x => x.k === clubOf(c)) || {}).tier || 'vfl'; return ZIEL[k] || ZIEL.vfl; }
+const fmtWp = v => v == null ? '–' : v.toFixed(1).replace('.', ',') + ' WP';
 function wpHtml(c){ const w = wp(c), z = zielOf(c); if (w == null) return ''; const out = z && (w < z[0] || w > z[1]);
   return `<span class="wp${out ? ' out' : ''}" title="${z ? `Wertpunkte; Zielbereich ${z[2]}: ${z[0]}–${z[1]} WP${out ? ' (außerhalb)' : ''}` : 'Wertpunkte (Torhüter-Formel)'}">${fmtWp(w)}</span>`; }
 const fmtMio = v => v == null ? '–' : v.toFixed(1).replace('.', ',') + ' Mio.';
@@ -567,7 +577,7 @@ function werteHtml(){
   const row = (n, k) => `<tr><td>${n}</td><td>${f1(W[k])}</td></tr>`;
   const g = VALUE.gk;
   return `<div class="notice">Wertpunkte (WP) je Merkmal aus der Bewertung 2 (Mittel aus Lauf 3 und 3b, Stand 20.12.). Der Wert einer Karte ist die Summe. Einsatz = Aktion hinter dem „/“. „–“ = kein Wert (in dieser Zone nicht erlaubt oder nicht bewertet). Werte unter 0: schlechter als „–“ (nichts).<br>
-      Marktwert: Feldspieler (WP − 30) × 0,15 Mio., Torhüter (WP − 35) × 0,15 Mio. Zielbereiche: 5. Liga 40–80, VfL 70–110, Natio 100–140 WP.</div>
+      Marktwert: Feldspieler (WP − 30) × 0,15 Mio., Torhüter (WP − 35) × 0,15 Mio. Zielbereiche (exakt): 5. Liga 40–80, VfL 70–110, Natio 100–140 WP, Torhüter 55–135 WP (3–15 Mio.). Einheit: 120 WP = 1 Tor.</div>
     ${tab('A', 'Angriff')}${tab('D', 'Abwehr')}
     <h3 class="label">Spielerwerte, Token, Zusammenspiel</h3><table class="wtab"><tbody>
       ${row('Tempo je Punkt', 'Wert|tempo')}${row('Präsenz je Punkt', 'Wert|praesenz')}${row('Assist je Punkt', 'Wert|assist')}${row('Kopfball je Punkt', 'Wert|kopf')}${row('Schuss je Punkt', 'Wert|schuss')}

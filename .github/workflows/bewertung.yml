@@ -17,43 +17,43 @@ concurrency: { group: bewertung, cancel-in-progress: false }
 jobs:
   r0:
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 0, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
+    with: { runde: 0, paare: 80000, ordner: ergebnisse-v2-lauf8, poolseed: 1 }
   r1:
     needs: r0
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 1, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
+    with: { runde: 1, paare: 80000, ordner: ergebnisse-v2-lauf8, poolseed: 1 }
   r2:
     needs: r1
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 2, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
+    with: { runde: 2, paare: 80000, ordner: ergebnisse-v2-lauf8, poolseed: 1 }
   r3:
     needs: r2
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 3, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
+    with: { runde: 3, paare: 80000, ordner: ergebnisse-v2-lauf8, poolseed: 1 }
   r4:
     needs: r3
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 4, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
+    with: { runde: 4, paare: 80000, ordner: ergebnisse-v2-lauf8, poolseed: 1 }
   r5:
     needs: r4
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 5, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
+    with: { runde: 5, paare: 80000, ordner: ergebnisse-v2-lauf8, poolseed: 1 }
   r6:
     needs: r5
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 6, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
+    with: { runde: 6, paare: 80000, ordner: ergebnisse-v2-lauf8, poolseed: 1 }
   r7:
     needs: r6
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 7, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
+    with: { runde: 7, paare: 80000, ordner: ergebnisse-v2-lauf8, poolseed: 1 }
   pruef7:
     needs: r7
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 8, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
+    with: { runde: 8, paare: 80000, ordner: ergebnisse-v2-lauf8, poolseed: 1 }
   pruef11:
     needs: r7
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 8, paare: 48000, lineup: 10, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
+    with: { runde: 8, paare: 48000, lineup: 10, ordner: ergebnisse-v2-lauf8, poolseed: 1 }
   abgleich:
     needs: r7
     runs-on: ubuntu-latest
@@ -84,6 +84,20 @@ jobs:
           - A ZM 1 Token-B
           - D ZM 0 Token-R
           - D ZM 1 Token-R
+          - K Regeneriert-3E
+          - K Regeneriert-7E
+          - K erschöpft-3E
+          - K erschöpft-7E
+          - K Schuss-ZO-0
+          - K Schuss-ZO-7
+          - K Schuss-ZM-0
+          - K Schuss-ZM-7
+          - K Schuss-LO-0
+          - K Schuss-LO-7
+          - K Assist-Vorlage-grün
+          - K Assist-Vorlage-normal
+          - D ZD 0 Gelb
+          - D ZM 0 Gelb
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -95,6 +109,7 @@ jobs:
         run: |
           node v2/pool.js 20000 4000 1 > /dev/null
           T="${{ matrix.test }}"; set -- $T
+          if [ "$1" = "K" ]; then node v2/kopplungstest.js "$2" 3000 daten/g2-r8.json | tee "ab-K-$2.txt"; exit 0; fi
           A="${*:4}"
           node v2/ab.js "$1" "$2" "$3" "$A" 3000 daten/g2-r8.json | tee "ab-$1-$2-$3-${A// /_}.txt"
       - uses: actions/upload-artifact@v4
@@ -112,9 +127,9 @@ jobs:
       - name: Bericht auf den Branch bewertung-ergebnisse
         run: |
           git config --global user.name "bewertung-bot"; git config --global user.email "bewertung-bot@users.noreply.github.com"
-          { echo "Direkter Gegentest mit den Gewichten nach Runde 7 (g2-r8), je 3000 Paare. Abweichung in Standardfehlern; über 2,5 σ = Modell liegt daneben."; cat ab/*.txt; } > /tmp/abgleich.txt
+          { echo "Direkter Gegentest mit den Gewichten nach Runde 7 (g2-r8), je 3000 Paare. Abweichung in Standardfehlern; über 2,5 σ = Modell liegt daneben. K| = Kopplungstests (Regeneriert/erschöpft, Schusswert je Zone, Assist bei grüner Vorlage)."; cat ab/*.txt; } > /tmp/abgleich.txt
           git fetch -q origin bewertung-ergebnisse && git worktree add -q --detach /tmp/erg FETCH_HEAD
-          cd /tmp/erg && mkdir -p ergebnisse-v2-lauf5 && cp /tmp/abgleich.txt ergebnisse-v2-lauf5/ && git add ergebnisse-v2-lauf5
+          cd /tmp/erg && mkdir -p ergebnisse-v2-lauf8 && cp /tmp/abgleich.txt ergebnisse-v2-lauf8/ && git add ergebnisse-v2-lauf8
           git commit -qm "Bewertung 2: direkter Gegentest Lauf 5"
           for t in 1 2 3 4 5; do
             git push -q origin HEAD:refs/heads/bewertung-ergebnisse && break

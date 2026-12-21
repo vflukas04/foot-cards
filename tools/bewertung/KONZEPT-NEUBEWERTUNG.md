@@ -120,3 +120,21 @@ Befund aus Lauf 2, per direktem Gegentest bestätigt (gleiche Mannschaft mit/ohn
 - Regeln: Abwehr außer Gelb – Einsatz höchstens Standard (gekappt: Schuss blocken außen vorne/hinten); Abwehr-Standard außer Gelb nie unter 0 (Schuss blocken außen vorne −1,3 → 0).
 - Prüfung vor/hinter dem „/“ für Spielerwerte 0–8: verbleibende Umkehrungen nur dort, wo der Zwang schadet (Ballverlust, Befreiungsschlag aus der Abwehr außen, Sprint bei Tempo bis 4, Rückpass) oder unter 1 WP (Messrauschen).
 - Kartenwerte gegenüber Lauf 4 im Mittel +1,2 WP (SD 2,2).
+
+## Lauf 6 bis 8 (21.12.2026)
+
+**Regel:** Gelb-Rot-Karte bleibt im Deck, spielt „--“, verliert Präsenz-, Kopfball- und Tempoduelle, nach Vorlage kein Schuss, kein Assist, nicht auswechselbar (PR #91).
+
+**Einheit fest:** 120 WP = 1 Tor Tordifferenz je Spiel im Testaufbau (6 Feldspieler + Torhüter, Bot gegen Bot). Bis Lauf 6 wurde der Maßstab je Runde neu gemessen; dadurch ist die Einheit von Lauf zu Lauf geschlichen (0,0088 → 0,0080 Tore je WP), während die Kartenwerte in Toren stabil blieben. Jetzt wird der Maßstab nur noch zur Kontrolle gemessen (Lauf 8: 0,0082). Die Torhüter-Formel wurde mit Faktor 1,0535 in dieselbe Einheit umgerechnet; Torhüterbereich 3–15 Mio. (55–135 WP).
+
+**Neue Merkmale (aus Direkttests gefunden, Werte aus der Kalibrierung):**
+- Gelb-Paare (Standard, Einsatz): mehrere Gelb-Optionen auf einer Karte erhöhen das Gelb-Rot-Risiko. Gewicht noch unruhig zwischen den Läufen.
+- „-- und Regeneriert“ / „-- und erschöpft“ wirken nur über die Einsatzoptionen der Karte: √Anzahl × Einsatzoptionen. Ohne Einsatzoption exakt wirkungslos.
+- Schusswert je Zonenklasse (ZO, ZM, OA; ZM mit Knick bei Schusswert 5). Direkttest: Schuss-Option in ZO bei Schusswert 0 ≈ 12–14 WP, bei 7 ≈ 24–25 WP; in ZM bei 0 ≈ 9–11 WP, bei 7 ≈ 45–49 WP.
+- Assist × grüne Vorlage.
+
+**Endstand:** Mittel aus Lauf 8, 8b, 8c, 8d (Pool-Startwerte 1–4), nur Abwehrregeln angewandt, keine Handkorrekturen. Restfehler je Lauf 5,4–5,8 WP (7 gg 7), 8,6–9,6 WP (11 gg 11). Ein Kartenwert streut zwischen zwei Läufen um ≈ 3 WP; das Mittel aus vier Läufen ist auf ≈ ±1,5 WP genau.
+
+**Vorgehen (Absprache):** Direkttests dienen nur zur Diagnose. Kopplungstests laufen fest in jedem Lauf mit (K|… im Abgleich). Erst wenn eine Abweichung in zwei Läufen über 2,5σ liegt, wird ein Merkmal ergänzt oder umgebaut; die Werte bestimmt dann wieder die Kalibrierung. Das Modell bleibt bis zum Druck unverändert.
+
+**Offene Punkte nach dem Druck:** Schuss-Option außen (LO/RO) bei Schusswert 7 in allen Läufen unterschätzt (gemessen 14,8, Modell ≈ 10–11, bis 3,6σ); Schuss-Option ZM bei Schusswert 0 überschätzt (8,7 gegen 13–16); Assist × grüne Vorlage von der Kalibrierung kleiner als im Test; Gelb-Paare-Standard instabil.
