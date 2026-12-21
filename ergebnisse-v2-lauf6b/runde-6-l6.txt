@@ -1,0 +1,30 @@
+Runde 6: 80000 Paare (60228 gleich teuer, 19772 frei). Maßstab 0.0081 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.006, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.049 Tore (≈ 6.1 Wertpunkte)
+Merkmale mit |z| > 2: 37 von 201
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|assist×ZO-Halten-Optionen   -0.15 +   0.42    6.7
+A|OA|1|Sprint                              0.00   -2.01   -5.5
+D|ZO|1|Gelb                                0.00   -2.65   -4.8
+Wert|assist                                0.41   -0.24   -4.7
+Zusammenspiel|schuss×Schuss-Einsatz        1.56   -0.15   -4.5
+grün|1                                     2.09   -1.65   -4.3
+Wert|schuss                               -0.00 +   0.17    4.0
+A|ZO|0|Ballverlust                        -2.98 +   2.21    3.9
+A|OA|1|Schuss                              0.00   -1.35   -3.9
+Zusammenspiel|tempo×Tempo-Optionen         2.71 +   0.13    3.6
+A|ZO|1|Sprint                              0.00   -3.48   -3.4
+Zusammenspiel|assist×Vorlage-Optionen      0.96 +   0.19    3.4
+Zusammenspiel|Gelb-Paare-Einsatz          -0.12   -0.82   -3.2
+A|ZM|0|Sprint                              3.53   -1.27   -3.1
+A|OA|0|Flanke                              5.35 +   0.62    3.0
+A|ZO|0|Schuss                             10.28 +   0.61    2.9
+A|ZD|0|Querpass                            9.86   -0.55   -2.9
+A|ZO|0|Fehlpass                           -1.37 +   3.03    2.9
+D|ZO|1|Tackling                            0.00 +   1.49    2.8
+A|ZD|0|Ballverlust                        -5.76   -2.11   -2.8
+A|ZD|0|Dribbling                          17.96   -1.22   -2.7
+A|DA|0|Ballverlust                        -2.53   -2.09   -2.7
+A|ZO|1|Schuss                              0.00 +   0.54    2.6
+D|OA|1|Gelb                                0.00 +   1.06    2.6
+Wert|praesenz                              2.68 +   0.12    2.5
