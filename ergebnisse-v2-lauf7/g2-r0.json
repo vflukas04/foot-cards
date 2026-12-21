@@ -191,8 +191,8 @@
   "Zusammenspiel|assist×Vorlage-Optionen": 1.065,
   "Zusammenspiel|assist×ZO-Halten-Einsatz": 0.423,
   "Zusammenspiel|assist×ZO-Halten-Optionen": 0.005,
-  "Zusammenspiel|schuss×Schuss-Einsatz": 1.386,
-  "Zusammenspiel|schuss×Schuss-Optionen": 2.527,
+  "Zusammenspiel|schuss×Schuss-Einsatz": 2,
+  "Zusammenspiel|schuss×Schuss-Optionen": 3.6,
   "Zusammenspiel|tempo×Tempo-Einsatz": 0.388,
   "Zusammenspiel|tempo×Tempo-Optionen": 2.718,
   "grün|0": 4.759,
@@ -200,6 +200,9 @@
   "Zusammenspiel|Gelb-Paare-Standard": -3.029,
   "Zusammenspiel|Gelb-Paare-Einsatz": 0.137,
   "Zusammenspiel|Regeneriert×Einsatz": 0.57,
-  "Zusammenspiel|erschöpft×Einsatz": -0.57
+  "Zusammenspiel|erschöpft×Einsatz": 0,
+  "Zusammenspiel|schuss-über-5×Schuss-Optionen": -1.1,
+  "Zusammenspiel|schuss-über-5×Schuss-Einsatz": -0.6,
+  "Zusammenspiel|assist×Vorlage-grün": 0.5
  }
 }
