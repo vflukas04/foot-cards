@@ -1,0 +1,30 @@
+Runde 3: 80000 Paare (59794 gleich teuer, 20206 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00834; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz -0.001, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.045 Tore (≈ 5.4 Wertpunkte)
+Merkmale mit |z| > 2: 36 von 190
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-ZM-Optionen    4.16   -0.53   -6.5
+D|ZO|1|Gelb                                0.00   -3.23   -6.0
+Wert|assist                                0.38   -0.28   -5.7
+Zusammenspiel|assist×Flanke-Einsatz        0.34 +   0.19    5.3
+A|ZM|0|Schuss                             24.90 +   1.89    4.4
+A|DA|0|Dribbling                           4.70 +   0.61    4.3
+A|ZO|0|Schuss                             11.57 +   0.83    4.1
+D|OA|0|Passabfangen                        4.92   -0.75   -3.7
+D|DA|1|Gelb                                0.00   -1.15   -3.7
+A|OA|0|Schuss                              4.29   -3.53   -3.4
+A|ZD|0|Befreiungsschlag                   11.97   -1.88   -3.4
+Zusammenspiel|assist×Vorlage-Einsatz       0.41   -0.22   -3.2
+Wert|praesenz                              2.77 +   0.15    3.2
+A|ZO|1|Schuss                              1.68 +   0.62    3.1
+Zusammenspiel|assist×Flanke-Optionen       1.28 +   0.16    3.1
+A|OA|0|Flanke                              5.88   -0.62   -3.0
+Zusammenspiel|schuss×Schuss-OA-Einsatz     1.31   -0.20   -3.0
+A|ZM|0|Flanke                             22.38   -1.43   -2.8
+A|DA|0|Kerze                               0.50 +   0.73    2.8
+A|OA|0|Sprint                             -9.55   -0.92   -2.8
+A|OA|1|Flanke                              0.56   -0.40   -2.7
+A|ZM|1|Flanke                              0.00   -1.15   -2.6
+D|DA|0|Tackling                            4.00 +   0.29    2.5
+Zusammenspiel|assist×Vorlage-Optionen      0.91 +   0.14    2.5
+A|OA|1|Dribbling                           0.21 +   0.62    2.5
