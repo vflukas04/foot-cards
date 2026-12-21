@@ -1,0 +1,30 @@
+Runde 1: 80000 Paare (60158 gleich teuer, 19842 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00814; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.008, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.049 Tore (≈ 5.9 Wertpunkte)
+Merkmale mit |z| > 2: 52 von 190
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-ZM-Optionen    5.70   -0.67   -8.3
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     2.78   -0.82   -8.0
+Wert|schuss                                0.56 +   0.29    6.9
+A|ZM|0|Schuss                             21.92 +   1.90    4.5
+D|ZM|0|Tackling                            8.63   -0.96   -4.4
+A|OA|1|Sprint                              0.00   -1.53   -4.3
+Zusammenspiel|schuss-über-5×Schuss-ZM-Einsatz  -2.13 +   2.04    4.3
+A|OA|0|Sprint                            -10.11 +   1.44    4.2
+D|ZD|0|Tackling                            2.32 +   0.94    4.1
+A|DA|1|Dribbling                           0.97   -1.15   -4.1
+A|OA|0|Schuss                              3.02 +   3.94    3.9
+A|ZM|1|Vorlage                             0.99 +   1.57    3.9
+D|ZO|1|Gelb                                0.00   -2.24   -3.9
+Zusammenspiel|schuss×Schuss-OA-Optionen    2.04   -1.01   -3.8
+A|ZM|1|Schuss                              5.23 +   1.57    3.7
+A|ZM|0|Steilpass                          17.31 +   0.89    3.4
+A|DA|0|Kerze                               0.09 +   0.85    3.3
+A|ZM|1|Sprint                              0.00   -3.24   -3.1
+D|DA|1|Passabfangen                        0.03 +   0.62    3.1
+A|ZO|0|Vorlage                             8.72   -0.62   -3.0
+A|ZO|1|Schuss                              1.79 +   0.59    3.0
+Wert|praesenz                              2.83   -0.14   -2.9
+A|ZD|0|Dribbling                          17.24   -1.23   -2.8
+A|ZM|0|Befreiungsschlag                    4.12 +   2.73    2.8
+D|ZD|0|Passabfangen                        6.47 +   0.63    2.8
