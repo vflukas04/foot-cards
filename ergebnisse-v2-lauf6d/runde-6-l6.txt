@@ -1,0 +1,30 @@
+Runde 6: 80000 Paare (60228 gleich teuer, 19772 frei). Maßstab 0.0081 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.005, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.044 Tore (≈ 5.4 Wertpunkte)
+Merkmale mit |z| > 2: 35 von 201
+Merkmal                                   alt     Änderung   z
+D|ZO|1|Gelb                                0.00   -2.76   -4.7
+Zusammenspiel|schuss×Schuss-Optionen       2.52 +   0.15    4.3
+D|ZD|0|Tackling                            2.80   -0.93   -4.0
+A|ZD|0|Querpass                            9.34 +   0.66    3.5
+Zusammenspiel|assist×Flanke-Einsatz        0.40   -0.13   -3.5
+A|OA|1|Schuss                              0.00   -1.20   -3.4
+A|ZM|0|Steilpass                          19.95   -0.89   -3.3
+A|ZM|1|Sprint                              0.00   -3.43   -3.3
+A|DA|0|Kerze                              -0.42 +   0.87    3.2
+D|ZM|1|Passabfangen                        7.80   -0.73   -3.0
+D|OA|1|Gelb                                0.00   -1.12   -2.8
+Zusammenspiel|Gelb-Paare-Standard        -11.42 +   8.69    2.7
+A|OA|1|Flanke                              0.34 +   0.40    2.6
+A|ZO|0|Querpass                            1.31   -0.88   -2.5
+A|OA|0|Dribbling                           3.33 +   0.32    2.5
+D|ZD|0|Schuss blocken                     19.24   -0.67   -2.5
+A|OA|1|Sprint                              0.00   -0.90   -2.5
+Zusammenspiel|schuss×Schuss-Einsatz        1.30 +   0.08    2.5
+A|ZO|1|Querpass                            0.00   -1.40   -2.4
+D|DA|0|Tackling                            3.85 +   0.28    2.4
+D|DA|0|-- und Regeneriert                  0.20 +   1.10    2.3
+D|ZO|1|Passabfangen                        4.25 +   0.90    2.3
+Zusammenspiel|assist×ZO-Halten-Optionen   -0.15 +   0.15    2.3
+D|ZM|0|Passabfangen                       17.20 +   0.54    2.3
+A|DA|0|Fehlpass                           -5.16 +   2.30    2.2
