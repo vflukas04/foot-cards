@@ -1,0 +1,30 @@
+Runde 8: 48000 Paare (36048 gleich teuer, 11952 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00821; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz -0.001, Streuung 1.31
+Restliche Fehlbewertung je Mannschaft: 0.069 Tore (≈ 8.3 Wertpunkte)
+Merkmale mit |z| > 2: 35 von 186
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-Einsatz        1.36 +   0.40    9.7
+Zusammenspiel|assist×ZO-Halten-Optionen    0.01 +   0.58    7.5
+D|ZO|1|Gelb                                0.00   -4.08   -6.0
+A|ZO|1|Schuss                              0.65   -1.34   -5.3
+Wert|assist                                0.28   -0.32   -5.2
+A|OA|1|Schuss                              0.00   -2.01   -4.6
+Wert|schuss                                0.30   -0.24   -4.5
+A|ZM|0|Dribbling                          21.30   -1.40   -4.5
+A|ZO|0|Vorlage                             8.37 +   1.19    4.5
+A|ZM|0|Querpass                           11.17   -1.05   -4.4
+Zusammenspiel|tempo×Tempo-Einsatz          0.46   -0.30   -4.1
+D|OA|1|Passabfangen                        1.82   -0.86   -4.0
+D|ZM|1|Ballgewinn                         10.82   -1.51   -3.9
+A|ZM|1|Schuss                              8.52   -1.98   -3.8
+A|ZM|0|Schuss                             31.39   -2.00   -3.7
+Zusammenspiel|schuss×Schuss-Optionen       2.77 +   0.15    3.5
+A|OA|0|Dribbling                           3.58 +   0.50    3.2
+A|ZO|0|Dribbling                           7.01   -1.93   -3.1
+Wert|tempo                                 2.17   -0.17   -2.9
+A|DA|0|Seitenwechsel                       0.99   -3.65   -2.9
+A|OA|0|Sprint                             -9.41 +   1.16    2.8
+D|ZD|1|Schuss blocken                      7.93 +   0.94    2.5
+A|DA|1|Ball sichern                        0.00   -3.24   -2.5
+A|OA|0|Ball sichern                        2.12 +   0.89    2.5
+A|DA|0|Sprint                            -10.25 +   0.97    2.3
