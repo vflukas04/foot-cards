@@ -1,0 +1,30 @@
+Runde 2: 80000 Paare (60081 gleich teuer, 19919 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00817; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz -0.006, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.045 Tore (≈ 5.5 Wertpunkte)
+Merkmale mit |z| > 2: 33 von 186
+Merkmal                                   alt     Änderung   z
+A|ZO|0|Schuss                             11.37   -1.61   -8.0
+Zusammenspiel|tempo×Tempo-Einsatz          0.39   -0.32   -5.6
+D|ZO|0|Passabfangen                       13.38   -1.24   -4.9
+Zusammenspiel|assist×Vorlage-Optionen      1.30   -0.26   -4.9
+D|ZO|1|Gelb                                0.00   -2.44   -4.5
+Zusammenspiel|tempo×Tempo-Optionen         2.95   -0.15   -4.3
+A|OA|1|Schuss                              0.00   -1.18   -3.5
+D|DA|1|Schuss blocken                      0.63 +   2.18    3.4
+A|OA|0|Ball sichern                        2.23 +   0.94    3.3
+A|ZO|1|Rückpass                            1.32   -3.24   -3.2
+A|ZO|0|Kerze                               3.51   -2.23   -3.2
+D|ZO|1|Ballgewinn                          0.44 +   1.63    3.1
+D|ZD|0|Tackling                            2.38   -0.65   -2.8
+A|OA|1|Sprint                              0.00 +   0.97    2.7
+D|DA|0|Tackling                            4.28   -0.30   -2.7
+A|ZO|0|Ballverlust                        -1.19   -1.43   -2.6
+A|DA|0|Dribbling                           4.94   -0.37   -2.6
+A|OA|0|Sprint                            -10.05 +   0.87    2.6
+A|DA|1|Steilpass                           1.27   -0.61   -2.6
+Zusammenspiel|schuss×Schuss-Einsatz        1.55   -0.08   -2.6
+A|ZM|1|Flanke                              0.00   -1.13   -2.5
+A|ZM|0|Steilpass                          17.30 +   0.65    2.5
+D|ZD|0|Passabfangen                        6.00   -0.57   -2.5
+A|ZO|0|Vorlage                             8.22 +   0.49    2.3
+Zusammenspiel|schuss×Schuss-Optionen       2.65   -0.08   -2.3
