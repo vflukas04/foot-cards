@@ -162,7 +162,7 @@
   function draw(st, s) {
     const t = st.teams[s];
     if (t.pile.length === 0) {
-      t.pile = shuffle(t.discard.filter(id => !t.out.includes(id)));
+      t.pile = shuffle(t.discard);   // Gelb-Rot: Karte bleibt im Stapel und macht nichts (Regel 21.12.2026)
       t.discard = [];
       if (t.pile.length) log(st, `${st.names[s]}: Stapel durchgespielt, neu gemischt.`, 'info');
       // Letztes Mischen der regulären Spielzeit: Der neue Stapel reicht bis zum Ende der zweiten Halbzeit
@@ -197,7 +197,7 @@
       st.through = null;
       c.att.action = 'Steilpass-Lauf'; if (c.def) c.def.action = 'Hinterherlaufen';
       if (!id) { st.ball = to; return change(st, 'Steilpass abgelaufen'); }
-      const r = duel(id, did, 'tempo', 'praesenz', duelBonus(st, att, 'tempo'));
+      const r = duelR(st, att, id, did, 'tempo', 'praesenz', duelBonus(st, att, 'tempo'));
       c.duel = r; st.stats[r.win === 'def' ? defS : att].duels++;
       log(st, `Tempo-Duell nach Steilpass: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') { ratePt(st, id, .5); ratePt(st, did, -.5); } else if (r.win === 'def') { ratePt(st, did, .5); ratePt(st, id, -.5); }
@@ -216,7 +216,7 @@
       st.kerze = false; c.kerze = true;
       c.att.action = 'Kopfball nach Kerze'; if (c.def) c.def.action = 'Kopfball nach Kerze';
       if (!id || !did) { setOut(st, 'keep', 'Der Ball kommt herunter – niemand geht hin'); return endTurn(st, false); }
-      const r = duel(id, did, 'kopf', 'praesenz', duelBonus(st, att, 'kopf'));
+      const r = duelR(st, att, id, did, 'kopf', 'praesenz', duelBonus(st, att, 'kopf'));
       c.duel = r; st.stats[r.win === 'def' ? defS : att].duels++;
       log(st, `Kopfballduell nach der Kerze: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') { ratePt(st, id, .5); ratePt(st, did, -.5); } else if (r.win === 'def') { ratePt(st, did, .5); ratePt(st, id, -.5); }
@@ -230,7 +230,7 @@
       const defS = other(att);
       const did = st.cur.def.id;
       if (!id || !did) { st.cur.presence = false; return; }
-      const r = duel(id, did, 'praesenz', 'tempo', duelBonus(st, att, 'praesenz', auraBonus(st, att)));
+      const r = duelR(st, att, id, did, 'praesenz', 'tempo', duelBonus(st, att, 'praesenz', auraBonus(st, att)));
       st.cur.duel = r; st.stats[r.win === 'def' ? defS : att].duels++;
       log(st, `Präsenz-Duell: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') { ratePt(st, id, .5); ratePt(st, did, -.5); } else if (r.win === 'def') { ratePt(st, did, .5); ratePt(st, id, -.5); }
@@ -244,7 +244,7 @@
         c.possStart = defS; c.ballStart = st.ball;
         c.att = { id: did, alt: null, opt: null, pay: null, fresh: false, zone: st.ball };
         c.def = { id, alt: null, opt: null, pay: null, fresh: false, zone: MIRROR[st.ball], open: true };
-        c.duel = { kind: r.kind, a: r.d, d: r.a, kind2: r.kind2, a2: r.d2, d2: r.a2, win: 'att', swapped: true };
+        c.duel = { kind: r.kind, a: r.d, d: r.a, kind2: r.kind2, a2: r.d2, d2: r.a2, win: 'att', swapped: true, ...(r.red ? { red: r.red === 'att' ? 'def' : 'att' } : {}) };
         log(st, `${card(did).name} kommt zuerst an den Ball: ${st.names[defS]} greift jetzt an und sieht die Karte von ${card(id).name}.`, 'change');
         return;
       }
@@ -328,6 +328,7 @@
       const side = st.cur[ph];
       const t = st.teams[s];
       if (!side.id) { acts.push({ type: 'choose', opt: 0 }); return acts; }
+      if (isRed(st, s, side.id)) { acts.push({ type: 'choose', opt: 0, red: true }); return acts; }
       if (st.cur.header || (st.cur.through && !st.cur.chase) || (st.cur.volley && ph === 'att')) { acts.push({ type: 'choose', opt: 0 }); return acts; }
       // Abwehr nach verlorenem Tempo-Duell (Testregel „überlaufen“): nur gegen Kosten.
       // Option vor „/“: erschöpfen ODER blauer Token · Option hinter „/“: beides · sonst „nicht verteidigen“
@@ -514,7 +515,12 @@
         side.pay = act.pay || null;
         side.gotTok = [];
         side.tired = !!side.id && t.exhausted.includes(side.id);   // spielt außer Atem (für Geräusch und Anzeige)
+        const red = isRed(st, s, side.id);
         if (!side.id) { side.action = '--'; side.green = false; }
+        else if (red && !(st.cur.through && !st.cur.chase) && !st.cur.header) {
+          side.action = '--'; side.green = false; side.red = true;
+          log(st, `${role === 'def' ? 'Abwehr' : 'Angriff'} ${st.names[s]}: ${card(side.id).name} ist vom Platz geflogen und macht nichts („--“).`, role);
+        }
         else if (st.cur.volley && role === 'att') {
           side.action = 'Direktschuss'; side.green = false;
           log(st, `Angriff ${st.names[s]}: ${card(side.id).name} schießt direkt nach der Vorlage (Schusswert ${card(side.id).schuss}).`, role);
@@ -539,9 +545,9 @@
           const how = act.pay === 'exhaust' ? ' (erschöpft)' : act.pay === 'token' ? ' (Token)' : '';
           log(st, `${role === 'def' ? 'Abwehr' : 'Angriff'} ${st.names[s]}: ${card(side.id).name} – ${side.action}${side.green ? ' (grün)' : ''}${how}.`, role);
         }
-        if (role === 'att' && st.cur.volley && !side.id) {
+        if (role === 'att' && st.cur.volley && (!side.id || red)) {
           st.flank = false; st.through = null; st.presence = false; st.volley = false; st.kerze = false;
-          setOut(st, 'keep', 'Keine Karte – kein Schuss'); endTurn(st, false); break;
+          setOut(st, 'keep', red ? 'Vom Platz – kein Schuss nach der Vorlage' : 'Keine Karte – kein Schuss'); endTurn(st, false); break;
         } else if (role === 'att') {
           if (!st.cur.def) {
             const defS = other(st.poss);
@@ -616,6 +622,16 @@
     return { a: ((bonus && bonus.a) || 0) + ta, d: ((bonus && bonus.d) || 0) + td, coachA: ta, coachD: td };
   }
 
+  // Gelb-Rot (Regel 21.12.2026): Die Karte bleibt im Stapel. Wird sie gezogen, macht sie nichts („--“),
+  // Präsenz-, Kopfball- und Tempoduelle sind automatisch verloren, nach einer Vorlage wird nicht geschossen.
+  // Auswechseln kann man sie nicht mehr.
+  const isRed = (st, s, id) => !!id && st.teams[s].out.includes(id);
+  function duelR(st, attS, attId, defId, first, second, bonus) {
+    const r = duel(attId, defId, first, second, bonus);
+    const ra = isRed(st, attS, attId), rd = isRed(st, other(attS), defId);
+    if (ra !== rd) { r.win = ra ? 'def' : 'att'; r.red = ra ? 'att' : 'def'; delete r.kind2; delete r.a2; delete r.d2; }
+    return r;
+  }
   // Duell: zuerst Wert a, bei Gleichstand Wert b
   function duel(attId, defId, first, second, bonus) {
     const A = card(attId), D = defId ? card(defId) : null;
@@ -659,6 +675,12 @@
     res.win = res.a2 === res.d2 ? 'tie' : res.a2 > res.d2 ? 'att' : 'def';
     return res;
   }
+  function headerDuelR(st, attS, a, d) {
+    const r = headerDuel(st, attS, a, d);
+    const ra = isRed(st, attS, a.id), rd = isRed(st, other(attS), d && d.id);
+    if (ra !== rd) { r.win = ra ? 'def' : 'att'; r.red = ra ? 'att' : 'def'; delete r.kind2; delete r.a2; delete r.d2; }
+    return r;
+  }
   function duelText(r) {
     let t = `${r.kind} ${r.a}:${r.d}`;
     if (r.assistA) t += ` (inkl. +${r.assistA} Assist von ${card(r.assistId).name})`;
@@ -666,6 +688,7 @@
     if (r.auraA || r.auraD) t += ` (inkl. +${r.auraA || r.auraD} Ausstrahlung des Torhüters)`;
     if (r.coachA || r.coachD) t += ` (inkl. +1 Trainer${r.coachA && r.coachD ? ' auf beiden Seiten' : r.coachA ? ' Angriff' : ' Abwehr'})`;
     if (r.kind2) t += `, dann ${r.kind2} ${r.a2}:${r.d2}`;
+    if (r.red) t += ` – ${r.red === 'att' ? 'der Angreifer' : 'der Verteidiger'} ist vom Platz geflogen und verliert automatisch`;
     return t;
   }
 
@@ -676,7 +699,7 @@
     // Tempo-Duell nach Steilpass: die nächsten beiden Karten laufen, ihre Aktionen entfallen
     if (st.cur.through && !st.cur.chase) {
       const to = st.cur.through.to;
-      const r = duel(a.id, d.id, 'tempo', 'praesenz', duelBonus(st, attS, 'tempo'));
+      const r = duelR(st, attS, a.id, d.id, 'tempo', 'praesenz', duelBonus(st, attS, 'tempo'));
       st.cur.duel = r; st.stats[r.win === 'def' ? defS : attS].duels++;
       log(st, `Tempo-Duell nach Steilpass: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') { st.ball = to; st.stats[attS].passes++; log(st, `Steilpass kommt an. Ball nach ${ZONE_NAME[to]}.`, 'ok'); setOut(st, 'ok', 'Steilpass kommt an'); return endTurn(st, false); }
@@ -685,7 +708,7 @@
     }
     // Kopfballduell nach Flanke: nur die Kopfballwerte zählen, die Abwehraktion entfällt
     if (st.cur.header) {
-      const r = headerDuel(st, attS, a, d);
+      const r = headerDuelR(st, attS, a, d);
       st.cur.duel = r; st.stats[r.win === 'att' ? attS : defS].duels++;
       log(st, `Kopfballduell: ${duelText(r)}.`, 'duel');
       if (r.win === 'att') return startShot(st, 'Kopfball');
@@ -759,7 +782,7 @@
     if (act === 'Slapstick') {
       const targets = [...(FORWARD[z] ? [FORWARD[z]] : []), ...LATERAL[z]];
       if (da === null || !d || !d.id) return offerMove(st, targets, 'Slapstick');
-      const r = duel(a.id, d.id, 'praesenz', 'tempo', duelBonus(st, attS, 'praesenz', auraBonus(st, attS)));
+      const r = duelR(st, attS, a.id, d.id, 'praesenz', 'tempo', duelBonus(st, attS, 'praesenz', auraBonus(st, attS)));
       st.cur.duel = r; st.stats[r.win === 'def' ? defS : attS].duels++;
       log(st, `Slapstick, Präsenz-Duell: ${duelText(r)}.`, 'duel');
       if (r.win === 'def') return change(st, 'Slapstick misslungen', r);
@@ -767,7 +790,7 @@
       return offerMove(st, targets, 'Slapstick');
     }
     if (act === 'Sprint' && da !== null) {
-      const r = duel(a.id, d.id, 'tempo', 'praesenz', duelBonus(st, attS, 'tempo'));
+      const r = duelR(st, attS, a.id, d.id, 'tempo', 'praesenz', duelBonus(st, attS, 'tempo'));
       st.cur.duel = r; st.stats[r.win === 'def' ? defS : attS].duels++;
       log(st, `Tempo-Duell: ${duelText(r)}.`, 'duel');
       if (r.win === 'def') return change(st, `${act === 'Sprint' ? 'Sprint' : 'Steilpass'} abgelaufen`, r);
@@ -966,7 +989,7 @@
   function startSecondHalf(st) {
     for (const s of ['A', 'B']) {
       const t = st.teams[s];
-      t.pile = shuffle(t.lineup.filter(id => !t.out.includes(id)));
+      t.pile = shuffle(t.lineup.slice());   // inkl. Gelb-Rot-Karten (Regel 21.12.2026)
       t.discard = [];
       const c = coachOf(st, s);
       if (c && c.id === 'c-schultz' && t.exhausted.length) { t.exhausted = []; log(st, `Halbzeitansprache von ${c.name}: Bei ${st.names[s]} sind alle Spieler wieder frisch.`, 'token'); }
@@ -985,6 +1008,7 @@
     if (c) {
       st.stats[c.possStart].turns++;
       if (c.foul) st.holder = null;
+      else if (!changed && c.att && c.att.id && c.att.red) st.holder = null;   // Gelb-Rot-Karte gibt keinen Assist
       else if (!changed && c.att && c.att.id) st.holder = { s: c.possStart, id: c.att.id };
       st.prev = {
         turn: c.turn, minute: c.minute, possStart: c.possStart, ballStart: c.ballStart, possEnd: st.poss, ballEnd: st.ball,
