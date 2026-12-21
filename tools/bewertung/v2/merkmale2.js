@@ -16,7 +16,7 @@ const SE = i => (i === 0 ? 'S' : 'E');
 function features(c) {
   const f = {};
   const add = (k, v = 1) => { f[k] = (f[k] || 0) + v; };
-  const nShot = [0, 0], nSpeed = [0, 0], nAs = { Vorlage: [0, 0], Flanke: [0, 0], 'ZO-Halten': [0, 0] };
+  const nShot = [0, 0], nSpeed = [0, 0], nAs = { Vorlage: [0, 0], Flanke: [0, 0], 'ZO-Halten': [0, 0] }, nGelb = [0, 0];
   for (const [z, r] of Object.entries(c.z)) {
     const k = M.CLS[z];
     r.a.forEach(([a, g], i) => {
@@ -28,6 +28,7 @@ function features(c) {
     });
     r.d.forEach((a, i) => {
       if (a !== '--') add(`D|${k}|${i}|${a}`);
+      if (a === 'Gelb') nGelb[i ? 1 : 0]++;
       for (const t of optTok(r.d, r.dto, r.dt, i)) add(`Token|${t}|${SE(i)}`);
     });
   }
@@ -37,6 +38,9 @@ function features(c) {
   add('Zusammenspiel|tempo×Tempo-Optionen', c.tempo * nSpeed[0]);
   add('Zusammenspiel|tempo×Tempo-Einsatz', c.tempo * nSpeed[1]);
   for (const [g, n] of Object.entries(nAs)) { add(`Zusammenspiel|assist×${g}-Optionen`, c.assist * n[0]); add(`Zusammenspiel|assist×${g}-Einsatz`, c.assist * n[1]); }
+  // Lauf 6 (21.12., Hinweis Simon): Gelb-Rot-Gefahr wächst mit der Zahl der Gelb-Optionen auf derselben Karte (Paare).
+  add('Zusammenspiel|Gelb-Paare-Standard', nGelb[0] * (nGelb[0] - 1) / 2);
+  add('Zusammenspiel|Gelb-Paare-Einsatz', nGelb[1] * nGelb[0] + nGelb[1] * (nGelb[1] - 1) / 2);
   return f;
 }
 // Startwerte für neue Merkmale: Token an Einsatzaktionen halb so viel wie an Standardaktionen, Zusammenspiel Einsatz halb so viel

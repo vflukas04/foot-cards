@@ -14,8 +14,8 @@ const cmd = process.argv[2];
 // Merkmale, die nicht negativ werden dürfen: Einsatzaktionen (freiwillig), Grün, Token
 const nieNegativ = k => /^[AD]\|[A-Z]+\|1\|/.test(k) || k.startsWith('grün') || k.startsWith('Token');
 function startwerte() {
-  // Lauf 5: Start mit den Endgewichten von Lauf 4/4b (v2/start-lauf5.json); ältere Startdateien werden auf die neuen Merkmale übertragen
-  const f = path.join(__dirname, 'start-lauf5.json');
+  // Lauf 6: Start mit den Endgewichten von Lauf 5/5b (v2/start-lauf6.json); ältere Startdateien werden auf die neuen Merkmale übertragen
+  const f = path.join(__dirname, 'start-lauf6.json');
   if (fs.existsSync(f)) { const r = JSON.parse(fs.readFileSync(f, 'utf8')).w; const w = 'Zusammenspiel|tempo×Tempo-Einsatz' in r ? { ...r } : M.uebertrage(r); for (const k in w) if (nieNegativ(k) && w[k] < 0) w[k] = 0; return w; }
   const w = {};
   const csv = fs.readFileSync(path.join(__dirname, '../ergebnisse/gewichte.csv'), 'utf8').trim().split('\n').slice(1);
