@@ -17,17 +17,22 @@ function features(c) {
   const f = {};
   const add = (k, v = 1) => { f[k] = (f[k] || 0) + v; };
   const nShot = [0, 0], nSpeed = [0, 0], nAs = { Vorlage: [0, 0], Flanke: [0, 0], 'ZO-Halten': [0, 0] }, nGelb = [0, 0];
+  let nReg = 0, nErs = 0, nEin = 0;
+  const RE = a => a === '-- und Regeneriert' || a === '-- und erschöpft';
+  const zaehle = (a, i) => { if (a === '-- und Regeneriert') nReg++; else if (a === '-- und erschöpft') nErs++; else if (i === 1 && a !== '--') nEin++; };
   for (const [z, r] of Object.entries(c.z)) {
     const k = M.CLS[z];
     r.a.forEach(([a, g], i) => {
-      if (a !== '--') add(`A|${k}|${i}|${a}`);
+      zaehle(a, i);
+      if (a !== '--' && !RE(a)) add(`A|${k}|${i}|${a}`);
       if (g) add(`grün|${i}`);
       if (SHOT.has(a)) nShot[i ? 1 : 0]++; if (SPEED.has(a)) nSpeed[i ? 1 : 0]++;
       if (ZUARBEIT[a]) nAs[ZUARBEIT[a]][i ? 1 : 0]++; else if (z === 'ZO' && HALTEN_ZO.has(a)) nAs['ZO-Halten'][i ? 1 : 0]++;
       for (const t of optTok(r.a, r.ato, r.at, i)) add(`Token|${t}|${SE(i)}`);
     });
     r.d.forEach((a, i) => {
-      if (a !== '--') add(`D|${k}|${i}|${a}`);
+      zaehle(a, i);
+      if (a !== '--' && !RE(a)) add(`D|${k}|${i}|${a}`);
       if (a === 'Gelb') nGelb[i ? 1 : 0]++;
       for (const t of optTok(r.d, r.dto, r.dt, i)) add(`Token|${t}|${SE(i)}`);
     });
@@ -41,6 +46,10 @@ function features(c) {
   // Lauf 6 (21.12., Hinweis Simon): Gelb-Rot-Gefahr wächst mit der Zahl der Gelb-Optionen auf derselben Karte (Paare).
   add('Zusammenspiel|Gelb-Paare-Standard', nGelb[0] * (nGelb[0] - 1) / 2);
   add('Zusammenspiel|Gelb-Paare-Einsatz', nGelb[1] * nGelb[0] + nGelb[1] * (nGelb[1] - 1) / 2);
+  // Lauf 7 (21.12., Hinweis Lukas): „-- und Regeneriert“ / „-- und erschöpft“ wirken nur über die Einsatzoptionen derselben Karte
+  // (Direkttest: ohne Einsatzoptionen exakt 0; Wert ≈ 0,57 WP × √(Anzahl) × Einsatzoptionen). Eigene Merkmale je Zone entfallen.
+  add('Zusammenspiel|Regeneriert×Einsatz', Math.sqrt(nReg) * nEin);
+  add('Zusammenspiel|erschöpft×Einsatz', Math.sqrt(nErs) * nEin);
   return f;
 }
 // Startwerte für neue Merkmale: Token an Einsatzaktionen halb so viel wie an Standardaktionen, Zusammenspiel Einsatz halb so viel
