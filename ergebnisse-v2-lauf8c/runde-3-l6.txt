@@ -1,0 +1,30 @@
+Runde 3: 80000 Paare (59794 gleich teuer, 20206 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00826; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.001, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.047 Tore (≈ 5.6 Wertpunkte)
+Merkmale mit |z| > 2: 44 von 190
+Merkmal                                   alt     Änderung   z
+D|ZO|1|Gelb                                0.00   -3.52   -6.2
+Zusammenspiel|tempo×Tempo-Optionen         2.95   -0.20   -5.9
+A|OA|0|Sprint                            -11.66 +   1.93    5.8
+A|ZM|0|Schuss                             21.32   -2.29   -5.5
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.30   -0.53   -5.3
+A|ZO|0|Kerze                               3.52   -3.32   -4.8
+A|OA|1|Sprint                              0.00   -1.50   -4.3
+Wert|schuss                                0.41 +   0.17    4.2
+D|DA|1|Gelb                                0.03   -1.27   -4.1
+Zusammenspiel|Gelb-Paare-Einsatz          -0.71 +   0.94    3.9
+A|ZM|0|Querpass                           10.44   -0.63   -3.4
+A|ZO|1|Querpass                            0.00   -1.91   -3.4
+A|OA|0|Ball sichern                        1.86 +   0.90    3.2
+Zusammenspiel|schuss×Schuss-OA-Optionen    0.54 +   0.82    3.1
+D|ZD|1|Ballgewinn                          8.20   -0.78   -3.1
+A|ZO|1|Vorlage                             0.00   -1.15   -2.9
+A|DA|0|Querpass                            4.51 +   0.35    2.8
+D|DA|1|Passabfangen                        0.75 +   0.55    2.8
+D|ZD|0|Passabfangen                        5.58 +   0.63    2.8
+A|ZM|1|Schuss                              2.08 +   1.10    2.7
+Wert|assist                                0.38   -0.12   -2.6
+D|ZO|1|Ballgewinn                          1.89   -1.35   -2.6
+Zusammenspiel|erschöpft×Einsatz           -0.39   -0.15   -2.6
+Zusammenspiel|schuss×Schuss-ZM-Optionen    4.94 +   0.20    2.5
+Wert|kopf                                  1.48 +   0.11    2.5
