@@ -1,10 +1,31 @@
 {
-  "stand": "2026-12-20",
-  "quelle": "Torhüter-Pool (v2/torhueter-pool.js), 400 Zufallstorhüter, je 300 Paare, 7 gegen 7; Regression gewichtet, Testteil: 93 % erklärt, Rest ≈ 1,4 WP über Messrauschen",
-  "nullpunkt": "Torhüter 7-7-7 mit Distanz, 1 gegen 1, Strafraum und Ausstrahlung je 0 = 0 WP (Absprache 20.12.)",
-  "einheit": "Wertpunkte (WP), gleiche Einheit wie Feldspieler (Lauf 3/3b)",
-  "seitenfeld_links_und_rechts": {"1": 45.5, "2": 41.3, "3": 31.8, "4": 22.5, "5": 13.5, "6": 5.1, "7": 0},
-  "mittelfeld": {"1": 35.8, "2": 32.8, "3": 26.8, "4": 20.4, "5": 13.1, "6": 6.7, "7": 0},
-  "je_punkt": {"dist": 2.8, "ovo": 5.4, "box": 3.1, "aura": 2.4},
-  "marktwert": "Mio. € = (WP − 35) × 0,15 (Variante B, Absprache 20.12.: WP-Nullpunkt bleibt 7-7-7/0000, Preise um 5,25 Mio. gesenkt; Torhüter-Spanne etwa 4–14 Mio., mittig in der Feldspieler-Spanne; Feldspieler: (WP − 30) × 0,15)"
+ "stand": "2026-12-21",
+ "quelle": "Torhüter-Pool (v2/torhueter-pool.js), 400 Zufallstorhüter, je 300 Paare, 7 gegen 7; Regression gewichtet, Testteil: 93 % erklärt, Rest ≈ 1,4 WP über Messrauschen",
+ "nullpunkt": "Torhüter 7-7-7 mit Distanz, 1 gegen 1, Strafraum und Ausstrahlung je 0 = 0 WP (Absprache 20.12.)",
+ "einheit": "Wertpunkte (WP) in der festen Einheit 120 WP = 1 Tor (Absprache 21.12.2026); bis dahin Einheit von Lauf 3/3b, umgerechnet mit Faktor 1.0535",
+ "seitenfeld_links_und_rechts": {
+  "1": 47.9,
+  "2": 43.5,
+  "3": 33.5,
+  "4": 23.7,
+  "5": 14.2,
+  "6": 5.4,
+  "7": 0.0
+ },
+ "mittelfeld": {
+  "1": 37.7,
+  "2": 34.6,
+  "3": 28.2,
+  "4": 21.5,
+  "5": 13.8,
+  "6": 7.1,
+  "7": 0.0
+ },
+ "je_punkt": {
+  "dist": 2.9,
+  "ovo": 5.7,
+  "box": 3.3,
+  "aura": 2.5
+ },
+ "marktwert": "Mio. € = (WP − 35) × 0,15 (Variante B, Absprache 20.12.: WP-Nullpunkt bleibt 7-7-7/0000, Preise um 5,25 Mio. gesenkt; Torhüter-Spanne 3–15 Mio. (Absprache 21.12.), mittig in der Feldspieler-Spanne; Feldspieler: (WP − 30) × 0,15)"
 }
