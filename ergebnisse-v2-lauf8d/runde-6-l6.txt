@@ -1,0 +1,30 @@
+Runde 6: 80000 Paare (60228 gleich teuer, 19772 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00823; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.002, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.046 Tore (≈ 5.5 Wertpunkte)
+Merkmale mit |z| > 2: 42 von 190
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-OA-Einsatz     1.36   -0.46   -6.8
+A|ZO|0|Schuss                             12.68   -1.33   -6.5
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.89 +   0.17    4.4
+A|ZM|1|Sprint                              0.00   -4.17   -4.1
+D|ZO|1|Gelb                                0.00   -2.29   -4.0
+A|DA|0|Querpass                            4.91   -0.49   -3.9
+D|ZD|0|Tackling                            3.06   -0.88   -3.9
+A|ZM|0|Ball sichern                       16.80   -1.04   -3.6
+Wert|assist                                0.42 +   0.17    3.6
+A|ZD|0|Querpass                            8.86 +   0.65    3.5
+Wert|schuss                                0.55   -0.14   -3.4
+A|DA|0|Dribbling                           5.15   -0.47   -3.2
+A|DA|0|Ballverlust                        -3.17 +   2.52    3.2
+A|OA|1|Sprint                              0.00   -1.12   -3.1
+A|ZM|1|Schuss                              3.17   -1.25   -3.0
+D|ZD|1|Schuss blocken                      9.12   -0.86   -3.0
+D|ZD|0|Schuss blocken                     19.04   -0.78   -3.0
+A|ZD|0|Sprint                             -4.20 +   2.99    2.9
+A|OA|1|Schuss                              0.00 +   0.98    2.9
+A|OA|0|Sprint                            -10.07 +   0.94    2.8
+A|ZO|0|Querpass                            1.22   -0.94   -2.8
+A|ZM|0|Dribbling                          21.75   -0.67   -2.7
+A|DA|1|Seitenwechsel                       1.27   -2.66   -2.7
+D|DA|0|Ballgewinn                          4.45 +   1.40    2.7
+A|OA|0|Rückpass                           -0.10   -1.99   -2.7
