@@ -1,0 +1,30 @@
+Runde 2: 80000 Paare (60081 gleich teuer, 19919 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00825; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.003, Streuung 1.04
+Restliche Fehlbewertung je Mannschaft: 0.047 Tore (≈ 5.6 Wertpunkte)
+Merkmale mit |z| > 2: 42 von 190
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.39   -0.82   -8.4
+D|ZM|0|Tackling                            9.12   -1.45   -6.6
+A|OA|0|Dribbling                           3.70 +   0.75    6.0
+Zusammenspiel|schuss×Schuss-ZM-Optionen    4.60   -0.44   -5.4
+Zusammenspiel|schuss-über-5×Schuss-ZM-Optionen  -2.30 +   1.77    5.4
+Wert|assist                                0.45   -0.24   -4.9
+A|ZM|1|Schuss                              1.94 +   1.91    4.7
+Zusammenspiel|assist×Flanke-Optionen       1.13 +   0.23    4.6
+A|DA|0|Querpass                            5.06   -0.54   -4.3
+D|DA|0|Tackling                            3.55 +   0.48    4.1
+Wert|tempo                                 2.06 +   0.18    4.0
+A|OA|1|Sprint                              0.00   -1.40   -3.9
+A|ZM|0|Dribbling                          21.16   -0.87   -3.6
+Zusammenspiel|tempo×Tempo-Einsatz          0.63   -0.20   -3.4
+D|ZM|1|Ballgewinn                          9.21 +   0.99    3.2
+D|ZO|1|Gelb                                0.00   -1.85   -3.2
+A|OA|1|Flanke                              0.18   -0.46   -3.1
+A|ZO|1|Schuss                              1.60 +   0.61    3.0
+Zusammenspiel|assist×ZO-Halten-Einsatz     0.20   -0.43   -3.0
+A|ZO|0|Dribbling                           7.28   -1.48   -3.0
+A|OA|0|Flanke                              6.05   -0.58   -2.9
+A|ZO|1|Querpass                            0.00   -1.67   -2.8
+Zusammenspiel|schuss×Schuss-OA-Einsatz     0.84   -0.19   -2.8
+A|OA|0|Ballverlust                        -1.11   -2.70   -2.7
+D|ZM|0|Schuss blocken                      6.63 +   2.69    2.7
