@@ -1,0 +1,30 @@
+Runde 8: 80000 Paare (59968 gleich teuer, 20032 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00823; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.001, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.044 Tore (≈ 5.3 Wertpunkte)
+Merkmale mit |z| > 2: 41 von 186
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|tempo×Tempo-Optionen         3.04   -0.22   -6.5
+A|ZO|0|Schuss                             10.13 +   0.81    4.0
+A|OA|1|Sprint                              0.00   -1.40   -3.9
+D|ZD|1|Tackling                            0.25 +   1.03    3.8
+Zusammenspiel|schuss-über-5×Schuss-Optionen  -0.46   -0.46   -3.5
+Zusammenspiel|schuss×Schuss-Optionen       2.66 +   0.12    3.5
+Zusammenspiel|assist×ZO-Halten-Optionen   -0.14 +   0.20    3.3
+Zusammenspiel|assist×Vorlage-Optionen      1.09 +   0.17    3.2
+Token|B|E                                  1.34   -0.83   -3.1
+A|OA|1|Flanke                              0.23 +   0.41    2.8
+Zusammenspiel|assist×Vorlage-grün          0.19   -0.26   -2.8
+A|DA|1|Steilpass                           1.56   -0.66   -2.8
+D|ZO|1|Gelb                                0.00   -1.57   -2.7
+D|ZD|0|Schuss blocken                     19.25   -0.69   -2.6
+D|ZD|0|Passabfangen                        6.82   -0.61   -2.6
+A|ZD|0|Diagonalball                       14.11 +   2.68    2.6
+grün|0                                     4.97 +   0.33    2.6
+A|DA|0|Kerze                              -0.53 +   0.69    2.6
+Zusammenspiel|assist×Flanke-Einsatz        0.37   -0.09   -2.5
+A|OA|0|Querpass                            2.21   -0.44   -2.5
+A|ZO|1|Vorlage                             0.75   -1.01   -2.4
+A|ZM|0|Sprint                              1.84 +   0.94    2.4
+D|ZO|0|Passabfangen                       13.58   -0.59   -2.4
+A|DA|0|Seitenwechsel                       1.27   -2.36   -2.3
+A|DA|1|Sprint                              0.00   -2.33   -2.3
