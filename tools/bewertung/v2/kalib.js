@@ -10,6 +10,10 @@ const D = path.join(__dirname, '../daten');
 // LINEUP=10 (11 gegen 11) für den Übertragungs-Check; Dateien bekommen dann das Kürzel „-11“
 const LINEUP = +(process.env.LINEUP || 6), TAG = LINEUP === 6 ? '' : `-${LINEUP + 1}`, TOL = 0.01, ANTEIL_FREI = 0.25;
 const cmd = process.argv[2];
+// Einheit (Konvention 21.12.2026): 120 WP = 1 Tor Tordifferenz je Spiel im Testaufbau (6 Feldspieler + Torhüter, Bot gegen Bot).
+// Bis Lauf 6 wurde der Maßstab in jeder Runde neu gemessen und die Gewichte damit umgerechnet; dadurch ist die Einheit von Lauf zu
+// Lauf geschlichen (0,0088 → 0,0080 Tore je WP). Jetzt ist er fest; gemessen wird er nur noch zur Kontrolle.
+const G_FIX = 1 / 120;
 
 // Merkmale, die nicht negativ werden dürfen: Einsatzaktionen (freiwillig), Grün, Token
 const nieNegativ = k => /^[AD]\|[A-Z]+\|1\|/.test(k) || k.startsWith('grün') || k.startsWith('Token');
@@ -73,7 +77,7 @@ if (cmd === 'auswerten') {
   const gleich = rows.filter(x => !x.frei), frei = rows.filter(x => x.frei);
   // Maßstab: Tore je Wertpunkt aus den freien Paaren
   const mx = frei.reduce((s, x) => s + x.dV, 0) / frei.length, my = frei.reduce((s, x) => s + x.d, 0) / frei.length;
-  const g = frei.reduce((s, x) => s + (x.dV - mx) * (x.d - my), 0) / frei.reduce((s, x) => s + (x.dV - mx) ** 2, 0);
+  const gMess = frei.reduce((s, x) => s + (x.dV - mx) * (x.d - my), 0) / frei.reduce((s, x) => s + (x.dV - mx) ** 2, 0), g = G_FIX;
   // Gleich teure Paare: Wirkt ein Merkmal noch? d = Σ β_k ΔF_k (Ridge), β in Toren je Einheit
   const keys = [...new Set(rows.flatMap(x => Object.keys(x.dF)))].sort(), K = keys.length, idx = Object.fromEntries(keys.map((k, i) => [k, i]));
   const XtX = Array.from({ length: K }, () => new Float64Array(K)), Xty = new Float64Array(K);
@@ -91,10 +95,10 @@ if (cmd === 'auswerten') {
   // Neue Gewichte (Wertpunkte): w + β/g, gedämpft; Nebenbedingungen
   const ETA = 0.7, Wn = { ...W };
   for (let a = 0; a < K; a++) { const k = keys[a]; const alt = k in W ? W[k] : M.prior(k); let neu = alt + ETA * beta[a] / g; if (nieNegativ(k)) neu = Math.max(0, neu); Wn[k] = +neu.toFixed(3); }
-  if (!TAG) fs.writeFileSync(path.join(D, `g2-r${runde + 1}.json`), JSON.stringify({ runde: runde + 1, g, paare: rows.length, w: Wn }, null, 1));
+  if (!TAG) fs.writeFileSync(path.join(D, `g2-r${runde + 1}.json`), JSON.stringify({ runde: runde + 1, g, gMess, paare: rows.length, w: Wn }, null, 1));
   // Bericht
   const sdG = Math.sqrt(gleich.reduce((s, x) => s + x.d * x.d, 0) / gleich.length);
-  console.log(`Runde ${runde}: ${rows.length} Paare (${gleich.length} gleich teuer, ${frei.length} frei). Maßstab ${(g).toFixed(4)} Tore je Wertpunkt.`);
+  console.log(`Runde ${runde}: ${rows.length} Paare (${gleich.length} gleich teuer, ${frei.length} frei). Maßstab fest ${g.toFixed(5)} Tore je Wertpunkt (gemessen ${gMess.toFixed(5)}; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).`);
   console.log(`Gleich teure Paare: mittlere Tordifferenz ${(gleich.reduce((s, x) => s + x.d, 0) / gleich.length).toFixed(3)}, Streuung ${sdG.toFixed(2)}`);
   const z = keys.map((k, a) => ({ k, b: beta[a], z: beta[a] / se[a], dw: ETA * beta[a] / g, alt: k in W ? W[k] : M.prior(k) })).sort((x, y) => Math.abs(y.z) - Math.abs(x.z));
   // Genauigkeit: Wie stark unterscheiden sich gleich teure Mannschaften noch (Modell-Schätzung), relativ zum Mannschaftswert?
