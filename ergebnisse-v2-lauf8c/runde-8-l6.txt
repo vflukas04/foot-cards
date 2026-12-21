@@ -1,0 +1,30 @@
+Runde 8: 80000 Paare (59968 gleich teuer, 20032 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00866; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz -0.002, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.045 Tore (≈ 5.4 Wertpunkte)
+Merkmale mit |z| > 2: 36 von 190
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-OA-Einsatz     1.16 +   0.41    6.0
+D|ZO|1|Gelb                                0.00   -2.89   -5.1
+Zusammenspiel|tempo×Tempo-Einsatz          0.61   -0.29   -5.0
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.04 +   0.50    5.0
+Zusammenspiel|schuss×Schuss-ZM-Optionen    4.65 +   0.40    4.9
+A|OA|1|Schuss                              0.00   -1.70   -4.9
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.55 +   0.21    4.9
+A|OA|0|Schuss                              7.85   -4.08   -4.0
+Wert|schuss                                0.64   -0.16   -4.0
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.59 +   0.15    3.7
+A|DA|0|Querpass                            4.21 +   0.45    3.6
+D|DA|1|Gelb                                0.00   -1.07   -3.5
+A|OA|1|Flanke                              0.70   -0.50   -3.5
+Token|R|E                                  1.11 +   0.82    3.1
+Zusammenspiel|assist×ZO-Halten-Einsatz     0.55   -0.44   -3.0
+D|OA|0|Schuss blocken                     -2.62 +   2.99    3.0
+Zusammenspiel|assist×Flanke-Einsatz        0.32 +   0.10    2.9
+A|ZM|0|Querpass                           10.91   -0.53   -2.9
+A|ZD|1|Sprint                              0.00 +   2.86    2.8
+Wert|tempo                                 1.98 +   0.12    2.8
+Zusammenspiel|schuss-über-5×Schuss-ZM-Einsatz  -1.63   -1.23   -2.7
+A|ZD|0|Ball sichern                        6.32 +   1.54    2.6
+A|OA|1|Querpass                            0.00   -0.81   -2.6
+Zusammenspiel|assist×Vorlage-grün          0.22   -0.24   -2.5
+Wert|praesenz                              2.57 +   0.12    2.4
