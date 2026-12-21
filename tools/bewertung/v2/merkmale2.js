@@ -17,13 +17,13 @@ function features(c) {
   const f = {};
   const add = (k, v = 1) => { f[k] = (f[k] || 0) + v; };
   const nShot = [0, 0], nSpeed = [0, 0], nAs = { Vorlage: [0, 0], Flanke: [0, 0], 'ZO-Halten': [0, 0] }, nGelb = [0, 0];
-  let nReg = 0, nErs = 0, nEin = 0;
+  let nReg = 0, nErs = 0, nEin = 0, nVgr = 0;
   const RE = a => a === '-- und Regeneriert' || a === '-- und erschöpft';
   const zaehle = (a, i) => { if (a === '-- und Regeneriert') nReg++; else if (a === '-- und erschöpft') nErs++; else if (i === 1 && a !== '--') nEin++; };
   for (const [z, r] of Object.entries(c.z)) {
     const k = M.CLS[z];
     r.a.forEach(([a, g], i) => {
-      zaehle(a, i);
+      zaehle(a, i); if (a === 'Vorlage' && g) nVgr++;
       if (a !== '--' && !RE(a)) add(`A|${k}|${i}|${a}`);
       if (g) add(`grün|${i}`);
       if (SHOT.has(a)) nShot[i ? 1 : 0]++; if (SPEED.has(a)) nSpeed[i ? 1 : 0]++;
@@ -40,9 +40,14 @@ function features(c) {
   for (const s of ['tempo', 'praesenz', 'assist', 'kopf', 'schuss']) add(`Wert|${s}`, c[s]);
   add('Zusammenspiel|schuss×Schuss-Optionen', c.schuss * nShot[0]);
   add('Zusammenspiel|schuss×Schuss-Einsatz', c.schuss * nShot[1]);
+  // Lauf 7 (Direkttest 21.12.): Schusswert wirkt nicht linear – von 2 auf 5 bringt mehr als von 5 auf 8. Zweite Steigung über 5.
+  add('Zusammenspiel|schuss-über-5×Schuss-Optionen', Math.max(0, c.schuss - 5) * nShot[0]);
+  add('Zusammenspiel|schuss-über-5×Schuss-Einsatz', Math.max(0, c.schuss - 5) * nShot[1]);
   add('Zusammenspiel|tempo×Tempo-Optionen', c.tempo * nSpeed[0]);
   add('Zusammenspiel|tempo×Tempo-Einsatz', c.tempo * nSpeed[1]);
   for (const [g, n] of Object.entries(nAs)) { add(`Zusammenspiel|assist×${g}-Optionen`, c.assist * n[0]); add(`Zusammenspiel|assist×${g}-Einsatz`, c.assist * n[1]); }
+  // Lauf 7 (Hinweis Lukas, Direkttest 21.12.): grüne Vorlage kommt fast immer an, Assist zählt dort mehr
+  add('Zusammenspiel|assist×Vorlage-grün', c.assist * nVgr);
   // Lauf 6 (21.12., Hinweis Simon): Gelb-Rot-Gefahr wächst mit der Zahl der Gelb-Optionen auf derselben Karte (Paare).
   add('Zusammenspiel|Gelb-Paare-Standard', nGelb[0] * (nGelb[0] - 1) / 2);
   add('Zusammenspiel|Gelb-Paare-Einsatz', nGelb[1] * nGelb[0] + nGelb[1] * (nGelb[1] - 1) / 2);

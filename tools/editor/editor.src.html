@@ -256,18 +256,20 @@ function optTok(list, per, rowTok, i){ if (Array.isArray(per)) return per[i] || 
 function features(c){
   const f = {}, add = (k, v = 1) => { f[k] = (f[k] || 0) + v; }, SE = i => i ? 'E' : 'S';
   const nShot = [0, 0], nSpeed = [0, 0], nAs = { Vorlage: [0, 0], Flanke: [0, 0], 'ZO-Halten': [0, 0] }, nGelb = [0, 0];
-  let nReg = 0, nErs = 0, nEin = 0;
+  let nReg = 0, nErs = 0, nEin = 0, nVgr = 0;
   const RE = a => a === '-- und Regeneriert' || a === '-- und erschöpft';
   const zaehle = (a, i) => { if (a === '-- und Regeneriert') nReg++; else if (a === '-- und erschöpft') nErs++; else if (i === 1 && a !== '--') nEin++; };
   for (const [z, r] of Object.entries(c.z)) {
     const k = CLS[z];
-    r.a.forEach(([a, g], i) => { zaehle(a, i); if (a !== '--' && !RE(a)) add(`A|${k}|${i}|${a}`); if (g) add(`grün|${i}`); if (a === 'Schuss') nShot[i ? 1 : 0]++; if (a === 'Sprint') nSpeed[i ? 1 : 0]++; if (a === 'Vorlage' || a === 'Flanke') nAs[a][i ? 1 : 0]++; else if (z === 'ZO' && ['Dribbling', 'Sprint', 'Ball sichern', '--'].includes(a)) nAs['ZO-Halten'][i ? 1 : 0]++; for (const t of optTok(r.a, r.ato, r.at, i)) add(`Token|${t}|${SE(i)}`); });
+    r.a.forEach(([a, g], i) => { zaehle(a, i); if (a === 'Vorlage' && g) nVgr++; if (a !== '--' && !RE(a)) add(`A|${k}|${i}|${a}`); if (g) add(`grün|${i}`); if (a === 'Schuss') nShot[i ? 1 : 0]++; if (a === 'Sprint') nSpeed[i ? 1 : 0]++; if (a === 'Vorlage' || a === 'Flanke') nAs[a][i ? 1 : 0]++; else if (z === 'ZO' && ['Dribbling', 'Sprint', 'Ball sichern', '--'].includes(a)) nAs['ZO-Halten'][i ? 1 : 0]++; for (const t of optTok(r.a, r.ato, r.at, i)) add(`Token|${t}|${SE(i)}`); });
     r.d.forEach((a, i) => { zaehle(a, i); if (a !== '--' && !RE(a)) add(`D|${k}|${i}|${a}`); if (a === 'Gelb') nGelb[i ? 1 : 0]++; for (const t of optTok(r.d, r.dto, r.dt, i)) add(`Token|${t}|${SE(i)}`); });
   }
   for (const s of ['tempo','praesenz','assist','kopf','schuss']) add(`Wert|${s}`, c[s]);
   add('Zusammenspiel|schuss×Schuss-Optionen', c.schuss * nShot[0]); add('Zusammenspiel|schuss×Schuss-Einsatz', c.schuss * nShot[1]);
+  add('Zusammenspiel|schuss-über-5×Schuss-Optionen', Math.max(0, c.schuss - 5) * nShot[0]); add('Zusammenspiel|schuss-über-5×Schuss-Einsatz', Math.max(0, c.schuss - 5) * nShot[1]);
   add('Zusammenspiel|tempo×Tempo-Optionen', c.tempo * nSpeed[0]); add('Zusammenspiel|tempo×Tempo-Einsatz', c.tempo * nSpeed[1]);
   for (const [g, n] of Object.entries(nAs)) { add(`Zusammenspiel|assist×${g}-Optionen`, c.assist * n[0]); add(`Zusammenspiel|assist×${g}-Einsatz`, c.assist * n[1]); }
+  add('Zusammenspiel|assist×Vorlage-grün', c.assist * nVgr);
   add('Zusammenspiel|Gelb-Paare-Standard', nGelb[0] * (nGelb[0] - 1) / 2);
   add('Zusammenspiel|Gelb-Paare-Einsatz', nGelb[1] * nGelb[0] + nGelb[1] * (nGelb[1] - 1) / 2);
   add('Zusammenspiel|Regeneriert×Einsatz', Math.sqrt(nReg) * nEin);

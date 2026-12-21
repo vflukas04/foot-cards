@@ -1,6 +1,6 @@
 {
  "stand": "2026-12-21 (Zwischenstand)",
- "quelle": "Zwischenstand: Mittel der Endgewichte von Lauf 6, 6b und 6c (Gelb-Rot-Regel, Gelb-Paare-Kopplung), in Toren gemittelt und in die feste Einheit umgerechnet: 120 WP = 1 Tor Tordifferenz je Spiel im Testaufbau. Regeneriert/erschöpft nur noch über Kopplung an die Einsatzoptionen (Direkttest 21.12.: 0,57 WP × √Anzahl × Einsatzoptionen; erschöpft spiegelbildlich angenommen). Regeln: Abwehr außer Gelb und „--…“: Standard ≥ 0, Einsatz ≤ Standard. Lauf 6d und Lauf 7 (Bestätigung der Kopplung) folgen.",
+ "quelle": "Zwischenstand: Mittel der Endgewichte von Lauf 6, 6b und 6c (Gelb-Rot-Regel, Gelb-Paare-Kopplung), in Toren gemittelt und in die feste Einheit umgerechnet: 120 WP = 1 Tor Tordifferenz je Spiel im Testaufbau. Regeneriert/erschöpft nur noch über Kopplung an die Einsatzoptionen (Direkttest 21.12.: 0,57 WP × √Anzahl × Einsatzoptionen; erschöpft spiegelbildlich angenommen). Regeln: Abwehr außer Gelb und „--…“: Standard ≥ 0, Einsatz ≤ Standard. Lauf 6d und Lauf 7 (Bestätigung der Kopplung) folgen. Nachtrag 21.12. abends (Direkttests): Schusswert mit zweiter Steigung über 5 (2→5 bei zwei Schuss-Optionen 22,6 ± 1,7 WP, 5→8 15,6 ± 1,4 WP), Assist × grüne Vorlage (+5 Assist: grün 9,6 ± 1,0, normal 6,8 ± 0,9 WP), erschöpft × Einsatz gemessen −0,5 ± 0,3 WP bei 14 Einsatzoptionen, daher 0.",
  "g": 0.008333333333333333,
  "w": {
   "A|DA|0|Ball sichern": -0.059,
@@ -193,8 +193,8 @@
   "Zusammenspiel|assist×Vorlage-Optionen": 1.065,
   "Zusammenspiel|assist×ZO-Halten-Einsatz": 0.423,
   "Zusammenspiel|assist×ZO-Halten-Optionen": 0.005,
-  "Zusammenspiel|schuss×Schuss-Einsatz": 1.386,
-  "Zusammenspiel|schuss×Schuss-Optionen": 2.527,
+  "Zusammenspiel|schuss×Schuss-Einsatz": 2.0,
+  "Zusammenspiel|schuss×Schuss-Optionen": 3.6,
   "Zusammenspiel|tempo×Tempo-Einsatz": 0.388,
   "Zusammenspiel|tempo×Tempo-Optionen": 2.718,
   "grün|0": 4.759,
@@ -202,6 +202,9 @@
   "Zusammenspiel|Gelb-Paare-Standard": -3.029,
   "Zusammenspiel|Gelb-Paare-Einsatz": 0.137,
   "Zusammenspiel|Regeneriert×Einsatz": 0.57,
-  "Zusammenspiel|erschöpft×Einsatz": -0.57
+  "Zusammenspiel|erschöpft×Einsatz": 0.0,
+  "Zusammenspiel|schuss-über-5×Schuss-Optionen": -1.1,
+  "Zusammenspiel|schuss-über-5×Schuss-Einsatz": -0.6,
+  "Zusammenspiel|assist×Vorlage-grün": 0.5
  }
 }
