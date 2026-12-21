@@ -1,0 +1,30 @@
+Runde 8: 80000 Paare (59968 gleich teuer, 20032 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00822; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.003, Streuung 1.04
+Restliche Fehlbewertung je Mannschaft: 0.048 Tore (≈ 5.8 Wertpunkte)
+Merkmale mit |z| > 2: 46 von 190
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-OA-Einsatz     0.97 +   0.41    5.9
+A|OA|1|Sprint                              0.00   -1.96   -5.4
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     2.83 +   0.51    5.2
+D|ZO|1|Gelb                                0.00   -2.68   -4.7
+A|DA|0|Kerze                              -0.99 +   1.25    4.6
+A|ZO|0|Schuss                             11.99 +   0.90    4.5
+A|OA|1|Schuss                              0.00   -1.48   -4.2
+Zusammenspiel|assist×Flanke-Optionen       1.02 +   0.19    3.8
+A|ZO|1|Sprint                              0.00   -3.82   -3.8
+Wert|kopf                                  1.45 +   0.17    3.7
+A|OA|1|Querpass                            0.00   -1.18   -3.7
+Zusammenspiel|tempo×Tempo-Optionen         3.08   -0.13   -3.7
+A|ZM|0|Schuss                             24.41 +   1.59    3.6
+Zusammenspiel|schuss-über-5×Schuss-ZM-Optionen  -0.48   -1.18   -3.6
+grün|0                                     4.94 +   0.46    3.5
+D|ZO|0|Ballgewinn                         11.77 +   3.29    3.2
+A|ZO|0|Kerze                               0.58 +   2.12    3.1
+A|ZD|0|Ballverlust                        -8.34 +   2.29    3.1
+A|ZO|0|Vorlage                             7.85 +   0.62    2.9
+A|ZM|0|Ball sichern                       17.84   -0.83   -2.9
+A|ZO|0|Querpass                            0.35 +   0.98    2.8
+D|ZM|1|Ballgewinn                         10.47   -0.84   -2.7
+A|OA|0|Schuss                              4.11 +   2.68    2.6
+A|ZM|0|Flanke                             23.95   -1.31   -2.6
+A|ZM|1|Schuss                              2.44   -1.04   -2.5
