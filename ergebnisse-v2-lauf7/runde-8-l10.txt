@@ -1,0 +1,30 @@
+Runde 8: 48000 Paare (36048 gleich teuer, 11952 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00816; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.009, Streuung 1.31
+Restliche Fehlbewertung je Mannschaft: 0.078 Tore (≈ 9.3 Wertpunkte)
+Merkmale mit |z| > 2: 45 von 186
+Merkmal                                   alt     Änderung   z
+A|ZM|0|Querpass                           11.21   -1.55   -6.5
+A|ZM|0|Dribbling                          21.51   -1.78   -5.8
+A|ZM|0|Schuss                             33.36   -3.19   -5.8
+D|OA|1|Passabfangen                        1.11 +   1.05    4.9
+A|ZM|0|Ball sichern                       17.82   -1.62   -4.5
+D|DA|0|Tackling                            3.85 +   0.60    4.1
+D|ZO|1|Gelb                                0.00   -2.96   -4.1
+D|OA|0|Passabfangen                        3.85 +   1.01    4.0
+D|ZD|0|Tackling                            3.33   -1.15   -3.9
+A|ZM|0|Steilpass                          17.63   -1.17   -3.5
+Token|R|S                                  4.13 +   0.75    3.3
+A|ZO|0|Vorlage                             8.06 +   0.85    3.2
+A|ZO|0|Kerze                               2.28 +   2.67    3.1
+D|ZM|1|Ballgewinn                         10.52   -1.16   -3.0
+D|ZM|0|Passabfangen                       18.18   -0.86   -2.9
+D|ZD|0|Schuss blocken                     19.25   -0.97   -2.9
+A|DA|0|Diagonalball                        4.02 +   2.61    2.9
+D|ZD|0|Passabfangen                        6.82   -0.85   -2.9
+A|ZD|0|Diagonalball                       14.11 +   3.78    2.9
+A|ZO|1|Sprint                              0.00   -3.53   -2.8
+D|ZM|1|Schuss blocken                      4.53   -3.46   -2.8
+A|ZM|0|Vorlage                            29.57   -3.56   -2.7
+D|ZM|0|Tackling                            9.17   -0.73   -2.7
+D|DA|0|Ballgewinn                          5.73 +   1.83    2.6
+D|OA|1|Ballgewinn                          0.75 +   3.36    2.6
