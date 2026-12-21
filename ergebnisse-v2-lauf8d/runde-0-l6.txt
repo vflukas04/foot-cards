@@ -1,0 +1,30 @@
+Runde 0: 80000 Paare (60037 gleich teuer, 19963 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00819; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.005, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.056 Tore (≈ 6.7 Wertpunkte)
+Merkmale mit |z| > 2: 58 von 190
+Merkmal                                   alt     Änderung   z
+A|ZO|0|Schuss                             15.35   -1.67   -8.3
+A|ZM|1|Schuss                              8.35   -3.12   -7.4
+Wert|schuss                                0.28 +   0.29    6.9
+D|ZO|1|Gelb                                0.00   -2.91   -5.1
+Zusammenspiel|assist×Vorlage-Optionen      1.27   -0.26   -4.9
+D|DA|1|Passabfangen                        0.92   -0.88   -4.4
+D|ZM|1|Gelb                                0.00   -1.80   -4.4
+D|OA|0|Gelb                               -2.93 +   4.38    4.3
+Wert|kopf                                  1.54   -0.19   -4.2
+A|OA|1|Schuss                              0.00   -1.43   -4.2
+A|DA|0|Querpass                            4.87   -0.52   -4.1
+Zusammenspiel|assist×Flanke-Optionen       1.05 +   0.20    4.0
+A|ZO|1|Schuss                              1.04 +   0.75    3.8
+grün|0                                     5.30   -0.47   -3.6
+A|ZO|0|Ballverlust                        -1.11   -1.82   -3.5
+A|OA|0|Querpass                            1.77 +   0.61    3.4
+D|ZM|1|Tackling                            4.88   -0.93   -3.3
+A|OA|0|Seitenwechsel                      -0.01 +   3.16    3.2
+Zusammenspiel|assist×Vorlage-grün         -0.07 +   0.30    3.1
+D|ZM|0|Tackling                            9.30   -0.66   -3.1
+A|ZO|0|Vorlage                             8.09 +   0.63    3.0
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.60 +   0.12    3.0
+D|DA|1|Gelb                                0.66   -0.92   -3.0
+A|OA|0|Schuss                              0.07 +   2.95    2.9
+D|ZD|1|Ballgewinn                          7.89 +   0.74    2.9
