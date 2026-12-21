@@ -1,0 +1,30 @@
+Runde 7: 80000 Paare (59991 gleich teuer, 20009 frei). Maßstab 0.0081 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.001, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.045 Tore (≈ 5.6 Wertpunkte)
+Merkmale mit |z| > 2: 41 von 201
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|assist×Flanke-Einsatz        0.26 +   0.22    5.8
+A|OA|1|Schuss                              0.00   -1.70   -4.9
+A|OA|1|Flanke                              0.74   -0.70   -4.6
+Wert|assist                                0.48   -0.22   -4.5
+Zusammenspiel|assist×Flanke-Optionen       1.42 +   0.24    4.5
+D|ZO|1|Gelb                                0.00   -2.50   -4.2
+D|ZD|0|Tackling                            1.87 +   0.93    4.0
+D|ZM|0|Passabfangen                       17.74 +   0.91    3.9
+A|ZM|0|Flanke                             23.72   -1.94   -3.8
+D|ZD|0|Passabfangen                        6.15 +   0.86    3.6
+Token|R|E                                  1.81   -0.95   -3.5
+A|OA|0|Flanke                              5.14   -0.68   -3.3
+Token|G|E                                  0.74 +   0.96    3.2
+D|ZD|0|-- und Regeneriert                  0.58 +   1.91    3.0
+A|ZO|0|Kerze                               1.97 +   2.07    2.9
+Zusammenspiel|schuss×Schuss-Einsatz        1.38 +   0.10    2.9
+A|DA|1|Steilpass                           0.72 +   0.65    2.7
+A|DA|0|Rückpass                            0.45 +   1.77    2.7
+D|ZM|1|Passabfangen                        7.07 +   0.66    2.7
+D|OA|0|-- und Regeneriert                 -0.89 +   1.14    2.6
+Token|B|E                                  1.75   -0.73   -2.6
+A|ZD|1|Ball sichern                        0.34   -2.69   -2.6
+A|ZO|1|Schuss                              0.81   -0.50   -2.5
+A|DA|0|Steilpass                           4.11 +   1.11    2.4
+D|ZM|0|Tackling                            7.51 +   0.51    2.3
