@@ -6,18 +6,24 @@ const M = require('../merkmale');
 // Lauf 4 (20.12.): nur Sprint hängt am eigenen Tempo. Beim Steilpass entscheidet das Tempo der nächsten Karten,
 // nicht das des Passgebers (Hinweis Lukas). Die Merkmalsnamen bleiben, damit alte Gewichte lesbar sind.
 const SHOT = new Set(['Schuss']), SPEED = new Set(['Sprint']);
+// Lauf 5 (20.12. nachts, Hinweis Lukas): Assist zählt nur, wenn danach ein Mitspieler schießt oder köpft.
+// Gekoppelt wird der Assist deshalb an Vorlage (Direktschuss), Flanke (Kopfballduell) und das Halten des Balls in ZO
+// (Dribbling, Sprint, Ball sichern, „--“: die nächste Karte schießt aus ZO mit Assist). Siehe engine.js startShot/headerDuel.
+const ZUARBEIT = { 'Vorlage': 'Vorlage', 'Flanke': 'Flanke' };
+const HALTEN_ZO = new Set(['Dribbling', 'Sprint', 'Ball sichern', '--']);
 function optTok(list, per, rowTok, i) { if (Array.isArray(per)) return per[i] || ''; if (!rowTok) return ''; return i === list.length - 1 ? rowTok : ''; }
 const SE = i => (i === 0 ? 'S' : 'E');
 function features(c) {
   const f = {};
   const add = (k, v = 1) => { f[k] = (f[k] || 0) + v; };
-  const nShot = [0, 0], nSpeed = [0, 0];
+  const nShot = [0, 0], nSpeed = [0, 0], nAs = { Vorlage: [0, 0], Flanke: [0, 0], 'ZO-Halten': [0, 0] };
   for (const [z, r] of Object.entries(c.z)) {
     const k = M.CLS[z];
     r.a.forEach(([a, g], i) => {
       if (a !== '--') add(`A|${k}|${i}|${a}`);
       if (g) add(`grün|${i}`);
       if (SHOT.has(a)) nShot[i ? 1 : 0]++; if (SPEED.has(a)) nSpeed[i ? 1 : 0]++;
+      if (ZUARBEIT[a]) nAs[ZUARBEIT[a]][i ? 1 : 0]++; else if (z === 'ZO' && HALTEN_ZO.has(a)) nAs['ZO-Halten'][i ? 1 : 0]++;
       for (const t of optTok(r.a, r.ato, r.at, i)) add(`Token|${t}|${SE(i)}`);
     });
     r.d.forEach((a, i) => {
@@ -30,6 +36,7 @@ function features(c) {
   add('Zusammenspiel|schuss×Schuss-Einsatz', c.schuss * nShot[1]);
   add('Zusammenspiel|tempo×Tempo-Optionen', c.tempo * nSpeed[0]);
   add('Zusammenspiel|tempo×Tempo-Einsatz', c.tempo * nSpeed[1]);
+  for (const [g, n] of Object.entries(nAs)) { add(`Zusammenspiel|assist×${g}-Optionen`, c.assist * n[0]); add(`Zusammenspiel|assist×${g}-Einsatz`, c.assist * n[1]); }
   return f;
 }
 // Startwerte für neue Merkmale: Token an Einsatzaktionen halb so viel wie an Standardaktionen, Zusammenspiel Einsatz halb so viel

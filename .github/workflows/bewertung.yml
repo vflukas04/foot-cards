@@ -2,6 +2,7 @@
 # Start: Push auf den Branch bewertung-lauf oder „Run workflow“ im Reiter Actions.
 # 8 Runden 7 gegen 7 mit je 80.000 Paaren, danach Prüfrunde 7 gegen 7 und Übertragungs-Check 11 gegen 11 mit den fertigen Gewichten.
 # Berichte und Gewichte landen auf dem Branch bewertung-ergebnisse (Ordner ergebnisse-v2-lauf3; Lauf 1 in ergebnisse-v2, Lauf 2 in ergebnisse-v2-lauf2).
+# Lauf 5 (20.12. nachts): Assist gekoppelt an Vorlage, Flanke und Ballhalten in ZO; Seed 1, danach 5b mit Seed 2.
 # Lauf 4 (20.12. abends): Steilpass ohne Tempo-Zusammenspiel (nur Sprint), sinnlose Einsatzaktionen auf 0, Seed 1; danach Lauf 4b mit Seed 2.
 # Lauf 3b (20.12.): wie Lauf 3, aber anderer Zufalls-Pool (Seed 2), um die Stabilität der Kartenwerte zu prüfen.
 # Lauf 3 (20.12.): Token und Zusammenspiel getrennt nach Standard/Einsatz, Pool mit allen Kombinationen auch mit Token, danach direkter Gegentest.
@@ -16,43 +17,43 @@ concurrency: { group: bewertung, cancel-in-progress: false }
 jobs:
   r0:
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 0, paare: 80000, ordner: ergebnisse-v2-lauf4, poolseed: 1 }
+    with: { runde: 0, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
   r1:
     needs: r0
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 1, paare: 80000, ordner: ergebnisse-v2-lauf4, poolseed: 1 }
+    with: { runde: 1, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
   r2:
     needs: r1
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 2, paare: 80000, ordner: ergebnisse-v2-lauf4, poolseed: 1 }
+    with: { runde: 2, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
   r3:
     needs: r2
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 3, paare: 80000, ordner: ergebnisse-v2-lauf4, poolseed: 1 }
+    with: { runde: 3, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
   r4:
     needs: r3
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 4, paare: 80000, ordner: ergebnisse-v2-lauf4, poolseed: 1 }
+    with: { runde: 4, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
   r5:
     needs: r4
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 5, paare: 80000, ordner: ergebnisse-v2-lauf4, poolseed: 1 }
+    with: { runde: 5, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
   r6:
     needs: r5
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 6, paare: 80000, ordner: ergebnisse-v2-lauf4, poolseed: 1 }
+    with: { runde: 6, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
   r7:
     needs: r6
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 7, paare: 80000, ordner: ergebnisse-v2-lauf4, poolseed: 1 }
+    with: { runde: 7, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
   pruef7:
     needs: r7
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 8, paare: 80000, ordner: ergebnisse-v2-lauf4, poolseed: 1 }
+    with: { runde: 8, paare: 80000, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
   pruef11:
     needs: r7
     uses: ./.github/workflows/bewertung-runde.yml
-    with: { runde: 8, paare: 48000, lineup: 10, ordner: ergebnisse-v2-lauf4, poolseed: 1 }
+    with: { runde: 8, paare: 48000, lineup: 10, ordner: ergebnisse-v2-lauf5, poolseed: 1 }
   abgleich:
     needs: r7
     runs-on: ubuntu-latest
@@ -113,8 +114,8 @@ jobs:
           git config --global user.name "bewertung-bot"; git config --global user.email "bewertung-bot@users.noreply.github.com"
           { echo "Direkter Gegentest mit den Gewichten nach Runde 7 (g2-r8), je 3000 Paare. Abweichung in Standardfehlern; über 2,5 σ = Modell liegt daneben."; cat ab/*.txt; } > /tmp/abgleich.txt
           git fetch -q origin bewertung-ergebnisse && git worktree add -q --detach /tmp/erg FETCH_HEAD
-          cd /tmp/erg && mkdir -p ergebnisse-v2-lauf4 && cp /tmp/abgleich.txt ergebnisse-v2-lauf4/ && git add ergebnisse-v2-lauf4
-          git commit -qm "Bewertung 2: direkter Gegentest Lauf 4"
+          cd /tmp/erg && mkdir -p ergebnisse-v2-lauf5 && cp /tmp/abgleich.txt ergebnisse-v2-lauf5/ && git add ergebnisse-v2-lauf5
+          git commit -qm "Bewertung 2: direkter Gegentest Lauf 5"
           for t in 1 2 3 4 5; do
             git push -q origin HEAD:refs/heads/bewertung-ergebnisse && break
             sleep $((t * 5)); git fetch -q origin bewertung-ergebnisse && git rebase -q FETCH_HEAD
