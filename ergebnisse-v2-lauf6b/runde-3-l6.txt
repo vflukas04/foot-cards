@@ -1,0 +1,30 @@
+Runde 3: 80000 Paare (59794 gleich teuer, 20206 frei). Maßstab 0.0083 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.004, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.048 Tore (≈ 5.8 Wertpunkte)
+Merkmale mit |z| > 2: 46 von 201
+Merkmal                                   alt     Änderung   z
+Wert|schuss                                0.09 +   0.24    5.7
+D|DA|0|Tackling                            4.15 +   0.60    5.3
+D|ZO|1|Gelb                                0.00   -2.83   -5.2
+A|ZD|0|Befreiungsschlag                   12.34   -2.73   -5.0
+Zusammenspiel|schuss×Schuss-Optionen       2.65   -0.15   -4.6
+A|ZO|0|Schuss                              9.60 +   0.90    4.4
+A|ZD|0|Querpass                            9.65   -0.82   -4.4
+D|ZO|0|-- und erschöpft                    0.05   -4.41   -4.3
+Zusammenspiel|schuss×Schuss-Einsatz        1.39   -0.14   -4.3
+D|ZM|1|Gelb                                0.00   -1.61   -3.9
+A|ZM|1|Dribbling                           0.91   -0.93   -3.8
+A|OA|1|Flanke                              0.06   -0.51   -3.5
+D|DA|1|Schuss blocken                      3.05   -2.25   -3.5
+A|OA|1|Schuss                              0.00   -1.18   -3.5
+A|OA|1|Sprint                              0.54   -1.22   -3.4
+A|ZO|1|Schuss                              0.00 +   0.67    3.4
+Zusammenspiel|Gelb-Paare-Einsatz          -0.40 +   0.83    3.3
+D|ZM|0|Passabfangen                       17.24 +   0.73    3.2
+A|ZM|1|Flanke                              0.00   -1.42   -3.2
+A|ZM|0|Querpass                           11.88   -0.57   -3.0
+A|ZM|0|Dribbling                          22.11   -0.73   -3.0
+A|ZO|0|Ballverlust                        -1.42   -1.60   -2.9
+A|ZO|0|-- und Regeneriert                  3.70   -2.85   -2.9
+A|OA|1|Seitenwechsel                       0.45 +   2.91    2.9
+A|DA|0|Dribbling                           4.44 +   0.39    2.7
