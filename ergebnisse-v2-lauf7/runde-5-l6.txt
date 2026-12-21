@@ -1,0 +1,30 @@
+Runde 5: 80000 Paare (60064 gleich teuer, 19936 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00832; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.002, Streuung 1.04
+Restliche Fehlbewertung je Mannschaft: 0.045 Tore (≈ 5.5 Wertpunkte)
+Merkmale mit |z| > 2: 31 von 183
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-Optionen       2.63   -0.22   -6.6
+A|DA|0|Kerze                               0.83   -1.75   -6.5
+D|ZO|1|Gelb                                0.00   -3.31   -5.7
+A|ZM|0|Dribbling                          20.64 +   1.07    4.4
+D|DA|0|Tackling                            4.16   -0.48   -4.1
+D|DA|1|Gelb                                0.00 +   1.17    3.7
+A|OA|1|Querpass                            0.00   -1.07   -3.3
+A|ZD|1|Ball sichern                        2.15   -3.45   -3.3
+A|ZM|0|Flanke                             21.20 +   1.65    3.3
+Zusammenspiel|tempo×Tempo-Optionen         2.87 +   0.11    3.3
+Zusammenspiel|schuss×Schuss-Einsatz        1.38   -0.11   -3.3
+D|OA|0|Gelb                                1.82   -3.37   -3.3
+A|ZO|0|Schuss                              9.63 +   0.64    3.2
+A|OA|1|Sprint                              0.00   -1.11   -3.1
+A|ZM|0|Schuss                             31.88 +   1.34    3.0
+A|ZM|0|Querpass                           10.31 +   0.56    3.0
+grün|1                                     1.26 +   1.11    2.9
+A|OA|1|Vorlage                             1.73   -1.17   -2.5
+A|DA|0|Dribbling                           5.17   -0.36   -2.5
+A|ZM|0|Steilpass                          16.79 +   0.65    2.4
+A|ZO|1|Querpass                            0.00   -1.36   -2.3
+A|ZO|1|Kerze                               0.00   -2.32   -2.3
+A|ZM|1|Sprint                              0.00   -2.20   -2.2
+A|ZO|1|Sprint                              0.00   -2.17   -2.2
+A|ZO|0|Ballverlust                        -2.83 +   1.21    2.1
