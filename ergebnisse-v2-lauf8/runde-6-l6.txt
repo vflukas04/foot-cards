@@ -1,0 +1,30 @@
+Runde 6: 80000 Paare (60228 gleich teuer, 19772 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00843; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.004, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.048 Tore (≈ 5.7 Wertpunkte)
+Merkmale mit |z| > 2: 41 von 190
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|assist×ZO-Halten-Optionen   -0.03   -0.34   -5.6
+Wert|schuss                                0.28 +   0.22    5.1
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.50   -0.48   -4.8
+A|ZM|1|Flanke                              0.00   -2.16   -4.8
+A|ZM|1|Schuss                              1.17 +   1.92    4.7
+Zusammenspiel|schuss×Schuss-ZM-Optionen    5.04   -0.35   -4.3
+A|ZM|1|Sprint                              0.00   -4.23   -4.2
+A|DA|1|Sprint                              0.00   -3.80   -3.8
+D|ZD|1|Passabfangen                        3.62   -1.43   -3.7
+A|OA|1|Sprint                              0.00   -1.32   -3.7
+A|DA|0|Kerze                              -0.38 +   0.95    3.5
+Zusammenspiel|schuss-über-5×Schuss-ZM-Optionen  -2.94 +   1.15    3.5
+Wert|assist                                0.50 +   0.16    3.4
+A|OA|0|Sprint                            -10.39   -1.09   -3.3
+Zusammenspiel|tempo×Tempo-Optionen         3.08   -0.11   -3.3
+D|ZO|0|Ballgewinn                         15.98   -3.34   -3.3
+D|ZO|1|Gelb                                0.00   -1.86   -3.2
+A|ZM|0|Fehlpass                           -4.85 +   3.26    3.1
+A|OA|1|Dribbling                           0.51 +   0.76    3.0
+A|DA|0|Sprint                            -12.60 +   1.01    3.0
+Zusammenspiel|assist×Flanke-Optionen       1.23   -0.15   -3.0
+Zusammenspiel|assist×ZO-Halten-Einsatz     0.65   -0.41   -2.9
+Zusammenspiel|assist×Vorlage-Einsatz       0.60   -0.19   -2.9
+Zusammenspiel|assist×Vorlage-grün          0.16   -0.26   -2.8
+D|ZD|1|Ballgewinn                          7.97   -0.73   -2.8
