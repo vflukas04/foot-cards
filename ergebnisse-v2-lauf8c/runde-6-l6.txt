@@ -1,0 +1,30 @@
+Runde 6: 80000 Paare (60228 gleich teuer, 19772 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00833; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz -0.000, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.043 Tore (≈ 5.1 Wertpunkte)
+Merkmale mit |z| > 2: 34 von 190
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     2.69 +   0.61    6.0
+A|DA|0|Dribbling                           5.12   -0.80   -5.7
+Zusammenspiel|assist×Flanke-Optionen       1.35   -0.24   -4.7
+A|ZO|0|Schuss                             13.02   -0.90   -4.4
+A|OA|1|Vorlage                             0.81 +   1.97    4.3
+D|DA|0|Tackling                            4.04 +   0.47    4.1
+A|OA|1|Sprint                              0.00   -1.36   -3.8
+Wert|kopf                                  1.65   -0.17   -3.8
+A|DA|0|Querpass                            4.82   -0.48   -3.8
+D|ZO|1|Gelb                                0.00   -2.08   -3.7
+A|OA|0|Dribbling                           3.69   -0.45   -3.6
+Token|G|S                                  4.29   -0.75   -3.5
+A|ZD|0|Dribbling                          15.03 +   1.52    3.4
+D|ZM|0|Gelb                                5.38   -3.40   -3.4
+D|DA|1|Tackling                            1.14 +   0.62    3.3
+Zusammenspiel|schuss-über-5×Schuss-ZM-Einsatz  -0.97   -1.51   -3.3
+Token|R|S                                  3.98 +   0.55    3.1
+A|ZO|1|Querpass                            0.00   -1.73   -3.0
+A|ZM|0|Dribbling                          19.93 +   0.72    2.9
+A|DA|1|Befreiungsschlag                    0.76   -1.79   -2.9
+A|ZO|1|Sprint                              0.00   -2.71   -2.8
+A|ZM|0|Steilpass                          16.58 +   0.69    2.6
+A|ZM|1|Flanke                              0.00   -1.14   -2.6
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.70 +   0.10    2.5
+A|OA|0|Flanke                              5.48 +   0.47    2.3
