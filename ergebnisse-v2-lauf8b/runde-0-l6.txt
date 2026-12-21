@@ -1,0 +1,30 @@
+Runde 0: 80000 Paare (60037 gleich teuer, 19963 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00807; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz -0.000, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.056 Tore (≈ 6.8 Wertpunkte)
+Merkmale mit |z| > 2: 50 von 190
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-ZM-Optionen    5.90   -1.21  -14.7
+A|ZO|0|Schuss                             15.35   -1.87   -9.2
+A|ZM|0|Schuss                             22.05 +   3.48    8.0
+Zusammenspiel|assist×Flanke-Einsatz        0.28 +   0.23    6.5
+A|ZO|1|Schuss                              1.04 +   1.24    6.2
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.60 +   0.24    6.2
+A|ZM|1|Schuss                              8.35   -2.52   -6.2
+A|OA|1|Flanke                              0.64   -0.84   -5.7
+D|ZM|0|Tackling                            9.30   -1.16   -5.4
+Wert|assist                                0.41   -0.21   -4.5
+Zusammenspiel|schuss-über-5×Schuss-ZM-Optionen  -2.30 +   1.53    4.3
+Zusammenspiel|assist×Flanke-Optionen       1.05 +   0.22    4.3
+D|ZM|0|Passabfangen                       18.16   -0.95   -4.1
+A|ZM|0|Fehlpass                           -6.32 +   3.89    3.9
+D|ZO|1|Gelb                                0.00   -2.07   -3.8
+Zusammenspiel|schuss×Schuss-OA-Optionen    2.78   -0.95   -3.7
+A|ZD|0|Dribbling                          18.11   -1.63   -3.7
+Wert|schuss                                0.28 +   0.15    3.7
+A|ZM|1|Flanke                              0.00   -1.63   -3.6
+D|ZM|1|Tackling                            4.88   -1.01   -3.6
+A|ZM|0|Steilpass                          17.38 +   0.92    3.5
+D|ZD|1|Passabfangen                        2.60 +   1.22    3.1
+A|OA|0|Seitenwechsel                      -0.01 +   3.18    3.1
+A|ZD|1|Befreiungsschlag                    0.97   -2.20   -3.1
+A|OA|1|Sprint                              0.00   -1.06   -2.9
