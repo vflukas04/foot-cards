@@ -1,0 +1,30 @@
+Runde 5: 80000 Paare (60064 gleich teuer, 19936 frei). Maßstab 0.0083 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz 0.008, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.046 Tore (≈ 5.5 Wertpunkte)
+Merkmale mit |z| > 2: 43 von 201
+Merkmal                                   alt     Änderung   z
+A|ZO|0|Vorlage                             9.08   -1.30   -6.2
+Zusammenspiel|tempo×Tempo-Einsatz          0.13 +   0.35    6.1
+Zusammenspiel|assist×Vorlage-Optionen      0.86 +   0.25    4.6
+D|OA|1|Gelb                                0.39   -1.63   -4.2
+D|ZO|1|Gelb                                0.00   -2.32   -4.0
+A|DA|0|Sprint                            -10.05   -1.18   -3.5
+Zusammenspiel|schuss×Schuss-Optionen       2.63   -0.11   -3.2
+Zusammenspiel|Gelb-Paare-Einsatz          -0.55 +   0.75    3.1
+A|OA|0|Dribbling                           3.71   -0.39   -3.1
+Token|R|E                                  2.12   -0.77   -2.9
+A|OA|1|Dribbling                           0.17 +   0.69    2.8
+D|ZD|1|Schuss blocken                      8.27 +   0.79    2.7
+D|DA|0|Ballgewinn                          4.32 +   1.39    2.7
+Zusammenspiel|assist×Vorlage-Einsatz       0.25 +   0.19    2.6
+A|ZO|0|Ball sichern                        9.81   -2.04   -2.6
+A|DA|0|Ball sichern                        0.37   -0.76   -2.6
+A|DA|1|Sprint                              0.04   -2.58   -2.6
+D|ZO|0|Schuss blocken                      3.10 +   2.67    2.6
+A|ZD|1|Sprint                              2.08   -2.57   -2.5
+A|ZD|0|Fehlpass                           -7.34   -1.46   -2.5
+A|ZO|0|Dribbling                           7.42   -1.25   -2.5
+D|ZO|1|Passabfangen                        5.20   -0.96   -2.5
+A|OA|0|Fehlpass                           -1.26 +   2.51    2.5
+A|ZD|1|Ball sichern                        0.00 +   2.53    2.4
+D|DA|0|-- und erschöpft                   -2.11 +   2.44    2.4
