@@ -113,3 +113,10 @@ Befund aus Lauf 2, per direktem Gegentest bestätigt (gleiche Mannschaft mit/ohn
 - Regel (Absprache 20.12.): In der Abwehr außer Gelb ist eine Einsatzaktion höchstens so viel wert wie dieselbe Aktion als Standard. Gekappt: Schuss blocken hinter dem „/“ außen vorne und außen hinten.
 - Restfehlbewertung je Mannschaft: 6,0 WP (7 gg 7), 9,1 bzw. 8,9 WP (11 gg 11); Merkmale Lauf 4 gegen 4b: SD 1,2 WP. `v2/gewichte-final.json` ist jetzt das Mittel aus Lauf 4 und 4b.
 - Kartenwerte im Mittel +2,1 WP (SD 2,8); Zielbereiche und Überlappungen der Druckstapel praktisch unverändert.
+
+## Lauf 5 und 5b (21.12. nachts)
+- Assist gekoppelt an Vorlage, Flanke und Ballhalten in ZO (Hinweis Lukas; Assist wirkt im Spiel nur über den nächsten Schuss oder das Kopfballduell). Je Assistpunkt: Vorlage vor dem „/“ 1,1 WP, Flanke 1,2 WP, Ballhalten in ZO etwa 0; unabhängig davon 0,4 WP.
+- Restfehlbewertung je Mannschaft 5,4/5,7 WP (7 gg 7), 9,6/9,1 WP (11 gg 11); Merkmale Lauf 5 gegen 5b: SD 1,0 WP. Gegentests alle innerhalb 2 σ.
+- Regeln: Abwehr außer Gelb – Einsatz höchstens Standard (gekappt: Schuss blocken außen vorne/hinten); Abwehr-Standard außer Gelb nie unter 0 (Schuss blocken außen vorne −1,3 → 0).
+- Prüfung vor/hinter dem „/“ für Spielerwerte 0–8: verbleibende Umkehrungen nur dort, wo der Zwang schadet (Ballverlust, Befreiungsschlag aus der Abwehr außen, Sprint bei Tempo bis 4, Rückpass) oder unter 1 WP (Messrauschen).
+- Kartenwerte gegenüber Lauf 4 im Mittel +1,2 WP (SD 2,2).
