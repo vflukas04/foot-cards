@@ -1,0 +1,30 @@
+Runde 8: 80000 Paare (59968 gleich teuer, 20032 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00817; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz -0.000, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.047 Tore (≈ 5.7 Wertpunkte)
+Merkmale mit |z| > 2: 50 von 190
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-ZM-Optionen    3.50 +   0.98   12.0
+A|ZM|0|Schuss                             27.29   -3.95   -9.2
+Zusammenspiel|tempo×Tempo-Optionen         2.92   -0.30   -8.6
+A|OA|1|Schuss                              1.69   -2.53   -7.4
+Zusammenspiel|schuss×Schuss-OA-Einsatz     0.70 +   0.41    6.0
+Zusammenspiel|schuss-über-5×Schuss-ZM-Optionen   0.58   -2.04   -5.9
+D|ZO|1|Gelb                                0.00   -2.70   -5.0
+A|ZO|1|Schuss                              2.14   -0.99   -4.9
+A|DA|0|Querpass                            4.77   -0.62   -4.9
+A|OA|0|Sprint                            -10.06 +   1.52    4.6
+D|ZM|1|Passabfangen                        8.50   -1.06   -4.4
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.09   -0.44   -4.4
+A|OA|1|Sprint                              0.00   -1.54   -4.3
+Wert|kopf                                  1.57   -0.19   -4.3
+D|OA|0|Gelb                                1.43   -4.26   -4.2
+A|ZM|1|Schuss                              2.74 +   1.71    4.2
+A|ZO|0|Schuss                             12.61   -0.83   -4.1
+D|DA|0|Tackling                            4.05 +   0.46    4.0
+Token|R|S                                  4.63   -0.66   -3.7
+D|OA|0|Tackling                            3.23   -0.63   -3.6
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.96 +   0.13    3.3
+A|DA|0|Sprint                            -11.36 +   1.05    3.3
+D|ZD|1|Ballgewinn                          8.11   -0.83   -3.2
+A|ZO|1|Sprint                              0.00   -3.16   -3.2
+A|ZM|0|Dribbling                          21.29   -0.76   -3.1
