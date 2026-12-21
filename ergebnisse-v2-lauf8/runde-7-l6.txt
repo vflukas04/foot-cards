@@ -1,0 +1,30 @@
+Runde 7: 80000 Paare (59991 gleich teuer, 20009 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00832; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.003, Streuung 1.04
+Restliche Fehlbewertung je Mannschaft: 0.048 Tore (≈ 5.8 Wertpunkte)
+Merkmale mit |z| > 2: 42 von 190
+Merkmal                                   alt     Änderung   z
+A|OA|1|Sprint                              0.00   -2.37   -6.6
+A|DA|0|Kerze                               0.57   -1.56   -5.7
+D|ZO|1|Gelb                                0.00   -3.07   -5.3
+Zusammenspiel|assist×Vorlage-Optionen      0.94 +   0.23    4.2
+Zusammenspiel|schuss-über-5×Schuss-ZM-Optionen  -1.79 +   1.32    4.0
+D|ZM|0|Tackling                            8.58 +   0.88    4.0
+Wert|assist                                0.66   -0.18   -3.6
+D|ZM|0|Passabfangen                       17.55 +   0.85    3.6
+A|OA|1|Schuss                              0.95   -1.18   -3.4
+A|ZM|0|Fehlpass                           -1.58   -3.38   -3.3
+D|ZM|1|Tackling                            3.83 +   0.89    3.2
+Wert|kopf                                  1.59   -0.14   -3.2
+Zusammenspiel|tempo×Tempo-Optionen         2.97 +   0.11    3.1
+Zusammenspiel|schuss×Schuss-ZM-Optionen    4.69   -0.25   -3.0
+A|ZM|0|Kerze                               6.73   -2.17   -2.9
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.83   -0.13   -2.9
+A|OA|0|Ball sichern                        2.10 +   0.82    2.9
+A|DA|1|Sprint                              0.00   -2.82   -2.8
+D|ZD|1|Schuss blocken                      7.42 +   0.83    2.8
+Zusammenspiel|assist×ZO-Halten-Einsatz     0.24 +   0.39    2.8
+A|DA|1|Diagonalball                        0.00   -1.28   -2.7
+D|DA|1|Ballgewinn                          1.12   -0.54   -2.6
+A|ZM|0|Querpass                           11.31   -0.49   -2.6
+D|ZD|1|Ballgewinn                          7.23 +   0.66    2.5
+A|ZM|1|Sprint                              0.00   -2.48   -2.4
