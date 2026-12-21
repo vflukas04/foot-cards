@@ -1,0 +1,30 @@
+Runde 4: 80000 Paare (59920 gleich teuer, 20080 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00827; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.001, Streuung 1.04
+Restliche Fehlbewertung je Mannschaft: 0.046 Tore (≈ 5.6 Wertpunkte)
+Merkmale mit |z| > 2: 52 von 183
+Merkmal                                   alt     Änderung   z
+A|ZO|0|Schuss                             11.24   -1.61   -7.9
+Zusammenspiel|schuss×Schuss-Optionen       2.38 +   0.25    7.4
+Zusammenspiel|tempo×Tempo-Optionen         3.07   -0.20   -5.7
+A|ZM|0|Sprint                              2.41   -1.79   -4.5
+A|ZM|0|Schuss                             33.84   -1.97   -4.5
+Wert|assist                                0.23 +   0.21    4.4
+A|ZM|0|Dribbling                          21.64   -1.00   -4.1
+A|DA|0|Kerze                              -0.23 +   1.06    3.9
+D|ZO|1|Gelb                                0.00   -2.26   -3.9
+A|OA|0|Sprint                            -11.58 +   1.27    3.8
+Zusammenspiel|assist×Vorlage-Einsatz       0.60   -0.23   -3.4
+A|ZO|1|Schuss                              0.66   -0.67   -3.3
+Wert|schuss                                0.32   -0.14   -3.3
+D|ZD|0|Passabfangen                        5.84 +   0.77    3.3
+D|ZM|0|Ballgewinn                         31.52   -2.13   -3.3
+A|ZM|0|Kerze                               7.79   -2.44   -3.3
+Zusammenspiel|schuss×Schuss-Einsatz        1.27 +   0.11    3.3
+D|ZM|1|Gelb                                0.57   -1.35   -3.2
+A|ZM|0|Querpass                           10.91   -0.60   -3.1
+D|DA|1|Gelb                                0.78   -0.99   -3.1
+D|ZM|1|Passabfangen                        7.64   -0.75   -3.1
+A|OA|1|Sprint                              0.00   -1.12   -3.1
+D|ZM|1|Ballgewinn                         10.70   -0.92   -3.0
+D|ZO|1|Schuss blocken                      1.65   -3.04   -3.0
+A|ZO|1|Sprint                              0.00   -2.89   -2.9
