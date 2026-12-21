@@ -1,0 +1,30 @@
+Runde 7: 80000 Paare (59991 gleich teuer, 20009 frei). Maßstab 0.0078 Tore je Wertpunkt.
+Gleich teure Paare: mittlere Tordifferenz -0.005, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.049 Tore (≈ 6.2 Wertpunkte)
+Merkmale mit |z| > 2: 39 von 201
+Merkmal                                   alt     Änderung   z
+A|ZO|0|Schuss                             10.71 +   1.62    7.5
+Zusammenspiel|schuss×Schuss-Optionen       2.66   -0.21   -5.9
+A|ZM|0|Querpass                           10.89 +   1.17    5.9
+A|OA|1|Sprint                              0.00   -1.76   -4.7
+A|ZM|1|Sprint                              0.89   -4.90   -4.6
+D|ZD|1|Schuss blocken                      9.03   -1.23   -4.0
+A|OA|1|Schuss                              0.00   -1.45   -3.9
+A|ZM|0|Schuss                             33.21 +   1.77    3.9
+D|OA|0|Schuss blocken                      1.10   -4.05   -3.8
+D|ZD|0|Tackling                            2.72 +   0.85    3.5
+A|ZM|0|Steilpass                          17.80 +   0.96    3.4
+D|DA|0|Ballgewinn                          8.53   -1.96   -3.3
+A|OA|1|Dribbling                           0.99   -0.83   -3.2
+D|DA|0|-- und erschöpft                   -3.71 +   3.31    3.1
+A|ZO|1|Sprint                              0.00   -3.24   -3.1
+D|ZO|0|-- und Regeneriert                 -0.28 +   3.19    3.0
+A|ZD|1|Sprint                              2.49   -3.12   -2.9
+A|ZD|0|Dribbling                          16.57 +   1.33    2.8
+Token|B|E                                  1.69   -0.80   -2.8
+A|ZM|0|Befreiungsschlag                    3.85 +   2.87    2.7
+A|ZM|0|-- und Regeneriert                  4.72   -2.79   -2.7
+A|OA|0|Seitenwechsel                       1.60 +   2.88    2.6
+D|DA|1|Gelb                                0.20   -0.84   -2.6
+Zusammenspiel|tempo×Tempo-Optionen         2.77 +   0.09    2.5
+A|ZM|0|Kerze                               4.69 +   1.90    2.5
