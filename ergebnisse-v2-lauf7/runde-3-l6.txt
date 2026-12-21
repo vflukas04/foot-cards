@@ -1,0 +1,30 @@
+Runde 3: 80000 Paare (59794 gleich teuer, 20206 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00827; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.006, Streuung 1.04
+Restliche Fehlbewertung je Mannschaft: 0.046 Tore (≈ 5.5 Wertpunkte)
+Merkmale mit |z| > 2: 48 von 183
+Merkmal                                   alt     Änderung   z
+A|ZM|0|Dribbling                          19.73 +   1.91    7.9
+A|ZM|0|Querpass                            9.75 +   1.16    6.1
+Zusammenspiel|assist×Flanke-Optionen       1.46   -0.28   -5.6
+D|ZO|1|Gelb                                0.00   -3.11   -5.4
+D|DA|0|Tackling                            3.65 +   0.58    5.1
+D|ZD|0|Schuss blocken                     19.09   -1.23   -4.7
+Zusammenspiel|schuss×Schuss-Optionen       2.54   -0.15   -4.7
+Zusammenspiel|assist×Vorlage-Einsatz       0.29 +   0.31    4.6
+A|OA|0|Dribbling                           4.24   -0.56   -4.5
+A|ZM|0|Flanke                             20.37 +   2.18    4.4
+A|ZM|0|Schuss                             31.99 +   1.85    4.2
+A|ZM|0|Sprint                              0.98 +   1.43    3.6
+A|ZM|0|Ball sichern                       15.89 +   1.01    3.5
+D|ZD|0|Tackling                            3.04   -0.79   -3.4
+A|ZM|1|Dribbling                           0.01 +   0.80    3.2
+A|ZM|0|Steilpass                          16.31 +   0.82    3.1
+A|ZO|1|Vorlage                             0.42   -1.26   -3.0
+A|OA|1|Vorlage                             2.23   -1.32   -2.9
+A|ZO|0|Schuss                             10.67 +   0.57    2.8
+Wert|tempo                                 2.30   -0.13   -2.8
+A|ZO|0|Ball sichern                       11.10   -2.06   -2.7
+A|DA|0|Ballverlust                        -2.04   -2.13   -2.7
+A|ZM|0|Vorlage                            25.46 +   2.78    2.7
+A|DA|1|Sprint                              0.00   -2.71   -2.7
+Zusammenspiel|schuss×Schuss-Einsatz        1.18 +   0.09    2.7
