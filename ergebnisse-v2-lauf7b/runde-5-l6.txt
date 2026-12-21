@@ -1,0 +1,30 @@
+Runde 5: 80000 Paare (60064 gleich teuer, 19936 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00810; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz -0.006, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.049 Tore (≈ 5.9 Wertpunkte)
+Merkmale mit |z| > 2: 42 von 186
+Merkmal                                   alt     Änderung   z
+D|ZD|1|Schuss blocken                      9.10   -1.61   -5.4
+Zusammenspiel|tempo×Tempo-Optionen         2.92   -0.18   -5.3
+A|OA|1|Schuss                              0.00   -1.66   -4.9
+D|ZD|0|Schuss blocken                     18.81   -1.19   -4.5
+A|OA|1|Sprint                              0.00   -1.58   -4.4
+Zusammenspiel|tempo×Tempo-Einsatz          0.56   -0.24   -4.2
+A|ZM|1|Vorlage                             2.77   -1.63   -4.1
+A|ZO|0|Schuss                             10.32   -0.80   -3.9
+D|OA|0|Passabfangen                        4.47   -0.78   -3.9
+Zusammenspiel|assist×ZO-Halten-Einsatz     1.47   -0.57   -3.6
+D|ZD|0|Ballgewinn                         24.52   -2.56   -3.6
+A|DA|0|Sprint                            -11.38 +   1.12    3.5
+A|DA|1|Seitenwechsel                       1.78   -3.27   -3.3
+D|ZO|1|Gelb                                0.00   -1.72   -3.2
+A|ZO|1|Vorlage                             0.75 +   1.31    3.1
+A|ZD|0|Querpass                            9.94   -0.56   -3.1
+A|OA|1|Steilpass                           1.73   -3.01   -2.9
+Zusammenspiel|assist×Flanke-Optionen       1.43   -0.14   -2.7
+A|OA|0|Kerze                              -1.49 +   2.72    2.7
+A|OA|0|Dribbling                           4.10   -0.33   -2.7
+A|ZM|0|Dribbling                          21.05   -0.64   -2.6
+A|ZO|0|Dribbling                           8.06   -1.29   -2.6
+A|ZD|1|Befreiungsschlag                    0.44   -1.84   -2.6
+D|DA|0|Tackling                            4.55   -0.29   -2.5
+A|OA|0|Schuss                              1.57   -2.59   -2.5
