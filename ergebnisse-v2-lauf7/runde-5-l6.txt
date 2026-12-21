@@ -1,30 +1,30 @@
-Runde 5: 80000 Paare (60064 gleich teuer, 19936 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00832; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
-Gleich teure Paare: mittlere Tordifferenz 0.002, Streuung 1.04
-Restliche Fehlbewertung je Mannschaft: 0.045 Tore (≈ 5.5 Wertpunkte)
-Merkmale mit |z| > 2: 31 von 183
+Runde 5: 80000 Paare (60064 gleich teuer, 19936 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00830; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz -0.000, Streuung 1.04
+Restliche Fehlbewertung je Mannschaft: 0.050 Tore (≈ 6.0 Wertpunkte)
+Merkmale mit |z| > 2: 40 von 186
 Merkmal                                   alt     Änderung   z
-Zusammenspiel|schuss×Schuss-Optionen       2.63   -0.22   -6.6
-A|DA|0|Kerze                               0.83   -1.75   -6.5
-D|ZO|1|Gelb                                0.00   -3.31   -5.7
-A|ZM|0|Dribbling                          20.64 +   1.07    4.4
-D|DA|0|Tackling                            4.16   -0.48   -4.1
-D|DA|1|Gelb                                0.00 +   1.17    3.7
-A|OA|1|Querpass                            0.00   -1.07   -3.3
-A|ZD|1|Ball sichern                        2.15   -3.45   -3.3
-A|ZM|0|Flanke                             21.20 +   1.65    3.3
-Zusammenspiel|tempo×Tempo-Optionen         2.87 +   0.11    3.3
-Zusammenspiel|schuss×Schuss-Einsatz        1.38   -0.11   -3.3
-D|OA|0|Gelb                                1.82   -3.37   -3.3
-A|ZO|0|Schuss                              9.63 +   0.64    3.2
-A|OA|1|Sprint                              0.00   -1.11   -3.1
-A|ZM|0|Schuss                             31.88 +   1.34    3.0
-A|ZM|0|Querpass                           10.31 +   0.56    3.0
-grün|1                                     1.26 +   1.11    2.9
-A|OA|1|Vorlage                             1.73   -1.17   -2.5
-A|DA|0|Dribbling                           5.17   -0.36   -2.5
-A|ZM|0|Steilpass                          16.79 +   0.65    2.4
-A|ZO|1|Querpass                            0.00   -1.36   -2.3
-A|ZO|1|Kerze                               0.00   -2.32   -2.3
-A|ZM|1|Sprint                              0.00   -2.20   -2.2
-A|ZO|1|Sprint                              0.00   -2.17   -2.2
-A|ZO|0|Ballverlust                        -2.83 +   1.21    2.1
+A|DA|0|Kerze                               1.00   -1.84   -6.8
+D|ZO|1|Gelb                                0.00   -3.66   -6.3
+A|OA|0|Flanke                              4.92 +   0.98    4.8
+Zusammenspiel|schuss-über-5×Schuss-Optionen  -0.59   -0.61   -4.7
+A|ZM|0|Querpass                           10.22 +   0.83    4.4
+grün|1                                     0.69 +   1.65    4.4
+A|ZM|0|Dribbling                          20.75 +   1.01    4.1
+A|OA|0|Sprint                            -10.59 +   1.22    3.6
+D|DA|1|Gelb                                0.00 +   1.13    3.6
+A|OA|1|Querpass                            0.00   -1.13   -3.5
+Zusammenspiel|assist×Flanke-Einsatz        0.18 +   0.13    3.5
+A|OA|0|Vorlage                             4.76 +   3.50    3.4
+A|OA|1|Sprint                              0.00   -1.22   -3.4
+A|ZM|1|Steilpass                           0.74   -0.78   -3.3
+A|ZO|1|Sprint                              0.00   -3.27   -3.3
+Zusammenspiel|tempo×Tempo-Einsatz          0.33 +   0.18    3.0
+A|ZM|0|Ball sichern                       16.59 +   0.87    3.0
+A|ZM|1|Sprint                              0.00   -3.06   -3.0
+A|ZM|1|Flanke                              0.66   -1.37   -3.0
+A|OA|1|Flanke                              0.82   -0.44   -3.0
+A|ZO|0|Querpass                            0.25 +   0.96    2.7
+A|OA|1|Steilpass                           1.59   -2.78   -2.7
+grün|0                                     5.16   -0.34   -2.6
+A|OA|1|Vorlage                             1.58   -1.21   -2.6
+D|ZD|0|Tackling                            2.50 +   0.61    2.6
