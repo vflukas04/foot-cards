@@ -1,30 +1,30 @@
-Runde 1: 80000 Paare (60158 gleich teuer, 19842 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00841; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
-Gleich teure Paare: mittlere Tordifferenz -0.005, Streuung 1.03
-Restliche Fehlbewertung je Mannschaft: 0.044 Tore (≈ 5.3 Wertpunkte)
-Merkmale mit |z| > 2: 41 von 183
+Runde 1: 80000 Paare (60158 gleich teuer, 19842 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00837; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz -0.006, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.050 Tore (≈ 6.0 Wertpunkte)
+Merkmale mit |z| > 2: 37 von 186
 Merkmal                                   alt     Änderung   z
-A|DA|0|Querpass                            4.77 +   0.51    4.0
-A|ZM|0|Querpass                           10.24 +   0.75    4.0
-D|ZO|1|Gelb                                0.00   -2.28   -3.9
-Zusammenspiel|assist×Flanke-Optionen       1.02 +   0.19    3.8
-A|ZO|1|Dribbling                           0.00 +   2.62    3.6
-A|DA|0|Steilpass                           4.05 +   1.73    3.5
-A|ZM|0|Schuss                             32.46 +   1.55    3.5
-A|ZM|0|Steilpass                          16.60 +   0.91    3.4
-Zusammenspiel|schuss×Schuss-Einsatz        1.38   -0.11   -3.1
-A|OA|0|Dribbling                           4.41   -0.38   -3.0
-D|ZD|1|Ballgewinn                          7.69 +   0.78    3.0
-Wert|schuss                                0.18 +   0.13    3.0
-A|ZM|0|Sprint                              0.78 +   1.15    2.9
-A|DA|0|Dribbling                           4.69 +   0.40    2.8
-D|DA|1|Tackling                            1.28   -0.53   -2.8
-A|DA|0|Diagonalball                        3.79 +   1.99    2.8
-Wert|assist                                0.53   -0.13   -2.8
-Zusammenspiel|Regeneriert×Einsatz          0.48   -0.14   -2.8
-D|DA|1|Ballgewinn                          1.46   -0.56   -2.7
-A|ZO|1|Kerze                               0.00   -2.75   -2.7
-D|ZM|0|Tackling                            8.75 +   0.58    2.7
-A|OA|1|Schuss                              0.00   -0.92   -2.6
-A|ZD|0|Steilpass                          10.65 +   2.68    2.6
-D|ZD|0|Passabfangen                        7.04   -0.61   -2.6
-D|OA|0|Passabfangen                        3.58 +   0.51    2.5
+Zusammenspiel|schuss×Schuss-Optionen       3.02   -0.23   -6.9
+Zusammenspiel|schuss×Schuss-Einsatz        1.51   -0.22   -6.5
+Wert|schuss                                0.14 +   0.21    4.9
+D|ZO|1|Gelb                                0.00   -2.67   -4.6
+Zusammenspiel|tempo×Tempo-Optionen         3.05 +   0.12    3.5
+A|DA|0|Querpass                            4.93 +   0.43    3.4
+A|ZD|0|Querpass                            9.70   -0.61   -3.3
+A|ZD|0|Fehlpass                           -6.62   -1.70   -3.0
+A|ZM|0|Steilpass                          17.44 +   0.80    3.0
+A|ZO|0|Schuss                             10.74   -0.60   -3.0
+A|OA|1|Schuss                              0.00   -1.02   -2.9
+A|DA|1|Diagonalball                        0.22   -1.38   -2.9
+Zusammenspiel|assist×ZO-Halten-Optionen    0.12   -0.18   -2.9
+D|ZD|1|Passabfangen                        2.38 +   1.11    2.9
+Zusammenspiel|assist×Vorlage-Einsatz       0.51   -0.19   -2.8
+A|ZM|1|Dribbling                           0.00 +   0.66    2.7
+A|DA|0|Dribbling                           4.78 +   0.37    2.6
+A|ZM|1|Querpass                            0.92   -0.69   -2.6
+Zusammenspiel|assist×Vorlage-grün          0.13   -0.24   -2.5
+Zusammenspiel|assist×Vorlage-Optionen      1.29   -0.14   -2.5
+Zusammenspiel|assist×Flanke-Optionen       0.98 +   0.13    2.5
+Wert|tempo                                 2.22   -0.11   -2.5
+A|DA|1|Dribbling                           1.01   -0.65   -2.4
+A|ZM|0|Dribbling                          21.05 +   0.57    2.3
+A|OA|1|Rückpass                            0.66   -2.36   -2.3
