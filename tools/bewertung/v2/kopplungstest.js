@@ -25,6 +25,10 @@ const T = {
   'Schuss-LO-0': { schuss: 'LO', s: 0 }, 'Schuss-LO-7': { schuss: 'LO', s: 7 },
   // Assist +5 bei einer Vorlage in ZO (grün oder normal), sonst keine Vorlage/Flanke
   'Assist-Vorlage-grün': { assist: 1 }, 'Assist-Vorlage-normal': { assist: 0 },
+  // Merkmalsanalyse 22.12. (Konsistenztest mit Druckkarten): Präsenz × Dribbling, Einsatz-Sättigung, Assist × Flanke
+  'Präsenz-mit-Dribbling': { praes: true, dribbling: ['LO', 'ZM', 'RO'] }, 'Präsenz-ohne-Dribbling': { praes: true, dribbling: [] },
+  'Einsatz-erste': { einsatz: 0 }, 'Einsatz-siebte': { einsatz: 6 },
+  'Assist-Flanke': { flanke: true },
 };
 const t0 = T[TEST]; if (!t0) { console.error('Unbekannter Test: ' + TEST + ' (bekannt: ' + Object.keys(T).join(', ') + ')'); process.exit(1); }
 for (let t = 0; t < N; t++) {
@@ -33,7 +37,20 @@ for (let t = 0; t < N; t++) {
   const base = JSON.parse(JSON.stringify(L[0])), vari = JSON.parse(JSON.stringify(L[0]));
   base.id = 'XB' + t; vari.id = 'XV' + t;
   for (const card of [base, vari]) for (const z of Object.keys(card.z)) norm(card.z[z]);
-  if (t0.akt) {
+  if (t0.praes) {
+    for (const card of [base, vari]) for (const z of Object.keys(card.z)) { const x = card.z[z]; x.a = x.a.map(([a, g]) => [a === 'Dribbling' ? 'Querpass' : a, g]); if (t0.dribbling.includes(z)) x.a[0] = ['Dribbling', 0]; }
+    base.praesenz = 2; vari.praesenz = 6;
+  } else if (t0.einsatz !== undefined) {
+    const EZ = ['LO', 'RO', 'ZO', 'LD', 'RD', 'ZD'];
+    for (const card of [base, vari]) for (const z of Object.keys(card.z)) {
+      const x = card.z[z]; x.a = [x.a[0]]; x.ato = [x.ato[0] || '']; x.d = [x.d[0]]; x.dto = [x.dto[0] || ''];
+      if (EZ.indexOf(z) > -1 && EZ.indexOf(z) < t0.einsatz) { if (z.endsWith('D')) { x.d.push('Tackling'); x.dto.push(''); } else { x.a.push(['Dribbling', 0]); x.ato.push(''); } }
+    }
+    vari.z.ZM.a.push(['Dribbling', 0]); vari.z.ZM.ato.push('');
+  } else if (t0.flanke) {
+    for (const card of [base, vari]) for (const z of Object.keys(card.z)) { const x = card.z[z]; x.a = x.a.map(([a, g]) => [a === 'Vorlage' || a === 'Flanke' ? 'Querpass' : a, g]); if (z === 'LO' || z === 'RO') x.a[0] = ['Flanke', 0]; }
+    base.assist = 1; vari.assist = 6;
+  } else if (t0.akt) {
     for (const card of [base, vari]) for (const z of Object.keys(card.z)) {
       const x = card.z[z]; x.a = [x.a[0]]; x.ato = [x.ato[0] || '']; x.d = [x.d[0]]; x.dto = [x.dto[0] || ''];
       if (t0.ez.includes(z)) { x.a.push(['Dribbling', 0]); x.ato.push(''); }

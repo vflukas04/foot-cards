@@ -267,7 +267,7 @@ function features(c){
   }
   for (const s of ['tempo','praesenz','assist','kopf','schuss']) add(`Wert|${s}`, c[s]);
   for (const z of ['ZO', 'ZM', 'OA']) { const n = nShotZ[z] || [0, 0]; add(`Zusammenspiel|schuss×Schuss-${z}-Optionen`, c.schuss * n[0]); add(`Zusammenspiel|schuss×Schuss-${z}-Einsatz`, c.schuss * n[1]); }
-  { const n = nShotZ.ZM || [0, 0]; add('Zusammenspiel|schuss-über-5×Schuss-ZM-Optionen', Math.max(0, c.schuss - 5) * n[0]); add('Zusammenspiel|schuss-über-5×Schuss-ZM-Einsatz', Math.max(0, c.schuss - 5) * n[1]); }
+  for (const z of ['ZO', 'ZM', 'OA']) { const n = nShotZ[z] || [0, 0], m = n[0] + n[1]; add(`Zusammenspiel|schuss-über-3×Schuss-${z}`, Math.max(0, c.schuss - 3) * m); add(`Zusammenspiel|schuss-über-6×Schuss-${z}`, Math.max(0, c.schuss - 6) * m); }
   add('Zusammenspiel|tempo×Tempo-Optionen', c.tempo * nSpeed[0]); add('Zusammenspiel|tempo×Tempo-Einsatz', c.tempo * nSpeed[1]);
   for (const [g, n] of Object.entries(nAs)) { add(`Zusammenspiel|assist×${g}-Optionen`, c.assist * n[0]); add(`Zusammenspiel|assist×${g}-Einsatz`, c.assist * n[1]); }
   add('Zusammenspiel|assist×Vorlage-grün', c.assist * nVgr);
