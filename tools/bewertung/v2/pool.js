@@ -121,6 +121,21 @@ for (const kb of E.kombinationen()) {
 }
 ({ m, mt } = zaehleKomb(pool));
 
+// 4b. Lauf 9 (22.12.2026): die echten Druckkarten selbst kommen in den Pool (je 6 unveränderte Kopien und 6 Varianten mit
+// leicht verrauschten Spielerwerten). Der Konsistenztest mit den Druckkarten hatte gezeigt, dass das Modell auf den echten
+// Karten deutlich mehr danebenliegt als auf dem Zufallspool (Abweichung je Karte ≈ 6 WP).
+const DRUCK = path.join(__dirname, '../daten/druckkarten.json');
+let echtImPool = 0;
+if (fs.existsSync(DRUCK) && !process.env.OHNE_DRUCK) {
+  for (const p of JSON.parse(fs.readFileSync(DRUCK, 'utf8')).players) for (let k = 0; k < 12; k++) {
+    const c = { id: `D${echtImPool}`, name: p.name, typ: p.typ || '', nr: 0, col: 'grau', z: {} };
+    for (const s of ['tempo', 'praesenz', 'assist', 'kopf', 'schuss']) { let v = p[s] || 0; if (k >= 6 && R() < 0.3) v += R() < 0.5 ? -1 : 1; c[s] = Math.max(0, Math.min(8, v)); }
+    for (const z of ZONES) c.z[z] = clean(p.z[z], z);
+    pool.push(c); echtImPool++;
+  }
+  console.log(`Druckkarten im Pool: ${echtImPool}`);
+}
+
 // 5. Prüfen und speichern
 function haeufigkeit(liste, seite, x, g) {
   let s = 0; for (const c of liste) for (const z of GRUPPE[g]) s += zaehl(c.z[z], seite, x);

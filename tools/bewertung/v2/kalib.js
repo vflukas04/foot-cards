@@ -18,8 +18,8 @@ const G_FIX = 1 / 120;
 // Merkmale, die nicht negativ werden dürfen: Einsatzaktionen (freiwillig), Grün, Token
 const nieNegativ = k => /^[AD]\|[A-Z]+\|1\|/.test(k) || k.startsWith('grün') || k.startsWith('Token');
 function startwerte() {
-  // Lauf 8: Start mit Lauf 7 und Schusswert je Zonenklasse aus Direkttests (v2/start-lauf8.json); ältere Startdateien werden auf die neuen Merkmale übertragen
-  const f = path.join(__dirname, 'start-lauf8.json');
+  // Lauf 9: Start mit dem Endstand aus Lauf 8 (v2/start-lauf9.json), Druckkarten im Pool; ältere Startdateien werden auf die neuen Merkmale übertragen
+  const f = path.join(__dirname, 'start-lauf9.json');
   if (fs.existsSync(f)) { const r = JSON.parse(fs.readFileSync(f, 'utf8')).w; const w = 'Zusammenspiel|tempo×Tempo-Einsatz' in r ? { ...r } : M.uebertrage(r); for (const k in w) if (nieNegativ(k) && w[k] < 0) w[k] = 0; return w; }
   const w = {};
   const csv = fs.readFileSync(path.join(__dirname, '../ergebnisse/gewichte.csv'), 'utf8').trim().split('\n').slice(1);
