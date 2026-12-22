@@ -138,3 +138,11 @@ Befund aus Lauf 2, per direktem Gegentest bestätigt (gleiche Mannschaft mit/ohn
 **Vorgehen (Absprache):** Direkttests dienen nur zur Diagnose. Kopplungstests laufen fest in jedem Lauf mit (K|… im Abgleich). Erst wenn eine Abweichung in zwei Läufen über 2,5σ liegt, wird ein Merkmal ergänzt oder umgebaut; die Werte bestimmt dann wieder die Kalibrierung. Das Modell bleibt bis zum Druck unverändert.
 
 **Offene Punkte nach dem Druck:** Schuss-Option außen (LO/RO) bei Schusswert 7 in allen Läufen unterschätzt (gemessen 14,8, Modell ≈ 10–11, bis 3,6σ); Schuss-Option ZM bei Schusswert 0 überschätzt (8,7 gegen 13–16); Assist × grüne Vorlage von der Kalibrierung kleiner als im Test; Gelb-Paare-Standard instabil.
+
+## Lauf 10 und Konsistenztest (22.12.2026)
+
+- Schusswert als Kurve je Zone (Knicke bei 3 und 6); Kalibrierung mit 25 % gezielten Paaren (dieselbe Mannschaft, eine Karte in genau einem Merkmal verändert: Schuss-Option je Zone bei zufälligem Schusswert, Assist bei Flanken, zweite Gelb-Option).
+- Nur zwei Läufe (10, 10b); statt weiterer Läufe werden je Lauf die Runden 5–9 gemittelt (an Lauf 8 geprüft: Streuung zwischen zwei Läufen 4,1 → 3,2 WP). Komplette Mehrfachläufe nur, wenn es einen Grund gibt.
+- Kopplungstests danach fast alle im Rahmen; noch daneben: Schuss-Option bei Schusswert 0 im Mittelfeld und außen (Modell ≈ 3–4 WP zu hoch).
+- Konsistenztest mit den Druckkarten (zufällige 6+1-Mannschaften nur aus Druckkarten, ≈ 100.000 Spiele, Skripte außerhalb des Repos): gleich teure Mannschaften spielen ausgeglichen (−0,012 ± 0,019 Tore). Einzelne Druckkarten weichen aber um etwa ±7 WP (≈ ±1 Mio.) von ihrem Modellwert ab; das hat sich durch die Schuss-Kurve nicht verbessert. Eine Merkmalsanalyse fand keine einzelne Kopplung, die das erklärt (das stärkste Signal, Präsenz × Dribbling, war im Direkttest ein Scheinzusammenhang).
+- Entscheidung (Lukas, 22.12.): Für den Druck gelten die Modellwerte; ±1 Mio. je Karte wird akzeptiert. Eine Korrektur je Karte aus dem Konsistenztest wäre möglich, wird aber nicht verwendet.
