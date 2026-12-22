@@ -50,18 +50,21 @@ Herleitung (Startwerte, nach den ersten Partien anpassen):
 ## Trainer (Schalter, seit 08.12.2026)
 Häkchen „mit Trainern“ in der Übersicht. Vor allem anderen wird gedraftet: Wer in Runde 1 nicht zuerst einen Stapel nennt, wählt zuerst einen von fünf Trainern, danach der andere. Der Trainer gilt das ganze Turnier.
 
-Jeder Trainer bringt **zum Anpfiff jedes Spiels einen Token** und hat **eine Fähigkeit**:
+Jeder Trainer bringt **zum Anpfiff jedes Spiels einen Token** und hat **eine Fähigkeit, die genau diesen Token kostet** (seit 22.12.2026, wie auf den Druckkarten):
 
 | Trainer | Token | Fähigkeit |
 |---|---|---|
-| Tobias Schweinsteiger | rot | Last-Minute: in Schlussphase und Nachspielzeit +1 Punkt auf jeden eigenen Abschluss |
-| Daniel Thioune | grün | Umschaltspiel: +1 Tempo in jedem Tempo-Duell |
-| Claus-Dieter Wollitz | blau | Kampfgeist: +1 Präsenz in jedem Präsenz-Duell |
-| Uwe Koschinat | blau | Lufthoheit: +1 Kopfball in jedem Kopfballduell |
-| Timo Schultz | grün | Halbzeitansprache: zur zweiten Halbzeit sind alle eigenen Spieler wieder frisch |
+| Tobias Schweinsteiger | rot | Last-Minute: ab der 80. Minute Rot abgeben, einen eigenen Ballverlust rückgängig machen, Ball bleibt |
+| Daniel Thioune | grün | Umschaltspiel: Grün im Tempo-Duell abgeben, +2 Tempo |
+| Claus-Dieter Wollitz | rot | Breite Bank: Rot im Angriff abgeben, zweiten Angreifer ziehen und einen der beiden behalten |
+| Uwe Koschinat | blau | Lufthoheit: Blau im Kopfballduell abgeben (auch im Angriff), +2 Kopfball |
+| Timo Schultz | blau | Kampfgeist: Blau im Präsenz-Duell abgeben, +2 Präsenz |
 
-- Die Duell-Boni gelten für Angriff und Abwehr. Sie stehen im Spielbericht beim Duell („inkl. +1 Trainer“).
-- Bot-Test (je 400 Spiele 11 gegen 11, eine Seite mit Trainer, eine ohne): Tordifferenz pro Spiel für die Seite mit Trainer etwa +0,3 bis +0,4 bei Thioune, Wollitz, Koschinat und Schultz, bei Schweinsteiger nur etwa +0,2. Der Vergleichslauf ohne Trainer ergab −0,1, das ist die Streuung. Schweinsteiger ist damit wahrscheinlich etwas schwächer.
+- Wer den Token im Spiel wieder bekommt, kann die Fähigkeit erneut nutzen.
+- Online setzt das Spiel die Fähigkeit automatisch ein, sobald sie hilft: im Duell nur, wenn der Bonus das Duell kippt (Angriff zuerst, dann Abwehr); Breite Bank nur bei einer schwachen ersten Karte; Last-Minute bei jedem Ballverlust ab der 80. (nicht beim Befreiungsschlag). Der Einsatz steht im Spielbericht.
+- Tausch 22.12.2026: Wollitz und Schultz haben die Fähigkeiten getauscht (passender).
+- Bot-Test (je 1.000 Spiele, gleiche Seeds mit und ohne Trainer): Tordifferenz pro Spiel +0,02 bis +0,09, jeweils ±0,12 bis ±0,17. Die Trainer sind damit im Rahmen der Messgenauigkeit gleich stark. Der Bot nutzt die Fähigkeiten selten; mit Menschen dürften sie stärker wirken.
+- Bis 21.12.2026 galten Dauerboni (+1 im Duell, +1 auf Abschlüsse in der Schlussphase, Halbzeitansprache); die waren deutlich ungleich (Bot-Test +0,10 bis +0,44 Tore).
 - Im Code: `COACHES` in `engine.js`. Gespeichert wird der Trainer im Turnier (`mwt.coach`) und für jedes Spiel in der Mannschaft (`teams[s].coach`).
 
 ## Marktwerte
