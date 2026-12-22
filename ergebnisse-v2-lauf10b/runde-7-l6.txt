@@ -1,0 +1,35 @@
+Runde 7: 80000 Paare (44978 gleich teuer, 14981 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00838; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gezielt Schuss-ZO      4092 Paare: gemessen -17.8 ± 1.3 WP, Modell -18.8 WP
+Gezielt Schuss-ZM      4020 Paare: gemessen -33.8 ± 1.6 WP, Modell -30.6 WP
+Gezielt Schuss-OA      4080 Paare: gemessen -7.9 ± 1.0 WP, Modell -7.3 WP
+Gezielt Assist-Flanke  3896 Paare: gemessen -6.4 ± 0.7 WP, Modell -8.9 WP
+Gezielt Gelb-zweite    3953 Paare: gemessen 0.4 ± 1.4 WP, Modell 2.0 WP
+Gleich teure Paare: mittlere Tordifferenz -0.004, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.052 Tore (≈ 6.2 Wertpunkte)
+Merkmale mit |z| > 2: 53 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-OA-Einsatz     1.52 +   0.60    8.3
+Zusammenspiel|schuss-über-3×Schuss-OA     -0.67   -0.92   -6.7
+A|ZO|0|Vorlage                             7.15 +   1.41    6.3
+A|OA|1|Schuss                              0.00   -2.16   -5.9
+D|ZM|0|Passabfangen                       17.86   -1.38   -5.6
+A|DA|0|Querpass                            4.08 +   0.70    5.2
+Zusammenspiel|assist×Vorlage-Einsatz       0.04 +   0.35    4.8
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.32 +   0.19    4.7
+A|OA|1|Sprint                              0.00   -1.72   -4.5
+A|DA|0|Ball sichern                       -0.72 +   1.40    4.5
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.44   -0.46   -4.4
+D|ZD|1|Ballgewinn                          8.35   -1.12   -4.1
+A|OA|1|Kerze                               0.00   -4.19   -3.9
+Zusammenspiel|schuss-über-3×Schuss-ZO      0.78 +   0.25    3.8
+Zusammenspiel|schuss×Schuss-OA-Optionen    1.97 +   0.72    3.8
+D|ZO|1|Gelb                                0.00   -2.10   -3.6
+Zusammenspiel|schuss-über-6×Schuss-ZO     -1.06   -0.84   -3.6
+A|OA|1|Vorlage                             2.58   -1.76   -3.6
+A|OA|1|Ball sichern                        2.51   -3.75   -3.5
+A|ZM|1|Flanke                              0.00   -1.49   -3.1
+Zusammenspiel|schuss-über-6×Schuss-ZM     -0.47 +   1.57    3.1
+Token|G|E                                  1.00 +   0.88    3.0
+A|DA|0|Befreiungsschlag                   -4.26 +   1.41    2.9
+Zusammenspiel|tempo×Tempo-Optionen         2.80 +   0.10    2.9
+D|DA|1|Passabfangen                        0.82   -0.59   -2.8
