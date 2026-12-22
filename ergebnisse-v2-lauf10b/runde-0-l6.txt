@@ -1,0 +1,35 @@
+Runde 0: 80000 Paare (45039 gleich teuer, 14934 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00837; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gezielt Schuss-ZO      3982 Paare: gemessen -17.5 ± 1.2 WP, Modell -19.1 WP
+Gezielt Schuss-ZM      4031 Paare: gemessen -31.4 ± 1.6 WP, Modell -31.2 WP
+Gezielt Schuss-OA      4016 Paare: gemessen -7.4 ± 1.0 WP, Modell -7.7 WP
+Gezielt Assist-Flanke  3934 Paare: gemessen -6.2 ± 0.7 WP, Modell -8.8 WP
+Gezielt Gelb-zweite    4064 Paare: gemessen 2.8 ± 1.4 WP, Modell 0.7 WP
+Gleich teure Paare: mittlere Tordifferenz -0.001, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.049 Tore (≈ 5.9 Wertpunkte)
+Merkmale mit |z| > 2: 57 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss-über-3×Schuss-ZM      0.00   -1.44  -10.6
+Zusammenspiel|schuss-über-3×Schuss-ZO      0.00 +   0.64    9.7
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.79   -0.38   -8.2
+Zusammenspiel|schuss×Schuss-ZM-Optionen    4.50 +   0.59    7.1
+A|OA|1|Sprint                              0.06   -2.34   -6.1
+Zusammenspiel|schuss-über-6×Schuss-ZO      0.00   -1.43   -6.1
+D|ZM|0|Tackling                            8.14   -1.04   -4.5
+Zusammenspiel|assist×ZO-Halten-Einsatz     0.45 +   0.66    4.0
+grün|0                                     4.90   -0.54   -4.0
+A|ZO|1|Schuss                              2.30 +   0.83    3.9
+D|ZO|1|Gelb                                0.00   -2.08   -3.6
+A|DA|0|Ballverlust                        -3.18   -2.87   -3.6
+D|DA|0|Tackling                            4.18   -0.42   -3.5
+Token|B|E                                  0.95 +   0.97    3.5
+A|ZO|1|Sprint                              0.10   -3.61   -3.4
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.94   -0.14   -3.3
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.17 +   0.35    3.3
+D|ZD|0|Passabfangen                        6.03 +   0.79    3.2
+Zusammenspiel|schuss-über-6×Schuss-ZM     -1.07 +   1.61    3.1
+A|ZO|0|Schuss                             12.42   -0.67   -3.1
+Zusammenspiel|assist×Vorlage-Einsatz       0.22   -0.23   -3.1
+A|ZO|0|Vorlage                             8.07   -0.67   -3.0
+A|ZO|0|Rückpass                            2.00   -3.24   -3.0
+A|DA|0|Rückpass                            1.45 +   1.99    2.9
+Token|R|E                                  1.50   -0.81   -2.9
