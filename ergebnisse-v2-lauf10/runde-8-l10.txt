@@ -1,0 +1,30 @@
+Runde 8: 48000 Paare (36048 gleich teuer, 11952 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00813; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.010, Streuung 1.30
+Restliche Fehlbewertung je Mannschaft: 0.082 Tore (≈ 9.9 Wertpunkte)
+Merkmale mit |z| > 2: 48 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-OA-Einsatz    -0.23 +   1.45   16.8
+Zusammenspiel|schuss-über-3×Schuss-ZO     -0.15 +   1.10   13.9
+Zusammenspiel|schuss-über-3×Schuss-OA      2.21   -1.77  -10.3
+A|OA|1|Schuss                              2.36   -4.21   -9.7
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.97   -0.40   -8.1
+Zusammenspiel|schuss-über-3×Schuss-ZM      1.01   -1.31   -8.0
+Wert|assist                                0.73   -0.47   -7.7
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.69   -0.33   -5.9
+D|ZO|1|Gelb                                0.00   -4.02   -5.6
+D|OA|0|Passabfangen                        3.96 +   1.12    4.4
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     2.75 +   0.53    4.2
+D|ZM|0|Ballgewinn                         31.53   -3.09   -3.8
+A|ZO|1|Dribbling                           3.90   -3.50   -3.8
+Wert|schuss                                0.55   -0.19   -3.5
+A|ZM|0|Ball sichern                       16.22 +   1.23    3.4
+Zusammenspiel|assist×ZO-Halten-Optionen   -0.49 +   0.26    3.4
+A|ZO|1|Ball sichern                        2.53   -4.24   -3.3
+D|OA|1|Passabfangen                        1.31 +   0.71    3.3
+Zusammenspiel|Gelb-Paare-Einsatz           0.30   -0.99   -3.3
+A|ZD|0|Diagonalball                       15.61 +   4.07    3.1
+D|ZM|1|Ballgewinn                         10.37   -1.18   -3.1
+A|ZM|0|Steilpass                          18.03   -1.00   -3.0
+A|OA|0|Flanke                              6.22   -0.73   -2.8
+Zusammenspiel|assist×Vorlage-Optionen      0.93 +   0.19    2.8
+D|ZM|0|Tackling                            9.18   -0.75   -2.7
