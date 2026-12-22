@@ -1,0 +1,30 @@
+Runde 8: 48000 Paare (36048 gleich teuer, 11952 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00822; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gleich teure Paare: mittlere Tordifferenz 0.008, Streuung 1.30
+Restliche Fehlbewertung je Mannschaft: 0.079 Tore (≈ 9.5 Wertpunkte)
+Merkmale mit |z| > 2: 52 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.51 +   0.81   16.5
+Zusammenspiel|schuss-über-3×Schuss-ZO      1.03   -1.28  -16.2
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.22 +   0.87   16.0
+A|ZO|1|Schuss                              3.76   -2.16   -8.6
+A|OA|1|Schuss                              0.00   -3.52   -8.2
+A|ZO|0|Schuss                             13.13   -2.07   -8.2
+Zusammenspiel|tempo×Tempo-Optionen         2.90   -0.27   -6.4
+Zusammenspiel|schuss×Schuss-OA-Einsatz     2.13 +   0.54    6.3
+Zusammenspiel|schuss×Schuss-ZM-Optionen    4.64   -0.60   -5.9
+A|OA|0|Sprint                            -10.96 +   1.97    4.7
+Zusammenspiel|schuss-über-3×Schuss-ZM     -1.01 +   0.78    4.7
+D|ZO|1|Gelb                                0.00   -3.01   -4.4
+D|ZM|1|Ballgewinn                         10.67   -1.66   -4.3
+Zusammenspiel|schuss-über-6×Schuss-ZO     -1.90 +   1.14    4.1
+A|ZM|0|Dribbling                          20.89   -1.22   -3.9
+A|ZM|0|Querpass                           10.80   -0.85   -3.6
+Zusammenspiel|tempo×Tempo-Einsatz          0.56   -0.25   -3.5
+D|OA|1|Passabfangen                        1.67   -0.69   -3.2
+A|DA|0|Seitenwechsel                       1.57   -3.84   -3.1
+A|ZD|1|Steilpass                           1.06   -1.33   -3.0
+A|OA|1|Steilpass                           0.56   -3.86   -3.0
+Zusammenspiel|schuss-über-6×Schuss-ZM      1.10   -1.87   -2.9
+Zusammenspiel|schuss-über-6×Schuss-OA      0.90   -1.99   -2.9
+A|ZM|0|Flanke                             21.57   -1.89   -2.9
+A|ZO|1|Dribbling                           0.00 +   2.79    2.8
