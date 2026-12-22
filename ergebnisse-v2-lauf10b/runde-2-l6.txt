@@ -1,0 +1,35 @@
+Runde 2: 80000 Paare (44909 gleich teuer, 14964 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00812; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gezielt Schuss-ZO      4084 Paare: gemessen -17.7 ± 1.2 WP, Modell -19.3 WP
+Gezielt Schuss-ZM      3985 Paare: gemessen -29.5 ± 1.5 WP, Modell -31.6 WP
+Gezielt Schuss-OA      3929 Paare: gemessen -8.1 ± 1.0 WP, Modell -7.5 WP
+Gezielt Assist-Flanke  4051 Paare: gemessen -6.0 ± 0.7 WP, Modell -9.0 WP
+Gezielt Gelb-zweite    4078 Paare: gemessen 5.3 ± 1.4 WP, Modell 2.1 WP
+Gleich teure Paare: mittlere Tordifferenz 0.005, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.051 Tore (≈ 6.1 Wertpunkte)
+Merkmale mit |z| > 2: 53 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.21 +   0.52   12.7
+Zusammenspiel|schuss-über-3×Schuss-ZO      1.08   -0.79  -12.0
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.01 +   0.45    9.7
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     2.71 +   0.82    7.8
+A|ZM|1|Schuss                              5.42   -2.70   -6.2
+A|ZM|0|Schuss                             25.96   -2.45   -5.7
+Zusammenspiel|tempo×Tempo-Einsatz          0.50   -0.33   -5.4
+Zusammenspiel|assist×ZO-Halten-Optionen   -0.47 +   0.34    5.3
+Zusammenspiel|schuss×Schuss-ZM-Optionen    4.53 +   0.43    5.2
+A|ZM|0|Steilpass                          17.91   -1.36   -4.9
+D|ZO|1|Gelb                                0.00   -2.71   -4.7
+Zusammenspiel|tempo×Tempo-Optionen         2.78   -0.17   -4.6
+Zusammenspiel|schuss-über-3×Schuss-ZM     -0.76   -0.60   -4.5
+A|OA|1|Schuss                              0.00   -1.58   -4.4
+A|DA|0|Querpass                            4.93   -0.58   -4.4
+A|ZM|1|Steilpass                           0.32   -1.05   -4.2
+Zusammenspiel|assist×ZO-Halten-Einsatz     0.54   -0.67   -4.0
+Zusammenspiel|assist×Flanke-Einsatz        0.53   -0.15   -4.0
+D|ZM|0|Tackling                            7.56 +   0.77    3.4
+A|ZO|1|Schuss                              4.14   -0.70   -3.3
+A|DA|0|Dribbling                           4.87   -0.49   -3.2
+A|ZM|1|Befreiungsschlag                    2.55   -3.30   -3.1
+A|ZM|1|Vorlage                             4.26   -1.27   -3.0
+A|ZM|0|Sprint                              2.08 +   1.23    2.9
+Zusammenspiel|erschöpft×Einsatz           -0.58 +   0.18    2.8
