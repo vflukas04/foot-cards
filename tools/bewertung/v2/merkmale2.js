@@ -43,7 +43,9 @@ function features(c) {
   // ist eine Schuss-Option in ZO noch ≈ 14 WP wert; aus ZM als Distanzschuss deutlich steiler). Deshalb je Zonenklasse.
   for (const z of ['ZO', 'ZM', 'OA']) { const n = nShotZ[z] || [0, 0]; add(`Zusammenspiel|schuss×Schuss-${z}-Optionen`, c.schuss * n[0]); add(`Zusammenspiel|schuss×Schuss-${z}-Einsatz`, c.schuss * n[1]); }
   // Lauf 7 (Direkttest 21.12.): Schusswert wirkt nicht linear – von 2 auf 5 bringt mehr als von 5 auf 8. Zweite Steigung über 5.
-  { const n = nShotZ.ZM || [0, 0]; add('Zusammenspiel|schuss-über-5×Schuss-ZM-Optionen', Math.max(0, c.schuss - 5) * n[0]); add('Zusammenspiel|schuss-über-5×Schuss-ZM-Einsatz', Math.max(0, c.schuss - 5) * n[1]); }
+  // Lauf 10 (22.12.): Schusswert als Kurve je Zone – die Steigung darf sich bei Schusswert 3 und 6 ändern (Konsistenztest mit den
+  // Druckkarten und Direkttests: Distanz- und Außenschüsse mit niedrigem Wert bringen kaum etwas, mit hohem Wert viel).
+  for (const z of ['ZO', 'ZM', 'OA']) { const n = nShotZ[z] || [0, 0], m = n[0] + n[1]; add(`Zusammenspiel|schuss-über-3×Schuss-${z}`, Math.max(0, c.schuss - 3) * m); add(`Zusammenspiel|schuss-über-6×Schuss-${z}`, Math.max(0, c.schuss - 6) * m); }
   add('Zusammenspiel|tempo×Tempo-Optionen', c.tempo * nSpeed[0]);
   add('Zusammenspiel|tempo×Tempo-Einsatz', c.tempo * nSpeed[1]);
   for (const [g, n] of Object.entries(nAs)) { add(`Zusammenspiel|assist×${g}-Optionen`, c.assist * n[0]); add(`Zusammenspiel|assist×${g}-Einsatz`, c.assist * n[1]); }
