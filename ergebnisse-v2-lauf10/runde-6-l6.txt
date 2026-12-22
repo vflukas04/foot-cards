@@ -1,0 +1,35 @@
+Runde 6: 80000 Paare (45274 gleich teuer, 14838 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00796; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gezielt Schuss-ZO      3998 Paare: gemessen -18.5 ± 1.3 WP, Modell -19.4 WP
+Gezielt Schuss-ZM      3959 Paare: gemessen -34.1 ± 1.6 WP, Modell -30.9 WP
+Gezielt Schuss-OA      3913 Paare: gemessen -6.9 ± 1.0 WP, Modell -8.0 WP
+Gezielt Assist-Flanke  4059 Paare: gemessen -7.2 ± 0.7 WP, Modell -8.3 WP
+Gezielt Gelb-zweite    3959 Paare: gemessen 2.8 ± 1.5 WP, Modell 3.7 WP
+Gleich teure Paare: mittlere Tordifferenz 0.007, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.053 Tore (≈ 6.4 Wertpunkte)
+Merkmale mit |z| > 2: 52 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.94   -0.62  -15.1
+Zusammenspiel|schuss-über-3×Schuss-ZM     -1.89 +   1.97   14.9
+Zusammenspiel|schuss×Schuss-ZM-Optionen    5.50   -1.00  -12.1
+Zusammenspiel|schuss-über-3×Schuss-ZO     -0.00 +   0.71   10.8
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.88   -0.95   -9.1
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.88   -0.36   -7.6
+Zusammenspiel|schuss×Schuss-OA-Einsatz     1.29   -0.47   -6.5
+Zusammenspiel|assist×Vorlage-Einsatz       0.74   -0.43   -5.9
+D|ZD|0|Schuss blocken                     19.82   -1.63   -5.9
+A|OA|0|Dribbling                           3.47 +   0.62    4.7
+A|ZM|0|Dribbling                          21.81   -1.20   -4.6
+A|OA|0|Schuss                              1.06 +   3.76    4.6
+Zusammenspiel|schuss-über-6×Schuss-ZM     -0.03   -2.08   -4.3
+A|OA|1|Flanke                              0.67   -0.66   -4.2
+A|ZM|0|Ball sichern                       16.94   -1.26   -4.1
+Zusammenspiel|assist×Vorlage-grün         -0.24 +   0.39    4.0
+Zusammenspiel|schuss×Schuss-OA-Optionen    2.33   -0.78   -4.0
+Zusammenspiel|tempo×Tempo-Optionen         3.07   -0.15   -4.0
+A|ZM|0|Vorlage                            29.49   -4.02   -3.7
+D|ZM|0|Passabfangen                       17.84   -0.90   -3.7
+grün|0                                     5.12   -0.50   -3.6
+D|ZM|0|Tackling                            9.13   -0.84   -3.6
+D|ZM|1|Ballgewinn                          9.14 +   1.17    3.6
+D|ZO|1|Gelb                                0.00   -2.17   -3.6
+Zusammenspiel|assist×Flanke-Einsatz        0.25 +   0.14    3.5
