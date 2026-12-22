@@ -1,0 +1,35 @@
+Runde 4: 80000 Paare (44891 gleich teuer, 15042 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00834; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gezielt Schuss-ZO      3998 Paare: gemessen -17.4 ± 1.2 WP, Modell -18.4 WP
+Gezielt Schuss-ZM      4001 Paare: gemessen -27.7 ± 1.6 WP, Modell -31.4 WP
+Gezielt Schuss-OA      3945 Paare: gemessen -8.7 ± 1.0 WP, Modell -8.1 WP
+Gezielt Assist-Flanke  4066 Paare: gemessen -8.0 ± 0.8 WP, Modell -8.2 WP
+Gezielt Gelb-zweite    4057 Paare: gemessen 2.9 ± 1.4 WP, Modell 2.4 WP
+Gleich teure Paare: mittlere Tordifferenz 0.005, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.051 Tore (≈ 6.1 Wertpunkte)
+Merkmale mit |z| > 2: 45 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-OA-Einsatz     0.79 +   1.89   26.1
+Zusammenspiel|schuss-über-3×Schuss-OA      1.10   -3.07  -22.6
+A|OA|1|Schuss                              0.34   -3.85  -10.6
+Zusammenspiel|schuss×Schuss-ZM-Optionen    5.18   -0.83  -10.2
+Zusammenspiel|schuss×Schuss-OA-Optionen    1.45 +   1.75    9.4
+Zusammenspiel|schuss-über-3×Schuss-ZM     -1.50 +   1.25    9.4
+Zusammenspiel|tempo×Tempo-Optionen         2.76 +   0.29    8.0
+Zusammenspiel|schuss-über-3×Schuss-ZO     -0.04 +   0.42    6.3
+D|ZO|1|Gelb                                0.00   -3.33   -5.8
+A|OA|0|Querpass                            1.59 +   0.97    5.2
+Token|R|E                                  0.45 +   1.44    5.2
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.83   -0.20   -4.8
+A|ZM|0|Sprint                              2.22   -1.99   -4.8
+A|DA|0|Dribbling                           4.68   -0.68   -4.5
+Zusammenspiel|schuss-über-6×Schuss-OA     -2.59 +   2.33    4.3
+A|ZO|0|Schuss                             12.22 +   0.91    4.3
+A|ZM|0|Schuss                             22.82 +   1.64    3.8
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.79   -0.17   -3.8
+A|DA|0|Kerze                               0.93   -1.03   -3.7
+Token|G|S                                  4.31   -0.84   -3.7
+A|DA|0|Querpass                            4.72   -0.49   -3.7
+A|ZD|1|Dribbling                           4.21   -3.96   -3.7
+A|DA|0|Sprint                            -11.83   -1.24   -3.6
+D|ZM|0|Tackling                            8.27   -0.78   -3.4
+Zusammenspiel|Gelb-Paare-Einsatz           0.22   -0.86   -3.3
