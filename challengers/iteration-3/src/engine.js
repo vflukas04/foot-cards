@@ -172,7 +172,7 @@
     }
     return t.pile.shift() || null;
   }
-  // Grobe Güte der ersten Angriffsoption einer Karte in der aktuellen Zone (für „Breite Bank“)
+  // Grobe Güte der ersten Angriffsoption einer Karte in der aktuellen Zone (für „Offensivfußball“)
   const BENCH_VAL = { Schuss: 2, Vorlage: 4, Flanke: 4, Steilpass: 3.5, Dribbling: 3, Sprint: 2.5, Diagonalball: 2.5, Seitenwechsel: 2.5, Querpass: 2, 'Ball sichern': 1.5, Rückpass: 1, Kerze: 1, Befreiungsschlag: .5, Ballverlust: -1, Fehlpass: -1 };
   function benchScore(st, s, id) {
     if (isRed(st, s, id)) return -1;
@@ -190,7 +190,7 @@
       att: { id, alt: null, opt: null, pay: null, fresh: false, zone: st.ball },
       def: null,
     };
-    // Trainer „Breite Bank“: Rot abgeben, zweiten Angreifer ziehen, den besseren behalten (online automatisch bei schwacher Karte)
+    // Trainer Wollitz („Offensivfußball“): Rot abgeben, zweiten Angreifer ziehen, den besseren behalten (online automatisch bei schwacher Karte)
     { const c = coachOf(st, att), t = st.teams[att];
       if (id && c && c.kind === 'red2' && t.tok[c.tok] && !st.through && !st.presence && !st.volley && !st.flank && !st.kerze && benchScore(st, att, id) < 1.5) {
         const alt = draw(st, att);
@@ -628,7 +628,7 @@
   const COACHES = [
     { id: 'c-schweinsteiger', name: 'Tobias Schweinsteiger', tok: 'R', ability: 'Last-Minute', kind: 'undo80', text: 'Ab der 80. Minute Rot abgeben: einen eigenen Ballverlust rückgängig machen. Du bleibst in Ballbesitz.' },
     { id: 'c-thioune', name: 'Daniel Thioune', tok: 'G', ability: 'Umschaltspiel', kind: 'duel', stat: 'tempo', plus: 2, text: 'Grün im Tempo-Duell abgeben: +2 Tempo.' },
-    { id: 'c-wollitz', name: 'Claus-Dieter Wollitz', tok: 'R', ability: 'Breite Bank', kind: 'red2', text: 'Rot im Angriff abgeben: einen zweiten Angreifer ziehen und einen der beiden behalten.' },
+    { id: 'c-wollitz', name: 'Claus-Dieter Wollitz', tok: 'R', ability: 'Offensivfußball', kind: 'red2', text: 'Rot im Angriff abgeben: einen zweiten Angreifer ziehen und einen der beiden behalten.' },
     { id: 'c-koschinat', name: 'Uwe Koschinat', tok: 'B', ability: 'Lufthoheit', kind: 'duel', stat: 'kopf', plus: 2, text: 'Blau im Kopfballduell abgeben, auch im Angriff: +2 Kopfball.' },
     { id: 'c-schultz', name: 'Timo Schultz', tok: 'B', ability: 'Kampfgeist', kind: 'duel', stat: 'praesenz', plus: 2, text: 'Blau im Präsenz-Duell abgeben: +2 Präsenz.' },
   ];

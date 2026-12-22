@@ -56,13 +56,13 @@ Jeder Trainer bringt **zum Anpfiff jedes Spiels einen Token** und hat **eine Fä
 |---|---|---|
 | Tobias Schweinsteiger | rot | Last-Minute: ab der 80. Minute Rot abgeben, einen eigenen Ballverlust rückgängig machen, Ball bleibt |
 | Daniel Thioune | grün | Umschaltspiel: Grün im Tempo-Duell abgeben, +2 Tempo |
-| Claus-Dieter Wollitz | rot | Breite Bank: Rot im Angriff abgeben, zweiten Angreifer ziehen und einen der beiden behalten |
+| Claus-Dieter Wollitz | rot | Offensivfußball: Rot im Angriff abgeben, zweiten Angreifer ziehen und einen der beiden behalten |
 | Uwe Koschinat | blau | Lufthoheit: Blau im Kopfballduell abgeben (auch im Angriff), +2 Kopfball |
 | Timo Schultz | blau | Kampfgeist: Blau im Präsenz-Duell abgeben, +2 Präsenz |
 
 - Wer den Token im Spiel wieder bekommt, kann die Fähigkeit erneut nutzen.
-- Online setzt das Spiel die Fähigkeit automatisch ein, sobald sie hilft: im Duell nur, wenn der Bonus das Duell kippt (Angriff zuerst, dann Abwehr); Breite Bank nur bei einer schwachen ersten Karte; Last-Minute bei jedem Ballverlust ab der 80. (nicht beim Befreiungsschlag). Der Einsatz steht im Spielbericht.
-- Tausch 22.12.2026: Wollitz und Schultz haben die Fähigkeiten getauscht (passender).
+- Online setzt das Spiel die Fähigkeit automatisch ein, sobald sie hilft: im Duell nur, wenn der Bonus das Duell kippt (Angriff zuerst, dann Abwehr); Offensivfußball nur bei einer schwachen ersten Karte; Last-Minute bei jedem Ballverlust ab der 80. (nicht beim Befreiungsschlag). Der Einsatz steht im Spielbericht.
+- Tausch 22.12.2026: Wollitz und Schultz haben die Fähigkeiten getauscht (passender); Wollitz' Fähigkeit heißt „Offensivfußball“.
 - Bot-Test (je 1.000 Spiele, gleiche Seeds mit und ohne Trainer): Tordifferenz pro Spiel +0,02 bis +0,09, jeweils ±0,12 bis ±0,17. Die Trainer sind damit im Rahmen der Messgenauigkeit gleich stark. Der Bot nutzt die Fähigkeiten selten; mit Menschen dürften sie stärker wirken.
 - Bis 21.12.2026 galten Dauerboni (+1 im Duell, +1 auf Abschlüsse in der Schlussphase, Halbzeitansprache); die waren deutlich ungleich (Bot-Test +0,10 bis +0,44 Tore).
 - Im Code: `COACHES` in `engine.js`. Gespeichert wird der Trainer im Turnier (`mwt.coach`) und für jedes Spiel in der Mannschaft (`teams[s].coach`).
