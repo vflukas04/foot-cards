@@ -1,0 +1,35 @@
+Runde 3: 80000 Paare (44767 gleich teuer, 15088 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00823; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gezielt Schuss-ZO      4043 Paare: gemessen -18.2 ± 1.2 WP, Modell -19.2 WP
+Gezielt Schuss-ZM      4080 Paare: gemessen -31.4 ± 1.6 WP, Modell -30.4 WP
+Gezielt Schuss-OA      4012 Paare: gemessen -8.5 ± 1.0 WP, Modell -6.9 WP
+Gezielt Assist-Flanke  3989 Paare: gemessen -6.6 ± 0.7 WP, Modell -9.9 WP
+Gezielt Gelb-zweite    4021 Paare: gemessen 2.1 ± 1.4 WP, Modell 4.0 WP
+Gleich teure Paare: mittlere Tordifferenz 0.007, Streuung 1.02
+Restliche Fehlbewertung je Mannschaft: 0.049 Tore (≈ 5.8 Wertpunkte)
+Merkmale mit |z| > 2: 51 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss-über-3×Schuss-OA      0.04 +   1.07    7.8
+Zusammenspiel|schuss×Schuss-OA-Einsatz     1.34   -0.56   -7.7
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.46 +   0.34    7.3
+A|ZO|1|Schuss                              3.45   -1.39   -6.6
+Zusammenspiel|assist×Flanke-Optionen       1.52   -0.34   -6.5
+Zusammenspiel|schuss-über-3×Schuss-ZO      0.29   -0.33   -5.1
+Zusammenspiel|assist×Vorlage-Optionen      0.97 +   0.29    5.0
+Zusammenspiel|schuss-über-6×Schuss-OA      0.15   -2.74   -5.0
+A|ZM|1|Schuss                              2.73   -2.01   -4.7
+D|ZO|1|Gelb                                0.00   -2.58   -4.5
+Zusammenspiel|tempo×Tempo-Optionen         2.61 +   0.15    4.2
+Zusammenspiel|schuss-über-6×Schuss-ZO     -0.73 +   0.97    4.2
+A|DA|0|Sprint                            -10.40   -1.43   -4.1
+D|DA|1|Gelb                                0.06   -1.36   -4.1
+A|OA|1|Dribbling                           0.00 +   1.00    3.9
+D|DA|0|Tackling                            3.91 +   0.46    3.8
+A|ZO|0|Schuss                             13.00   -0.78   -3.7
+A|ZD|1|Dribbling                           0.26 +   3.95    3.7
+A|OA|0|Sprint                             -9.00   -1.25   -3.5
+A|ZM|0|Flanke                             22.34   -1.90   -3.5
+Zusammenspiel|assist×Vorlage-Einsatz       0.24   -0.25   -3.3
+A|ZM|0|Dribbling                          20.58   -0.83   -3.2
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.52 +   0.32    3.1
+A|ZO|1|Querpass                            0.00   -1.89   -3.1
+A|ZM|0|Querpass                           10.67   -0.60   -3.1
