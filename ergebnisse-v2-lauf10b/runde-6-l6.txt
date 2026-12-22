@@ -1,0 +1,35 @@
+Runde 6: 80000 Paare (45274 gleich teuer, 14838 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00804; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gezielt Schuss-ZO      3998 Paare: gemessen -18.8 ± 1.2 WP, Modell -18.9 WP
+Gezielt Schuss-ZM      3959 Paare: gemessen -33.1 ± 1.6 WP, Modell -31.5 WP
+Gezielt Schuss-OA      3913 Paare: gemessen -8.2 ± 1.0 WP, Modell -9.2 WP
+Gezielt Assist-Flanke  4059 Paare: gemessen -6.5 ± 0.8 WP, Modell -8.6 WP
+Gezielt Gelb-zweite    3959 Paare: gemessen 2.9 ± 1.4 WP, Modell 0.8 WP
+Gleich teure Paare: mittlere Tordifferenz -0.005, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.051 Tore (≈ 6.1 Wertpunkte)
+Merkmale mit |z| > 2: 49 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-OA-Einsatz     2.17   -0.65   -9.0
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.66   -0.34   -8.2
+A|ZO|1|Schuss                              2.49 +   1.62    7.7
+A|ZO|0|Vorlage                             8.79   -1.64   -7.4
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.51   -0.32   -7.0
+Zusammenspiel|schuss-über-3×Schuss-OA     -1.48 +   0.80    5.9
+Zusammenspiel|tempo×Tempo-Einsatz          0.09 +   0.32    5.2
+A|OA|1|Sprint                              0.82   -1.88   -5.0
+D|ZO|0|Tackling                            5.73   -1.63   -4.6
+Zusammenspiel|schuss-über-3×Schuss-ZO      0.48 +   0.30    4.6
+A|OA|1|Kerze                               1.86   -4.56   -4.2
+A|DA|0|Befreiungsschlag                   -2.28   -1.99   -4.1
+Zusammenspiel|schuss×Schuss-OA-Optionen    2.72   -0.75   -4.0
+A|ZD|0|Querpass                            9.40   -0.68   -3.5
+A|ZM|0|Schuss                             25.20   -1.37   -3.2
+D|DA|1|Tackling                            1.48 +   0.62    3.1
+A|ZM|1|Sprint                              0.42   -3.25   -3.1
+A|DA|0|Rückpass                            0.22 +   2.05    3.0
+A|OA|1|Dribbling                           1.43   -0.77   -3.0
+A|ZD|0|Befreiungsschlag                   11.55   -1.71   -2.9
+D|DA|0|Tackling                            4.89   -0.35   -2.9
+A|ZD|0|Ballverlust                        -5.64   -2.23   -2.9
+D|ZM|0|Passabfangen                       17.18 +   0.68    2.8
+A|ZO|0|Dribbling                           7.55   -1.45   -2.7
+D|ZO|0|Passabfangen                       12.46   -0.71   -2.7
