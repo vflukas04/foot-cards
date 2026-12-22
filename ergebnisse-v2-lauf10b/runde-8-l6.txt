@@ -1,0 +1,35 @@
+Runde 8: 80000 Paare (44843 gleich teuer, 15061 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00824; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gezielt Schuss-ZO      4035 Paare: gemessen -17.2 ± 1.2 WP, Modell -18.6 WP
+Gezielt Schuss-ZM      4028 Paare: gemessen -33.2 ± 1.6 WP, Modell -30.3 WP
+Gezielt Schuss-OA      4018 Paare: gemessen -9.3 ± 1.0 WP, Modell -9.5 WP
+Gezielt Assist-Flanke  4080 Paare: gemessen -7.2 ± 0.7 WP, Modell -9.5 WP
+Gezielt Gelb-zweite    3935 Paare: gemessen 3.4 ± 1.4 WP, Modell 0.2 WP
+Gleich teure Paare: mittlere Tordifferenz 0.013, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.053 Tore (≈ 6.4 Wertpunkte)
+Merkmale mit |z| > 2: 56 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss-über-3×Schuss-OA     -1.59 +   1.11    8.1
+Zusammenspiel|schuss-über-3×Schuss-ZO      1.03   -0.42   -6.4
+D|DA|0|Tackling                            4.42   -0.77   -6.3
+Zusammenspiel|schuss-über-6×Schuss-ZO     -1.90 +   1.46    6.2
+D|ZO|1|Gelb                                0.00   -3.39   -5.9
+Zusammenspiel|tempo×Tempo-Optionen         2.90   -0.21   -5.8
+Zusammenspiel|schuss×Schuss-OA-Einsatz     2.13   -0.39   -5.4
+Zusammenspiel|assist×Vorlage-Einsatz       0.39   -0.36   -4.9
+Zusammenspiel|schuss×Schuss-OA-Optionen    2.69   -0.90   -4.8
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     2.99 +   0.50    4.7
+A|OA|1|Schuss                              0.00   -1.69   -4.7
+A|OA|0|Sprint                            -10.96 +   1.56    4.4
+A|ZM|0|Sprint                              1.31 +   1.69    4.1
+A|ZD|0|Sprint                             -6.58 +   4.36    4.0
+Zusammenspiel|schuss-über-6×Schuss-ZM      1.10   -1.99   -3.9
+Wert|kopf                                  1.47 +   0.18    3.8
+D|DA|1|Tackling                            1.66   -0.74   -3.7
+Zusammenspiel|assist×ZO-Halten-Optionen   -0.00   -0.23   -3.7
+A|OA|1|Vorlage                             0.81 +   1.55    3.2
+Zusammenspiel|Gelb-Paare-Standard         -4.32   -3.55   -3.1
+A|DA|0|Ballverlust                        -5.55 +   2.46    3.1
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.22 +   0.14    3.0
+A|DA|0|Ball sichern                        0.68   -0.93   -3.0
+A|ZO|0|Querpass                            1.66   -0.98   -2.8
+A|DA|1|Rückpass                            2.19   -2.89   -2.8
