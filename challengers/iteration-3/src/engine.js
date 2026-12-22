@@ -1240,10 +1240,10 @@
     std: { name: '5 · 7 · 9 · 11', rounds: MWT_ROUNDS, final: MWT_FINAL },
     v777: { name: '7 · 7 · 7 · 11', rounds: [
       // Budgets seit 22.12.2026 passend zu den neuen Marktwerten (Bewertung 2, Lauf 10); Herleitung in TURNIER-MW.md
-      { group: 't5', field: 6, budget: 490, bonus: 25 },
-      { group: 'ver', field: 6, budget: 770, bonus: 35 },
-      { group: 'nat', field: 6, budget: 1040, bonus: 45 },
-    ], final: { field: 10, budget: 1350 } },
+      { group: 't5', field: 6, budget: 500, bonus: 25 },
+      { group: 'ver', field: 6, budget: 750, bonus: 35 },
+      { group: 'nat', field: 6, budget: 1000, bonus: 50 },
+    ], final: { field: 10, budget: 1250 } },
   };
   const mwtCfg = st => MWT_VARIANTS[(st && st.mwt && st.mwt.v) || 'std'] || MWT_VARIANTS.std;
   const MWT_OPEN = 3, MWT_REVEAL = 3;
