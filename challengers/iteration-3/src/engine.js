@@ -172,6 +172,14 @@
     }
     return t.pile.shift() || null;
   }
+  // Grobe Güte der ersten Angriffsoption einer Karte in der aktuellen Zone (für „Breite Bank“)
+  const BENCH_VAL = { Schuss: 2, Vorlage: 4, Flanke: 4, Steilpass: 3.5, Dribbling: 3, Sprint: 2.5, Diagonalball: 2.5, Seitenwechsel: 2.5, Querpass: 2, 'Ball sichern': 1.5, Rückpass: 1, Kerze: 1, Befreiungsschlag: .5, Ballverlust: -1, Fehlpass: -1 };
+  function benchScore(st, s, id) {
+    if (isRed(st, s, id)) return -1;
+    const z = card(id).z && card(id).z[st.ball]; if (!z || !z.a.length) return 0;
+    const [a, g] = z.a[0]; const v = a === 'Schuss' && st.ball === 'ZO' ? 5 : (BENCH_VAL[a] != null ? BENCH_VAL[a] : .5);
+    return v + (g ? .5 : 0);
+  }
   // Angreifer deckt zuerst auf
   function beginTurn(st) {
     const att = st.poss;
@@ -182,6 +190,17 @@
       att: { id, alt: null, opt: null, pay: null, fresh: false, zone: st.ball },
       def: null,
     };
+    // Trainer „Breite Bank“: Rot abgeben, zweiten Angreifer ziehen, den besseren behalten (online automatisch bei schwacher Karte)
+    { const c = coachOf(st, att), t = st.teams[att];
+      if (id && c && c.kind === 'red2' && t.tok[c.tok] && !st.through && !st.presence && !st.volley && !st.flank && !st.kerze && benchScore(st, att, id) < 1.5) {
+        const alt = draw(st, att);
+        if (alt) {
+          t.tok[c.tok] = false;
+          const keep = benchScore(st, att, alt) > benchScore(st, att, id) ? alt : id, back = keep === id ? alt : id;
+          st.cur.att.id = keep; t.pile.push(back);
+          log(st, `${c.ability} (${c.name}): ${st.names[att]} gibt den ${TOK_NAME[c.tok]} Token ab, zieht ${card(id).name} und ${card(alt).name} und behält ${card(keep).name}.`, 'token');
+        }
+      } }
     st.phase = 'att';
     // Die Abwehr zieht ihre Karte gleich zu Beginn und sieht sie schon, während der Angriff überlegt.
     // Seit 19.11. (Issue #44) auch beim Direktschuss nach Vorlage: Die Abwehr kann ihn wie jeden Schuss stoppen.
@@ -602,34 +621,50 @@
     return st;
   }
 
-  // ---------- Trainer (Schalter im Marktwert-Turnier, seit 08.12.2026) ----------
-  // Jeder Trainer: ein Token zum Anpfiff jedes Spiels und eine dauerhafte Fähigkeit.
-  // duel: +1 auf diesen Wert in Duellen der eigenen Spieler (Angriff wie Abwehr)
+  // ---------- Trainer (Schalter im Marktwert-Turnier, seit 08.12.2026; Fähigkeiten seit 22.12.2026 wie auf den Druckkarten) ----------
+  // Jeder Trainer bringt zum Anpfiff jedes Spiels einen Token. Seine Fähigkeit kostet genau diesen Token (Farbe tok):
+  // Der Token wird abgegeben, die Fähigkeit wirkt einmal. Gewinnt man den Token im Spiel wieder, geht es erneut.
+  // Online wird die Fähigkeit automatisch eingesetzt, wenn sie hilft (Duell kippt, Ballverlust ab der 80., schwache Karte).
   const COACHES = [
-    { id: 'c-schweinsteiger', name: 'Tobias Schweinsteiger', tok: 'R', ability: 'Last-Minute', text: 'In Schlussphase und Nachspielzeit +1 Punkt auf jeden eigenen Abschluss.' },
-    { id: 'c-thioune', name: 'Daniel Thioune', tok: 'G', ability: 'Umschaltspiel', text: '+1 Tempo in jedem Tempo-Duell.', duel: 'tempo' },
-    { id: 'c-wollitz', name: 'Claus-Dieter Wollitz', tok: 'B', ability: 'Kampfgeist', text: '+1 Präsenz in jedem Präsenz-Duell.', duel: 'praesenz' },
-    { id: 'c-koschinat', name: 'Uwe Koschinat', tok: 'B', ability: 'Lufthoheit', text: '+1 Kopfball in jedem Kopfballduell.', duel: 'kopf' },
-    { id: 'c-schultz', name: 'Timo Schultz', tok: 'G', ability: 'Halbzeitansprache', text: 'Zur zweiten Halbzeit sind alle eigenen Spieler wieder frisch.' },
+    { id: 'c-schweinsteiger', name: 'Tobias Schweinsteiger', tok: 'R', ability: 'Last-Minute', kind: 'undo80', text: 'Ab der 80. Minute Rot abgeben: einen eigenen Ballverlust rückgängig machen. Du bleibst in Ballbesitz.' },
+    { id: 'c-thioune', name: 'Daniel Thioune', tok: 'G', ability: 'Umschaltspiel', kind: 'duel', stat: 'tempo', plus: 2, text: 'Grün im Tempo-Duell abgeben: +2 Tempo.' },
+    { id: 'c-wollitz', name: 'Claus-Dieter Wollitz', tok: 'R', ability: 'Breite Bank', kind: 'red2', text: 'Rot im Angriff abgeben: einen zweiten Angreifer ziehen und einen der beiden behalten.' },
+    { id: 'c-koschinat', name: 'Uwe Koschinat', tok: 'B', ability: 'Lufthoheit', kind: 'duel', stat: 'kopf', plus: 2, text: 'Blau im Kopfballduell abgeben, auch im Angriff: +2 Kopfball.' },
+    { id: 'c-schultz', name: 'Timo Schultz', tok: 'B', ability: 'Kampfgeist', kind: 'duel', stat: 'praesenz', plus: 2, text: 'Blau im Präsenz-Duell abgeben: +2 Präsenz.' },
   ];
   const TOK_NAME = { R: 'roten', G: 'grünen', B: 'blauen' };
   const coachOf = (st, s) => { const id = st.teams[s] && st.teams[s].coach; return id ? COACHES.find(c => c.id === id) : null; };
-  // Duell-Bonus aus Ausstrahlung des Torhüters (bonus) plus Trainer
+  // Duell-Bonus aus Ausstrahlung des Torhüters (bonus)
   function duelBonus(st, attS, first, bonus) {
-    const ca = coachOf(st, attS), cd = coachOf(st, other(attS));
-    const ta = ca && ca.duel === first ? 1 : 0, td = cd && cd.duel === first ? 1 : 0;
-    if (!ta && !td) return bonus || null;
-    return { a: ((bonus && bonus.a) || 0) + ta, d: ((bonus && bonus.d) || 0) + td, coachA: ta, coachD: td };
+    return bonus || null;   // Trainer wirken seit 22.12.2026 nur noch per Token (coachDuel)
   }
 
   // Gelb-Rot (Regel 21.12.2026): Die Karte bleibt im Stapel. Wird sie gezogen, macht sie nichts („--“),
   // Präsenz-, Kopfball- und Tempoduelle sind automatisch verloren, nach einer Vorlage wird nicht geschossen.
   // Auswechseln kann man sie nicht mehr.
   const isRed = (st, s, id) => !!id && st.teams[s].out.includes(id);
+  // Trainer-Token im Duell: Angriff zuerst, dann Abwehr; nur wenn der Token das Duell kippt
+  function coachDuel(st, attS, r, first) {
+    if (r.red) return r;
+    const defS = other(attS);
+    const use = (s, side) => {
+      const c = coachOf(st, s), t = st.teams[s];
+      if (!c || c.kind !== 'duel' || c.stat !== first || !t.tok[c.tok]) return;
+      const mine = side === 'att' ? r.a : r.d, theirs = side === 'att' ? r.d : r.a;
+      if (r.win === side || mine + c.plus <= theirs) return;
+      t.tok[c.tok] = false;
+      if (side === 'att') { r.a += c.plus; r.coachA = c.plus; } else { r.d += c.plus; r.coachD = c.plus; }
+      r.win = side; delete r.kind2; delete r.a2; delete r.d2;
+      log(st, `${c.ability} (${c.name}): ${st.names[s]} gibt den ${TOK_NAME[c.tok]} Token ab, +${c.plus} ${r.kind}.`, 'token');
+    };
+    use(attS, 'att'); use(defS, 'def');
+    return r;
+  }
   function duelR(st, attS, attId, defId, first, second, bonus) {
     const r = duel(attId, defId, first, second, bonus);
     const ra = isRed(st, attS, attId), rd = isRed(st, other(attS), defId);
     if (ra !== rd) { r.win = ra ? 'def' : 'att'; r.red = ra ? 'att' : 'def'; delete r.kind2; delete r.a2; delete r.d2; }
+    coachDuel(st, attS, r, first);
     return r;
   }
   // Duell: zuerst Wert a, bei Gleichstand Wert b
@@ -679,6 +714,7 @@
     const r = headerDuel(st, attS, a, d);
     const ra = isRed(st, attS, a.id), rd = isRed(st, other(attS), d && d.id);
     if (ra !== rd) { r.win = ra ? 'def' : 'att'; r.red = ra ? 'att' : 'def'; delete r.kind2; delete r.a2; delete r.d2; }
+    coachDuel(st, attS, r, 'kopf');
     return r;
   }
   function duelText(r) {
@@ -686,7 +722,7 @@
     if (r.assistA) t += ` (inkl. +${r.assistA} Assist von ${card(r.assistId).name})`;
     if (r.boxD) t += ` (inkl. +${r.boxD} Strafraumbeherrschung von ${card(r.gkId).name})`;
     if (r.auraA || r.auraD) t += ` (inkl. +${r.auraA || r.auraD} Ausstrahlung des Torhüters)`;
-    if (r.coachA || r.coachD) t += ` (inkl. +1 Trainer${r.coachA && r.coachD ? ' auf beiden Seiten' : r.coachA ? ' Angriff' : ' Abwehr'})`;
+    if (r.coachA || r.coachD) t += ` (inkl. ${r.coachA ? `+${r.coachA} Trainer Angriff` : ''}${r.coachA && r.coachD ? ', ' : ''}${r.coachD ? `+${r.coachD} Trainer Abwehr` : ''})`;
     if (r.kind2) t += `, dann ${r.kind2} ${r.a2}:${r.d2}`;
     if (r.red) t += ` – ${r.red === 'att' ? 'der Angreifer' : 'der Verteidiger'} ist vom Platz geflogen und verliert automatisch`;
     return t;
@@ -872,7 +908,7 @@
     // Torhüter: Strafraumbeherrschung zählt im Kopfballduell. Distanz (Distanzschuss) bzw. 1 gegen 1 (Schuss aus ZO,
     // Direktschuss) zieht er vor dem Schützen von seinen Feldern ab (Phase gkdist, seit 12.12. auch 1 gegen 1).
     const ded = null;
-    const lateC = coachOf(st, attS), late = lateC && lateC.id === 'c-schweinsteiger' && (st.finalPhase || st.stoppage) ? 1 : 0;
+    const late = 0;   // Last-Minute-Schussbonus entfällt seit 22.12.2026
     const points = Math.max(0, base + assist + late);
     const gkDist = kind === 'Kopfball' ? 0 : fern ? (gk.dist == null ? 1 : gk.dist) : (gk.ovo || 0);
     st.cur.shot = { shooter: a.id, kind, base, assist, assistId, fern, ded, points, late, gkOrig: gk.fields.slice(), gkBase: gk.fields.slice(), gkDist, cut: [0, 0, 0], gk: gk.id, add: [0, 0, 0] };
@@ -936,6 +972,14 @@
 
   function change(st, why, duelRes) {
     const from = st.poss;
+    { const c = coachOf(st, from), t = st.teams[from];
+      if (c && c.kind === 'undo80' && why !== 'Befreiungsschlag' && t.tok[c.tok] && st.minute >= 2 * halfOf(st) - 10) {
+        t.tok[c.tok] = false;
+        st.flank = false; st.through = null; st.presence = false; st.volley = false; st.kerze = false;
+        setOut(st, 'keep', `${why} – zurückgenommen (${c.name})`);
+        log(st, `${c.ability} (${c.name}): ${st.names[from]} gibt den ${TOK_NAME[c.tok]} Token ab, ${why} wird rückgängig gemacht. Ball bleibt.`, 'token');
+        return endTurn(st, false);
+      } }
     if (why === 'Ballverlust' || why === 'Fehlpass') { st.stats[from].lost++; setOut(st, 'change', why + '!'); }
     else { st.stats[other(from)].won++; setOut(st, 'change', why + '!', duelRes ? { duel: duelRes } : null); }
     st.poss = other(from);
@@ -991,8 +1035,6 @@
       const t = st.teams[s];
       t.pile = shuffle(t.lineup.slice());   // inkl. Gelb-Rot-Karten (Regel 21.12.2026)
       t.discard = [];
-      const c = coachOf(st, s);
-      if (c && c.id === 'c-schultz' && t.exhausted.length) { t.exhausted = []; log(st, `Halbzeitansprache von ${c.name}: Bei ${st.names[s]} sind alle Spieler wieder frisch.`, 'token'); }
     }
     log(st, `Anpfiff zweite Halbzeit. ${st.names[st.poss]} hat Anstoß.`, 'whistle');
     beginTurn(st);

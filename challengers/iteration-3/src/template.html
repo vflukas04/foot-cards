@@ -2002,7 +2002,7 @@ function vsHtml(du, attId, defId, attSeat, defSeat){
     const au = cls === 'att' ? du.auraA : du.auraD;
     const ex = cls === 'att' ? (du.assistA ? `inkl. +${du.assistA} Assist von ${card(du.assistId).name}` : '') : (du.boxD ? `inkl. +${du.boxD} Strafraumbeherrschung von ${card(du.gkId).name}` : '');
     const co = cls === 'att' ? du.coachA : du.coachD;
-    return `<div class="sit-s ${cls==='att'?'a':'d'}${win?' win':''}"><small>${cls==='att'?'Angriff':'Abwehr'} · ${esc(name)}</small><b>${v==null?'?':v}</b>${au?`<span class="tb">inkl. +${au} Ausstrahlung des Torhüters</span>`:''}${ex?`<span class="tb">${esc(ex)}</span>`:''}${co?`<span class="tb">inkl. +1 Trainer</span>`:''}${du.kind2?`<span class="tb">${esc(du.kind2)} ${v2==null?'?':v2}</span>`:''}</div>`;
+    return `<div class="sit-s ${cls==='att'?'a':'d'}${win?' win':''}"><small>${cls==='att'?'Angriff':'Abwehr'} · ${esc(name)}</small><b>${v==null?'?':v}</b>${au?`<span class="tb">inkl. +${au} Ausstrahlung des Torhüters</span>`:''}${ex?`<span class="tb">${esc(ex)}</span>`:''}${co?`<span class="tb">inkl. +${co} Trainer (Token)</span>`:''}${du.kind2?`<span class="tb">${esc(du.kind2)} ${v2==null?'?':v2}</span>`:''}</div>`;
   };
   return `<div class="sit-vs">${side('att', attSeat, attId, du.a, du.a2)}<div class="sit-x">:</div>${side('def', defSeat, defId, du.d, du.d2)}</div>`;
 }
@@ -2049,7 +2049,7 @@ function situationHtml(st){
     // Kopfballduell (seit 11.12.): Kopfball + Assist des Flankengebers gegen Kopfball + Strafraumbeherrschung des Keepers
     const h = st.holder, fl = h && h.s === attS && h.id && !(a && a.id === h.id) ? card(h.id) : null;
     const gk = st.teams[defS].gk ? card(st.teams[defS].gk) : null, box = gk ? (gk.box || 0) : 0;
-    const ca = (FC.coachOf(st, attS) || {}).duel === 'kopf' ? 1 : 0, cdd = (FC.coachOf(st, defS) || {}).duel === 'kopf' ? 1 : 0;
+    const ca = 0, cdd = 0;   // Trainer-Token wirkt erst bei der Auflösung (seit 22.12.2026)
     const av = val('att', 'kopf'), dv = val('def', 'kopf');
     const du = { kind: 'Kopfball', kind2: 'Präsenz', a: av == null ? null : av + (fl ? fl.assist : 0) + ca, d: dv == null ? null : dv + box + cdd, a2: val('att', 'praesenz'), d2: val('def', 'praesenz'), assistA: fl ? fl.assist : 0, assistId: fl ? fl.id : null, boxD: box, gkId: gk ? gk.id : null, coachA: ca, coachD: cdd };
     return sitHtml('Kopfballduell', 'nach Flanke', vsHtml(du, a&&a.id, d&&d.id, attS, defS),
