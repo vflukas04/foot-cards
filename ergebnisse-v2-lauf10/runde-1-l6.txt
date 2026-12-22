@@ -1,0 +1,35 @@
+Runde 1: 80000 Paare (45149 gleich teuer, 14931 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00838; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gezielt Schuss-ZO      4020 Paare: gemessen -19.2 ± 1.2 WP, Modell -19.3 WP
+Gezielt Schuss-ZM      3951 Paare: gemessen -33.1 ± 1.7 WP, Modell -31.1 WP
+Gezielt Schuss-OA      4062 Paare: gemessen -8.7 ± 1.0 WP, Modell -8.2 WP
+Gezielt Assist-Flanke  3942 Paare: gemessen -6.0 ± 0.7 WP, Modell -8.0 WP
+Gezielt Gelb-zweite    3945 Paare: gemessen 2.3 ± 1.4 WP, Modell 2.1 WP
+Gleich teure Paare: mittlere Tordifferenz -0.004, Streuung 1.04
+Restliche Fehlbewertung je Mannschaft: 0.052 Tore (≈ 6.2 Wertpunkte)
+Merkmale mit |z| > 2: 52 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-OA-Einsatz     0.94 +   0.72    9.7
+Zusammenspiel|schuss-über-3×Schuss-OA      0.51   -1.19   -8.4
+A|ZM|0|Schuss                             22.91   -2.91   -6.6
+A|ZM|1|Schuss                              2.15   -2.79   -6.4
+Zusammenspiel|schuss×Schuss-ZM-Optionen    5.33 +   0.53    6.3
+A|OA|1|Sprint                              0.00   -2.33   -6.1
+D|ZO|1|Gelb                                0.00   -3.47   -5.7
+D|DA|1|Ballgewinn                          1.77   -1.21   -5.6
+A|DA|0|Querpass                            4.57 +   0.73    5.4
+Zusammenspiel|assist×Vorlage-Optionen      1.04   -0.29   -5.1
+Zusammenspiel|schuss×Schuss-OA-Optionen    1.16 +   0.91    4.6
+Zusammenspiel|schuss-über-3×Schuss-ZO     -0.07 +   0.30    4.5
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.95   -0.18   -4.4
+Wert|assist                                0.34 +   0.21    4.2
+A|ZO|1|Sprint                              0.00   -4.41   -4.1
+D|ZD|0|Passabfangen                        7.02   -0.96   -3.9
+Wert|schuss                                0.50 +   0.17    3.8
+A|ZO|0|Ballverlust                        -1.08   -2.26   -3.8
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.88 +   0.40    3.8
+Zusammenspiel|tempo×Tempo-Optionen         2.97 +   0.13    3.6
+D|ZD|0|Tackling                            3.66   -0.87   -3.5
+Zusammenspiel|assist×Flanke-Optionen       1.17   -0.18   -3.4
+A|ZM|0|Fehlpass                           -1.75   -3.60   -3.3
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.79   -0.15   -3.1
+A|ZO|0|Kerze                               4.26   -2.16   -3.0
