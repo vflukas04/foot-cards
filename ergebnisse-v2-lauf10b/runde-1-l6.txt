@@ -1,0 +1,35 @@
+Runde 1: 80000 Paare (45149 gleich teuer, 14931 frei). Maßstab fest 0.00833 Tore je Wertpunkt (gemessen 0.00835; Abweichung heißt: Gewichte insgesamt zu groß/klein, wird über die Merkmale korrigiert).
+Gezielt Schuss-ZO      4020 Paare: gemessen -17.0 ± 1.3 WP, Modell -19.0 WP
+Gezielt Schuss-ZM      3951 Paare: gemessen -32.8 ± 1.6 WP, Modell -32.1 WP
+Gezielt Schuss-OA      4062 Paare: gemessen -10.6 ± 1.0 WP, Modell -7.5 WP
+Gezielt Assist-Flanke  3942 Paare: gemessen -8.9 ± 0.8 WP, Modell -8.7 WP
+Gezielt Gelb-zweite    3945 Paare: gemessen 1.5 ± 1.4 WP, Modell 1.8 WP
+Gleich teure Paare: mittlere Tordifferenz 0.001, Streuung 1.03
+Restliche Fehlbewertung je Mannschaft: 0.055 Tore (≈ 6.6 Wertpunkte)
+Merkmale mit |z| > 2: 56 von 194
+Merkmal                                   alt     Änderung   z
+Zusammenspiel|schuss×Schuss-ZO-Optionen    1.80   -0.59  -14.3
+Zusammenspiel|schuss×Schuss-ZO-Einsatz     0.41   -0.40   -8.7
+Zusammenspiel|schuss×Schuss-ZM-Einsatz     3.52   -0.82   -7.8
+A|ZM|1|Schuss                              2.41 +   3.01    6.9
+Zusammenspiel|schuss×Schuss-ZM-Optionen    5.10   -0.56   -6.8
+Zusammenspiel|schuss-über-3×Schuss-ZO      0.64 +   0.44    6.7
+A|ZO|0|Schuss                             11.75 +   1.33    6.3
+A|OA|1|Schuss                              0.00   -2.04   -5.6
+D|ZO|1|Gelb                                0.00   -3.05   -5.3
+Zusammenspiel|schuss-über-3×Schuss-ZM     -1.44 +   0.68    5.1
+A|ZO|1|Schuss                              3.13 +   1.01    4.8
+D|ZM|1|Tackling                            3.21 +   1.25    4.2
+A|ZM|0|Schuss                             24.19 +   1.77    4.1
+Zusammenspiel|erschöpft×Einsatz           -0.33   -0.25   -4.0
+A|ZM|1|Kerze                               0.00   -2.65   -3.7
+Zusammenspiel|assist×Flanke-Einsatz        0.39 +   0.14    3.7
+A|ZM|1|Vorlage                             2.68 +   1.58    3.7
+D|ZD|0|Tackling                            3.25   -0.86   -3.5
+Zusammenspiel|assist×ZO-Halten-Einsatz     1.11   -0.57   -3.4
+A|ZD|1|Steilpass                           0.96   -1.18   -3.2
+D|DA|0|Tackling                            3.76 +   0.38    3.1
+Zusammenspiel|assist×Flanke-Optionen       1.28 +   0.16    3.1
+A|ZM|0|Ball sichern                       16.25   -0.95   -3.1
+Wert|assist                                0.42   -0.16   -3.1
+grün|0                                     4.36 +   0.42    3.1
