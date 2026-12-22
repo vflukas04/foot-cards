@@ -475,12 +475,16 @@ async function sendCard(){
   const base = BASE[c.id] || null;
   const errs = checks(c).filter(x => x.err); if (errs.length) { toast(errs[0].t); return false; }
   if (base && sameCard(base, c) && !prev) { toast('Es gibt noch keine Änderung.'); return false; }
+  // Absprache 22.12.: Ändern sich gegenüber dem gültigen Stand (bestätigter Vorschlag, sonst Original) nur Position oder
+  // Bezeichnung, gilt die Änderung sofort als bestätigt – ohne Rückfrage beim Partner.
+  const gueltig = prev && prev.status === 'bestaetigt' ? JSON.parse(prev.json) : (!prev || !liveProp(docId) ? base : null);
+  const nurKlein = !!gueltig && !sameCard(gueltig, c) && sameCard({ ...gueltig, pos: '', typ: '' }, { ...c, pos: '', typ: '' });
   const h = (prev && prev.history) ? prev.history.slice() : [];
-  h.push(hist(prev && liveProp(docId) ? 'geaendert' : 'vorschlag', o.note, { json: JSON.stringify(c) }));
+  h.push(hist(prev && liveProp(docId) ? 'geaendert' : 'vorschlag', nurKlein ? ((o.note ? o.note + ' ' : '') + '(nur Position/Bezeichnung – gilt ohne Bestätigung)') : o.note, { json: JSON.stringify(c) }));
   const data = { kind: isGkCard(c) ? 'gk' : 'player', target: c.id, club: clubOf(c), isNew: !base, json: JSON.stringify(c), baseJson: base ? JSON.stringify(base) : '',
-    status: 'offen', lastBy: app.me, waitingFor: otherOf(app.me), exportState: prev ? prev.exportState || '' : '', exportJson: prev ? prev.exportJson || '' : '', exportStand: prev ? prev.exportStand || '' : '',
+    status: nurKlein ? 'bestaetigt' : 'offen', lastBy: app.me, waitingFor: nurKlein ? '' : otherOf(app.me), exportState: prev ? prev.exportState || '' : '', exportJson: prev ? prev.exportJson || '' : '', exportStand: prev ? prev.exportStand || '' : '',
     history: h, createdAt: prev ? prev.createdAt : now(), updatedAt: now() };
-  if (await save(docId, data)) { o.note = ''; o.isNew = false; o.fromDraft = null; o.draft = clone(c); dropDraft(c.id); toast(`Vorschlag an ${PEOPLE[otherOf(app.me)]} gesendet.`); render(); return true; }
+  if (await save(docId, data)) { o.note = ''; o.isNew = false; o.fromDraft = null; o.draft = clone(c); dropDraft(c.id); toast(nurKlein ? 'Position/Bezeichnung übernommen (ohne Bestätigung).' : `Vorschlag an ${PEOPLE[otherOf(app.me)]} gesendet.`); render(); return true; }
   return false;
 }
 async function act(docId, action, note){
