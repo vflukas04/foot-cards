@@ -7,11 +7,11 @@ Stand 19.11.2026. Eigener Modus in Iteration 3, neben dem Turnier mit Draft. In 
 
   | Runde | Spiel | offen zu Beginn | Budget | Siegerbonus |
   |---|---|---|---|---|
-  | 1 | 7 gegen 7 | 3 Fünftligisten | 49 Mio. | 2,5 Mio. für Runde 2 |
-  | 2 | 7 gegen 7 | 3 aus dem Vereinsstapel | 77 Mio. | 3,5 Mio. für Runde 3 |
-  | 3 | 7 gegen 7 | 3 Nationalspieler | 104 Mio. | 4,5 Mio. fürs Finale |
+  | 1 | 7 gegen 7 | 3 Fünftligisten | 50 Mio. | 2,5 Mio. für Runde 2 |
+  | 2 | 7 gegen 7 | 3 aus dem Vereinsstapel | 75 Mio. | 3,5 Mio. für Runde 3 |
+  | 3 | 7 gegen 7 | 3 Nationalspieler | 100 Mio. | 5 Mio. fürs Finale |
 
-- **Finale** 11 gegen 11. Jeder wählt aus seinen drei Kadern 10 Feldspieler, mindestens einen aus jeder Runde, und einen seiner drei Torhüter. Jede Karte kostet wieder ihren Marktwert, Budget 135 Mio. (plus Siegerbonus).
+- **Finale** 11 gegen 11. Jeder wählt aus seinen drei Kadern 10 Feldspieler, mindestens einen aus jeder Runde, und einen seiner drei Torhüter. Jede Karte kostet wieder ihren Marktwert, Budget 125 Mio. (plus Siegerbonus).
 - **Turniersieger** ist der Sieger des Finales. Bei Remis zählen die Siege in den Vorrunden, dann deren Tordifferenz.
 - Keine Auswechselspieler (erste Version).
 - Die frühere Variante 5 · 7 · 9 · 11 (18 / 48 / 80 Mio., Finale 85 Mio.) ist gestrichen. Die Engine kennt sie nur noch, damit alte gespeicherte Turniere weiterlaufen.
@@ -30,28 +30,27 @@ Stand 19.11.2026. Eigener Modus in Iteration 3, neben dem Turnier mit Draft. In 
 - Torhüter werden nicht verkauft.
 - Reicht auch kein Verkauf (sehr selten), kauft man die billigste passende Karte trotzdem. Das Minus wird vom nächsten Budget abgezogen.
 
-## Budgets zu den neuen Marktwerten (22.12.2026)
-Mit der Neubewertung (Bewertung 2, Lauf 10) haben sich die Marktwerte etwa verdoppelt und die Stapel liegen enger beieinander (5. Liga 1,5–7,5, VfL 6–12, Natio 10,5–16,5, Torhüter 3–15 Mio.). Die Budgets wurden deshalb neu gesetzt.
+## Budgets zu den neuen Marktwerten (22./23.12.2026)
+Mit der Neubewertung (Bewertung 2, Lauf 10) haben sich die Marktwerte etwa verdoppelt und die Stapel liegen enger beieinander (5. Liga 1,5–7,5, VfL 6–12, Natio 10,5–16,5, Torhüter 3–15 Mio.). Die Budgets wurden deshalb neu gesetzt, auf Wunsch von Lukas als runde Werte.
 
-| Runde | Budget | Siegerbonus |
-|---|---|---|
-| 1 | 49 Mio. | 2,5 Mio. für Runde 2 |
-| 2 | 77 Mio. | 3,5 Mio. für Runde 3 |
-| 3 | 104 Mio. | 4,5 Mio. fürs Finale |
-| Finale | 135 Mio. | |
+| Runde | Budget | je Karte | Siegerbonus |
+|---|---|---|---|
+| 1 | 50 Mio. | 7,1 Mio. | 2,5 Mio. für Runde 2 |
+| 2 | 75 Mio. | 10,7 Mio. | 3,5 Mio. für Runde 3 |
+| 3 | 100 Mio. | 14,3 Mio. | 5 Mio. fürs Finale |
+| Finale | 125 Mio. | 11,4 Mio. | |
 
-Herleitung: Bot gegen Bot, je 300 Turniere mit den Druckkarten. Ziel war, dass sich das Turnier so anfühlt wie mit den alten Werten und Budgets (25 / 45 / 65 / 80 Mio., gleicher Testaufbau):
+Bot gegen Bot, je 300 Turniere mit den Druckkarten, verglichen mit den alten Werten und Budgets (25 / 45 / 65 / 80 Mio.):
 
-| | alt (25/45/65/80) | neu (49/77/104/135) |
-|---|---|---|
-| Runde 1: Anteil 5. Liga / VfL | 71 % / 29 % | 74 % / 26 % |
-| Runde 2: Anteil VfL / Natio | 91 % / 9 % | 92 % / 8 % |
-| Runde 3: Anteil VfL / Natio | 7 % / 94 % | 6 % / 94 % |
-| Zwangsverkäufe je Turnier | 0,26 | 0,27 |
-| Restgeld je Runde | 1,2–1,7 Mio. | 1,2–1,6 Mio. |
-| Finalbudget zwischen billigster und teuerster Elf | 75 % | 77 % |
+| | alt (25/45/65/80) | genau angepasst (49/77/104/135) | rund (50/75/100/125) |
+|---|---|---|---|
+| Runde 1: 5. Liga / VfL | 71 % / 29 % | 74 % / 26 % | 67 % / 33 % |
+| Runde 2: VfL / Natio | 91 % / 9 % | 92 % / 8 % | 98 % / 2 % |
+| Runde 3: VfL / Natio | 7 % / 94 % | 6 % / 94 % | 15 % / 85 % |
+| Zwangsverkäufe je Turnier | 0,26 | 0,27 | 0,43 |
+| Finalbudget zwischen billigster und teuerster Elf | 75 % | 77 % | 67 % |
 
-Siegerbonus wie bisher etwa 3 % des nächsten Budgets. Glatte Werte (50 / 75 / 105 / 135) verschieben die Mischung spürbar (Runde 2 fast nur VfL, Runde 3 fast nur Natio).
+Mit den runden Werten gibt es in Runde 2 kaum noch Nationalspieler, in Runde 3 mehr VfL-Spieler, etwas mehr Zwangsverkäufe und ein etwas knapperes Finale. Das wurde als vertretbar eingeschätzt. 150 Mio. im Finale wären mehr als die teuerste mögliche Elf (im Mittel 147 Mio.) und würden das Finalbudget wirkungslos machen.
 
 ## Herleitung 7 · 7 · 7 · 11 (08.12.2026, alte Marktwerte)
 Drei Vorrunden 7 gegen 7 (6 Feldspieler + Torhüter) mit wachsendem Budget, Finale wie gehabt 11 gegen 11. Alles andere (Markt, Stapel, offene Karten je Runde, Zwangsverkauf, Torhüter) bleibt gleich. Die Budgets dieses Abschnitts gelten nicht mehr (siehe oben).
