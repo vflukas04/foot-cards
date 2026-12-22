@@ -7,17 +7,17 @@ Stand 19.11.2026. Eigener Modus in Iteration 3, neben dem Turnier mit Draft. In 
 
   | Runde | Spiel | offen zu Beginn | Budget | Siegerbonus |
   |---|---|---|---|---|
-  | 1 | 7 gegen 7 | 3 Fünftligisten | 25 Mio. | 1,5 Mio. für Runde 2 |
-  | 2 | 7 gegen 7 | 3 aus dem Vereinsstapel | 48 Mio. | 1,9 Mio. für Runde 3 |
-  | 3 | 7 gegen 7 | 3 Nationalspieler | 62 Mio. | 2,0 Mio. fürs Finale |
+  | 1 | 7 gegen 7 | 3 Fünftligisten | 49 Mio. | 2,5 Mio. für Runde 2 |
+  | 2 | 7 gegen 7 | 3 aus dem Vereinsstapel | 77 Mio. | 3,5 Mio. für Runde 3 |
+  | 3 | 7 gegen 7 | 3 Nationalspieler | 104 Mio. | 4,5 Mio. fürs Finale |
 
-- **Finale** 11 gegen 11. Jeder wählt aus seinen drei Kadern 10 Feldspieler, mindestens einen aus jeder Runde, und einen seiner drei Torhüter. Jede Karte kostet wieder ihren Marktwert, Budget 81 Mio. (plus Siegerbonus).
+- **Finale** 11 gegen 11. Jeder wählt aus seinen drei Kadern 10 Feldspieler, mindestens einen aus jeder Runde, und einen seiner drei Torhüter. Jede Karte kostet wieder ihren Marktwert, Budget 135 Mio. (plus Siegerbonus).
 - **Turniersieger** ist der Sieger des Finales. Bei Remis zählen die Siege in den Vorrunden, dann deren Tordifferenz.
 - Keine Auswechselspieler (erste Version).
 - Die frühere Variante 5 · 7 · 9 · 11 (18 / 48 / 80 Mio., Finale 85 Mio.) ist gestrichen. Die Engine kennt sie nur noch, damit alte gespeicherte Turniere weiterlaufen.
 
 ## Markt
-- **Drei Stapel:** Fünftligisten (Flutlicht, Ascheplatz), Vereinsstapel (VfL, Schalke), Nationalmannschaften (Männer und Frauen). In jeder Runde darf jeder Stapel genannt werden.
+- **Drei Stapel:** Fünftligisten (Flutlicht, Ascheplatz, Lokomotive Leibniz), Vereinsstapel (VfL, Schalke), Nationalmannschaften (Männer und Frauen). In jeder Runde darf jeder Stapel genannt werden.
 - **Ein Zug:** Wer dran ist, nennt einen Stapel. Davon werden 3 Karten aufgedeckt, mit den 3 offenen liegen 6 aus. Er kauft eine Karte zum Marktwert, danach kauft der andere eine. Am Ende des Zugs bleiben die 3 neuesten Karten liegen, die übrigen kommen unter ihren Stapel. Dann ist der andere dran.
 - Beide kaufen in jedem Zug genau eine Karte, deshalb sind beide Kader gleichzeitig voll.
 - **Torhüter:** Die Torhüter der Runden-Stufe liegen von Anfang an offen. Statt eines Feldspielers darf man einen Torhüter kaufen, genau einen pro Runde. Kann sich jemand keinen Torhüter leisten, auch nicht mit Verkauf, springt Platzwart Paule ein (höchstens 0,5 Mio.).
@@ -30,8 +30,31 @@ Stand 19.11.2026. Eigener Modus in Iteration 3, neben dem Turnier mit Draft. In 
 - Torhüter werden nicht verkauft.
 - Reicht auch kein Verkauf (sehr selten), kauft man die billigste passende Karte trotzdem. Das Minus wird vom nächsten Budget abgezogen.
 
-## Herleitung 7 · 7 · 7 · 11 (08.12.2026)
-Drei Vorrunden 7 gegen 7 (6 Feldspieler + Torhüter) mit wachsendem Budget, Finale wie gehabt 11 gegen 11. Alles andere (Markt, Stapel, offene Karten je Runde, Zwangsverkauf, Torhüter) bleibt gleich.
+## Budgets zu den neuen Marktwerten (22.12.2026)
+Mit der Neubewertung (Bewertung 2, Lauf 10) haben sich die Marktwerte etwa verdoppelt und die Stapel liegen enger beieinander (5. Liga 1,5–7,5, VfL 6–12, Natio 10,5–16,5, Torhüter 3–15 Mio.). Die Budgets wurden deshalb neu gesetzt.
+
+| Runde | Budget | Siegerbonus |
+|---|---|---|
+| 1 | 49 Mio. | 2,5 Mio. für Runde 2 |
+| 2 | 77 Mio. | 3,5 Mio. für Runde 3 |
+| 3 | 104 Mio. | 4,5 Mio. fürs Finale |
+| Finale | 135 Mio. | |
+
+Herleitung: Bot gegen Bot, je 300 Turniere mit den Druckkarten. Ziel war, dass sich das Turnier so anfühlt wie mit den alten Werten und Budgets (25 / 45 / 65 / 80 Mio., gleicher Testaufbau):
+
+| | alt (25/45/65/80) | neu (49/77/104/135) |
+|---|---|---|
+| Runde 1: Anteil 5. Liga / VfL | 71 % / 29 % | 74 % / 26 % |
+| Runde 2: Anteil VfL / Natio | 91 % / 9 % | 92 % / 8 % |
+| Runde 3: Anteil VfL / Natio | 7 % / 94 % | 6 % / 94 % |
+| Zwangsverkäufe je Turnier | 0,26 | 0,27 |
+| Restgeld je Runde | 1,2–1,7 Mio. | 1,2–1,6 Mio. |
+| Finalbudget zwischen billigster und teuerster Elf | 75 % | 77 % |
+
+Siegerbonus wie bisher etwa 3 % des nächsten Budgets. Glatte Werte (50 / 75 / 105 / 135) verschieben die Mischung spürbar (Runde 2 fast nur VfL, Runde 3 fast nur Natio).
+
+## Herleitung 7 · 7 · 7 · 11 (08.12.2026, alte Marktwerte)
+Drei Vorrunden 7 gegen 7 (6 Feldspieler + Torhüter) mit wachsendem Budget, Finale wie gehabt 11 gegen 11. Alles andere (Markt, Stapel, offene Karten je Runde, Zwangsverkauf, Torhüter) bleibt gleich. Die Budgets dieses Abschnitts gelten nicht mehr (siehe oben).
 
 | Runde | Spiel | offen zu Beginn | Budget | Siegerbonus |
 |---|---|---|---|---|

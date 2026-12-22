@@ -43,7 +43,7 @@
     if (Array.isArray(d.clubs)) d.clubs.forEach(c => { CLUB_NAMES[c.k] = c.name; if (c.tier) CLUB_TIER[c.k] = c.tier; });
   }
   // Stufe je Verein (aus den Kartendaten, neue Vereine aus dem Editor kommen so automatisch in den richtigen Turnier-Stapel)
-  const CLUB_TIER = { vfl: 'vfl', s04: 'bl', dfb: 'nat', dfbf: 'nat', flu: 't5', asche: 't5' };
+  const CLUB_TIER = { vfl: 'vfl', s04: 'bl', dfb: 'nat', dfbf: 'nat', flu: 't5', asche: 't5', lokl: 't5' };
   const card = id => byId[id];
   const power = id => { const c = byId[id]; return c.tempo + c.praesenz + c.assist + c.kopf + c.schuss; };
   const other = s => (s === 'A' ? 'B' : 'A');
@@ -1239,10 +1239,11 @@
   const MWT_VARIANTS = {
     std: { name: '5 · 7 · 9 · 11', rounds: MWT_ROUNDS, final: MWT_FINAL },
     v777: { name: '7 · 7 · 7 · 11', rounds: [
-      { group: 't5', field: 6, budget: 250, bonus: 15 },
-      { group: 'ver', field: 6, budget: 480, bonus: 19 },
-      { group: 'nat', field: 6, budget: 620, bonus: 20 },
-    ], final: { field: 10, budget: 810 } },
+      // Budgets seit 22.12.2026 passend zu den neuen Marktwerten (Bewertung 2, Lauf 10); Herleitung in TURNIER-MW.md
+      { group: 't5', field: 6, budget: 490, bonus: 25 },
+      { group: 'ver', field: 6, budget: 770, bonus: 35 },
+      { group: 'nat', field: 6, budget: 1040, bonus: 45 },
+    ], final: { field: 10, budget: 1350 } },
   };
   const mwtCfg = st => MWT_VARIANTS[(st && st.mwt && st.mwt.v) || 'std'] || MWT_VARIANTS.std;
   const MWT_OPEN = 3, MWT_REVEAL = 3;
